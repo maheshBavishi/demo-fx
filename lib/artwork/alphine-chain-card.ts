@@ -1,0 +1,2 @@
+// Static approved card artwork, with accessible and responsive copy.
+export const ALPHINE_CHAIN_ARTWORK = "<div class=\"fx-chain-copy\"><span>EVM Layer 1</span><h3>Alphine Chain</h3><p>EVM-compatible blockchain infrastructure built for scalable Web3 applications and financial ecosystems.</p></div><div class=\"fx-chain-window\"><div class=\"fx-chain-canvas\"><img class=\"fx-chain-image\" src=\"/assets/images/oneEcosystem/alphine-chain-approved.webp\" width=\"2065\" height=\"761\" alt=\"\" loading=\"lazy\" decoding=\"async\" /></div></div>";

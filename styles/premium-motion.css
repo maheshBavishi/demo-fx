@@ -1,0 +1,48 @@
+/* Shared motion grammar: short one-time entrances, quiet material response, no animated blur. */
+:root { --fx-ease-out: cubic-bezier(.22,1,.36,1); --fx-ease-material: cubic-bezier(.4,0,.2,1); }
+/* Keep text and actions above the screen-blended 3D layer, including after graphics initialization. */
+html [class*="__herobanner"] [class*="__contentAlignment"] { position: relative; z-index: 4; isolation: isolate; }
+html [data-reveal] { transition: opacity .48s var(--fx-ease-out) var(--fx-delay,0ms), transform .56s var(--fx-ease-out) var(--fx-delay,0ms); filter: none; }
+html [data-reveal="load"] { animation-duration: .56s; }
+@keyframes fx-reveal-in { from { opacity: 0; transform: translate3d(0,14px,0); } to { opacity: 1; transform: none; } }
+html [data-reveal-repeat][data-seen] { opacity: 1; transform: none; filter: none; }
+html button, html a[class*="__btn"], html a[class*="__button"], html a[class*="__primary"], html a[class*="__readMore"] { transition-duration: .24s; transition-timing-function: var(--fx-ease-out); }
+@media (hover:hover) and (pointer:fine) {
+  html a[class*="__readMore"] svg, html a[class*="__primary"] svg, html [class*="__btnAlignment"] a svg { transition: translate .28s var(--fx-ease-out); }
+  html a[class*="__readMore"]:hover svg, html a[class*="__primary"]:hover svg, html [class*="__btnAlignment"] a:hover svg { translate: 3px 0; }
+  html a[class*="__relatedCard"] img, html [class*="__blogCard"] img { transition: scale .6s var(--fx-ease-out); }
+  html a[class*="__relatedCard"]:hover img, html [class*="__blogCard"]:hover img { scale: 1.025; }
+}
+html [class*="__btnAlignment"] button:active, html [class*="__desktopCta"] button:active, html button[type="submit"]:active, html a[class*="__btn"]:active, html a[class*="__primary"]:active { scale: .982; transition-duration: .12s; }
+html button:focus-visible, html a:focus-visible { outline: 2px solid #c5ed51; outline-offset: 5px; }
+/* Keep the original light static while breathing opacity/scale instead of filters, borders and shadows. */
+html [class*="__pulsingArrowHead"] { animation-name: fx-premium-signal !important; animation-duration: 2.8s !important; }
+html [class*="eightPowerful"] [class$="__hubCore"] { animation-name: fx-premium-core !important; animation-duration: 5.4s !important; }
+html [class*="eightPowerful"] :is([class*="__logoImg"], [class*="__mobileLogoImg"]) { animation-name: fx-premium-signal !important; animation-duration: 5.4s !important; }
+@keyframes fx-premium-signal { 0%,100% { opacity: .58; } 50% { opacity: 1; } }
+@keyframes fx-premium-core { 0%,100% { scale: 1; } 50% { scale: 1.018; } }
+/* One restrained motion per panel, replacing stacked 12–18 px bobbing/rotation loops. */
+@media (prefers-reduced-motion:no-preference) {
+  html :is([class*="__floatingCard"],[class*="__floatingBadge"]) {
+    --fx-cf:none;
+    animation:fx-panel-presence 8.2s cubic-bezier(.45,0,.55,1) -2.3s infinite !important;
+  }
+  html :is([class*="__cardBottomRight"],[class*="__cardTopLeft"],[class*="__badgeTopRight"],[class*="__bottomCard"]) { animation-duration:9.6s !important; animation-delay:-5.1s !important; }
+  html :is([class*="__marketHeroSection"],[class*="__forexsection"],[class*="__accountTypeBanner"],[class*="__companyHero"]) [class$="__imgWrapper"] { animation:fx-model-presence 10.8s cubic-bezier(.45,0,.55,1) -1.7s infinite !important; }
+}
+@keyframes fx-panel-presence { 0%,100% { translate:0 0; rotate:0deg; } 50% { translate:.6px -3px; rotate:0deg; } }
+@keyframes fx-model-presence { 0%,100% { translate:0 0; rotate:0deg; } 50% { translate:0 -5px; rotate:0deg; } }
+/* A bounded light reflection belongs to the action itself, not to the entire viewport. */
+html [class*="__btnAlignment"] [class*="__button"] button { position:relative; isolation:isolate; overflow:hidden; }
+html [class*="__btnAlignment"] [class*="__button"] button::after { content:""; position:absolute; inset:-50% auto -50% -45%; width:28%; background:linear-gradient(90deg,transparent,#fff5,transparent); transform:skewX(-22deg) translateX(-150%); pointer-events:none; opacity:0; }
+@media (hover:hover) and (pointer:fine) {
+  html [class*="__btnAlignment"] [class*="__button"] button:is(:hover,:focus-visible)::after { animation:fx-action-reflection .62s cubic-bezier(.22,1,.36,1); }
+  html .fx-journal-directory a { transition:color .22s,translate .28s var(--fx-ease-out); }
+  html .fx-journal-directory a:hover { translate:3px 0; }
+}
+@keyframes fx-action-reflection { 0% { opacity:0; translate:0 0; } 18% { opacity:.6; } 100% { opacity:0; translate:620% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  html [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  html [class*="__pulsingArrowHead"], html [class*="eightPowerful"] [class$="__hubCore"], html [class*="eightPowerful"] :is([class*="__logoImg"], [class*="__mobileLogoImg"]) { animation: none !important; }
+}

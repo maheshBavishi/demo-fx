@@ -1,0 +1,82 @@
+[
+  {
+    "id": "faq-1",
+    "question": "What is FxLyf and how does the AI algorithmic engine work?",
+    "answer": "FxLyf is a next-generation automated fintech and algorithmic trading ecosystem. Our proprietary neural models continuously analyze global Forex pairs, major cryptocurrencies, and commodities 24/7. When high-probability patterns and liquidity inefficiencies are identified, trades are executed at microsecond speeds with pre-calculated risk parameters, automatic stop-losses, and multi-tier dynamic take-profits.",
+    "tags": [
+      "Automated Trading",
+      "24/7 Market Scanning",
+      "Risk Management"
+    ]
+  },
+  {
+    "id": "faq-2",
+    "question": "How do the Eight Powerful Earning Channels operate together?",
+    "answer": "Unlike traditional single-source trading platforms, FxLyf unifies eight distinct income streams within one ecosystem: Direct Income, Residual Income, Reward Income, Global Pool Income, Booster Income, Salary Income, License Pool, and Trade Fund Pool. This multi-stream architecture ensures continuous returns through both automated algorithm performance and platform ecosystem expansion.",
+    "tags": [
+      "8 Streams",
+      "Passive Income",
+      "Ecosystem Pools"
+    ]
+  },
+  {
+    "id": "faq-3",
+    "question": "What is the minimum capital required to start automated trading?",
+    "answer": "You can begin automated trading with as little as $100 USDT. FxLyf offers scalable algorithmic license tiers designed to accommodate retail traders, passive portfolio builders, and high-net-worth investors alike. Every plan provides equal institutional-grade execution speeds and algorithmic efficiency.",
+    "tags": [
+      "Low Barrier",
+      "$100 USDT Minimum",
+      "Instant Activation"
+    ]
+  },
+  {
+    "id": "faq-4",
+    "question": "How are my capital and private account data secured?",
+    "answer": "Security is our foundational priority. Platform funds are held across institutional cold-storage reserves and audited multi-signature smart contract vaults. Our infrastructure is secured with 256-bit SSL encryption, decentralized EVM custody mechanisms, and rigorous automated risk buffers preventing drawdown beyond calibrated limits.",
+    "tags": [
+      "Cold Storage",
+      "Smart Contract Audited",
+      "Multi-Sig Security"
+    ]
+  },
+  {
+    "id": "faq-5",
+    "question": "How do withdrawals work and what is the processing time?",
+    "answer": "Withdrawals on FxLyf are automated and accessible 24/7. You can withdraw your trading profits and affiliate pool rewards directly to your personal Web3 wallet or exchange via USDT (TRC-20, BEP-20, ERC-20). Payouts are verified automatically on-chain with minimal gas fees and no arbitrary holding periods.",
+    "tags": [
+      "Instant 24/7",
+      "USDT Multi-Chain",
+      "Zero Hidden Fees"
+    ]
+  },
+  {
+    "id": "faq-6",
+    "question": "Do I need prior trading experience or technical knowledge?",
+    "answer": "No prior financial knowledge, technical analysis skills, or programming experience is required. FxLyf is engineered for complete ease of use: once you select a plan and connect your account, our autonomous AI algorithms handle market surveillance, trend analysis, order sizing, and portfolio optimization automatically.",
+    "tags": [
+      "100% Hands-Free",
+      "Beginner Friendly",
+      "Autonomous Engine"
+    ]
+  },
+  {
+    "id": "faq-7",
+    "question": "What is Alphine Chain and how does it power the FxLyf ecosystem?",
+    "answer": "Alphine Chain is our dedicated high-throughput, EVM-compatible layer-1 blockchain. It powers ultra-fast trade settlement, verifiable on-chain profit distribution, low-fee smart contract execution, and seamless Real World Asset (RWA) tokenization directly integrated with the FxLyf trading platform.",
+    "tags": [
+      "Alphine Chain",
+      "EVM Compatible",
+      "RWA Tokenization"
+    ]
+  },
+  {
+    "id": "faq-8",
+    "question": "How can I contact customer support if I need assistance?",
+    "answer": "Our international support team is on standby 24/7. You can connect with us directly via our official Telegram support channel, open a high-priority ticket in your account dashboard, or email our support specialists at support@fxlyf.com. We typically respond within minutes.",
+    "tags": [
+      "24/7 Live Support",
+      "Telegram Community",
+      "Dedicated Desk"
+    ]
+  }
+]

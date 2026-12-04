@@ -1,0 +1,15 @@
+/* Wide article artwork replaces portrait thumbnails; contain keeps symbols and labels visible. */
+html main .blogDetails-module-scss-module__08ZTaW__bannerWrapper .blogDetails-module-scss-module__08ZTaW__bannerImage {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 1200 / 568;
+  object-fit: contain;
+  background: #000;
+}
+
+html main .blogDetails-module-scss-module__08ZTaW__relatedThumbWrapper .blogDetails-module-scss-module__08ZTaW__relatedThumb {
+  object-fit: contain;
+  background: #000;
+}

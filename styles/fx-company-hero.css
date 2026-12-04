@@ -1,0 +1,34 @@
+/* ===== Company page hero background (2026-11-26): the owner's faceted-graphite artwork + one animation canvas =====
+   Markup: components/backgrounds/CompanyHeroBackground.tsx. Pictures: public/fx-bg/company/company-bg-*.avif/.webp
+   (8K master, scripts/build-company-background.mjs). Animation: lib/fx-bg/company-canvas.ts (also drives the slow drift
+   of the picture). The local site has the same rules in fx-bg/company/company-hero.css ("html" + !important there,
+   to outrank fxlyf-perf.css). */
+.companyHero-module-scss-module__I514Ca__companyHero { position: relative; isolation: isolate; background-color: #060807; }
+/* the owner's design: the artwork only; the captured hero's own green blobs and grid would sit on top of it */
+.companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__glowCenter,
+.companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__glowRight,
+.companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__gridOverlay { display: none !important; }
+.companyHero-module-scss-module__I514Ca__companyHero { min-height: 100vh; min-height: 100svh; } /* the artwork reaches the bottom of the window, as in the owner's design (no black band); content stays put */
+/* z-index -1 inside the isolated section: below all hero content */
+.fxc { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.fxc__media { position: absolute; inset: 0; transform-origin: 70% 55%; will-change: transform; }
+.fxc__img, .fxc__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* COMPANY_POS in lib/fx-bg/company-canvas.ts: the emerald plane and the floor stay in view */
+.fxc__img { object-fit: cover; object-position: 70% 85%; }
+@media (max-width: 540px) { .fxc__img { object-position: 100% 50%; } }
+/* breathing emerald light over the lit plane (one composited layer, opacity only) */
+.fxc__glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .5; will-change: opacity;
+  background: radial-gradient(30% 38% at 78% 46%, rgba(60, 200, 110, .2), rgba(30, 120, 60, .07) 55%, transparent 75%),
+              radial-gradient(22% 14% at 82% 90%, rgba(70, 220, 120, .14), transparent 70%); }
+/* keeps the text side calm and the hero's bottom edge soft */
+.fxc__shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(4, 6, 5, .55), rgba(4, 6, 5, .12) 42%, transparent 60%),
+              linear-gradient(180deg, transparent 94%, rgba(0, 0, 0, .55) 100%); }
+@media (max-width: 1024px) {
+  .fxc__shade { background: linear-gradient(180deg, rgba(4, 6, 5, .35), rgba(4, 6, 5, .62) 45%, rgba(4, 6, 5, .3) 75%, rgba(0, 0, 0, .55) 100%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fxc__glow { animation: fxc-breathe 8s ease-in-out infinite alternate; }
+}
+@keyframes fxc-breathe { from { opacity: .3; } to { opacity: .75; } }
+@media print { .fxc { display: none !important; } }

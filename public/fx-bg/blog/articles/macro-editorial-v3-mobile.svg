@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1100" viewBox="0 0 600 1100" fill="none" style="--accent:#a3c3b8">
+<defs>
+ <linearGradient id="alloy" x2="1" y2=".6"><stop stop-color="#0b1011"/><stop offset=".32" stop-color="#263030"/><stop offset=".49" stop-color="#78837b"/><stop offset=".53" stop-color="#303e39"/><stop offset="1" stop-color="#0a1012"/></linearGradient>
+ <linearGradient id="bullion" x2="1" y2=".7"><stop stop-color="#191a14"/><stop offset=".42" stop-color="#63583d"/><stop offset=".51" stop-color="#b4a275"/><stop offset=".59" stop-color="#594f36"/><stop offset="1" stop-color="#1e2420"/></linearGradient>
+ <linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#c3bc8d" stop-opacity=".08"/><stop offset=".38" stop-color="#c3bc8d" stop-opacity=".6"/><stop offset=".62" stop-color="#a3c3b8" stop-opacity=".3"/><stop offset="1" stop-color="#a3c3b8" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="signal" x2=".9" y2="1"><stop stop-color="#a3c3b8" stop-opacity=".08"/><stop offset=".45" stop-color="#a3c3b8" stop-opacity=".74"/><stop offset="1" stop-color="#c3bc8d" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="pane" x2=".8" y2="1"><stop stop-color="#24302e" stop-opacity=".55"/><stop offset=".5" stop-color="#080d10" stop-opacity=".85"/><stop offset="1" stop-color="#172322" stop-opacity=".65"/></linearGradient>
+ <radialGradient id="wash"><stop stop-color="#a3c3b8" stop-opacity=".12"/><stop offset="1" stop-color="#a3c3b8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="reading"><stop stop-color="#080b0e"/><stop offset=".7" stop-color="#080b0e" stop-opacity=".97"/><stop offset="1" stop-color="#080b0e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fade" x2="0" y2="1"><stop offset=".24" stop-color="#080b0e" stop-opacity="0"/><stop offset=".88" stop-color="#080b0e"/></linearGradient>
+ <pattern id="ribs" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><path d="M0 0V22" stroke="#b9cbc1" stroke-opacity=".025"/></pattern>
+</defs>
+<path fill="#080b0e" d="M0 0H600V1100H0Z"/>
+<ellipse cx="6" cy="230" rx="280" ry="580" fill="url(#wash)"/>
+<ellipse cx="594" cy="140" rx="260" ry="590" fill="url(#wash)"/>
+<path fill="url(#ribs)" d="M0 0H600V1100H0Z"/>
+<g transform="translate(-240 70) scale(.85)" opacity=".48"><circle cx="203" cy="282" r="174" fill="url(#pane)" stroke="url(#edge)"/><ellipse cx="203" cy="282" rx="55" ry="174" stroke="url(#signal)" opacity=".45"/><ellipse cx="203" cy="282" rx="110" ry="174" stroke="url(#signal)" opacity=".45"/><ellipse cx="203" cy="282" rx="174" ry="55" stroke="url(#signal)" opacity=".35"/><ellipse cx="203" cy="282" rx="174" ry="112" stroke="url(#signal)" opacity=".35"/><ellipse cx="203" cy="282" rx="230" ry="67" transform="rotate(-32 203 282)" stroke="url(#edge)"/><path d="M29 282H377M203 108V456" fill="none" stroke="url(#signal)" opacity=".3"/><circle cx="38" cy="385" r="4" fill="var(--accent)"/><circle cx="367" cy="180" r="3" fill="var(--accent)"/></g>
+<g transform="translate(405 5) scale(.78)" opacity=".6"><circle cx="203" cy="282" r="174" fill="url(#pane)" stroke="url(#edge)"/><ellipse cx="203" cy="282" rx="55" ry="174" stroke="url(#signal)" opacity=".45"/><ellipse cx="203" cy="282" rx="110" ry="174" stroke="url(#signal)" opacity=".45"/><ellipse cx="203" cy="282" rx="174" ry="55" stroke="url(#signal)" opacity=".35"/><ellipse cx="203" cy="282" rx="174" ry="112" stroke="url(#signal)" opacity=".35"/><ellipse cx="203" cy="282" rx="230" ry="67" transform="rotate(-32 203 282)" stroke="url(#edge)"/><path d="M29 282H377M203 108V456" fill="none" stroke="url(#signal)" opacity=".3"/><circle cx="38" cy="385" r="4" fill="var(--accent)"/><circle cx="367" cy="180" r="3" fill="var(--accent)"/></g>
+<ellipse cx="300" cy="270" rx="288" ry="380" fill="url(#reading)"/>
+<path fill="url(#fade)" d="M0 0H600V1100H0Z"/>
+</svg>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Blog emblem - glass tablet newsroom</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/three.module.js","three/addons/":"/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Concept 1 "Glass tablet newsroom": a thick dark-glass tablet in a polished chrome frame standing at 3/4 on a
+// reflective dark disc pedestal with a lime neon ring. Its screen shows a glowing lime candlestick chart, an
+// INSIGHTS label and a headline; a bevelled chrome arrow breaks out of the screen in 3D. Two glass article cards and
+// gold / chrome coins float around it. Rendered offline by render-blog-emblem.mjs to a transparent picture.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const W = +new URLSearchParams(location.search).get('w') || 1600, H = Math.round(W * 896 / 1200), PR = 2;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(PR); renderer.setSize(W, H); renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const LIME = 0xc5ed51;
+const scene = new THREE.Scene();
+
+// ---------- studio environment: black room with softboxes and strip lights (contrasty chrome reflections)
+function studioEnv() {
+  const env = new THREE.Scene();
+  env.background = new THREE.Color(0x020203);
+  const box = (w, h, color, k, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
+    m.position.set(...pos); m.lookAt(...(look || [0, 0, 0])); env.add(m); return m;
+  };
+  // dim floor and walls so dark parts are not dead black
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: 0x1d1f24, side: THREE.BackSide }));
+  room.position.y = 4; env.add(room);
+  // big gradient sweep behind the camera: bright on top, dark at the floor (gives chrome its silver gradient)
+  const sweepTex = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 256; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.45, '#c9cdd4'); gr.addColorStop(0.62, '#8d9199'); gr.addColorStop(0.76, '#3a3d44'); gr.addColorStop(0.84, '#0d0e11'); gr.addColorStop(1, '#030304');
+    g.fillStyle = gr; g.fillRect(0, 0, 8, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const sweep = new THREE.Mesh(new THREE.PlaneGeometry(38, 24), new THREE.MeshBasicMaterial({ map: sweepTex, color: new THREE.Color(1.5, 1.5, 1.5), side: THREE.DoubleSide }));
+  sweep.position.set(0, 6, 17); sweep.lookAt(0, 6, 0); env.add(sweep);
+  box(14, 8, 0xffffff, 6.0, [0, 13.5, 2], [0, 0, 0]);         // big top softbox
+  box(3, 14, 0xffffff, 9.0, [-13, 4, 5], [0, 2, 0]);          // left strip
+  box(3, 14, 0xe8f0ff, 7.0, [13, 4, 3], [0, 2, 0]);           // right strip
+  box(2, 12, 0xffffff, 6.0, [-6, 4, -14], [0, 2, 0]);         // back-left rim strip
+  { // big right-front softbox with a falloff, so broad chrome faces show a gradient instead of a flat grey
+    const c = document.createElement('canvas'); c.width = 256; c.height = 8; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, '#000000'); gr.addColorStop(0.45, '#6b6f76'); gr.addColorStop(0.8, '#ffffff'); gr.addColorStop(1, '#ffffff');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 8); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1.7, 1.7, 1.78), side: THREE.DoubleSide }));
+    m.position.set(14, 5, 9); m.lookAt(0, 3, 0); env.add(m);
+  }
+  box(8, 8, 0xffffff, 2.4, [-15, 6, 9], [0, 3, 0]);           // left-front softbox
+  box(6, 3, 0xffe2b0, 3.0, [-10, 2, -10], [0, 2, 0]);         // warm back-left kicker
+  box(9, 2.5, LIME, 2.2, [10, 0.5, -9], [0, 2, 0]);           // lime back-right
+  box(16, 1.4, LIME, 1.4, [0, -4, 9], [0, 2, 0]);             // lime floor bounce
+  return env;
+}
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
+scene.environmentIntensity = 1.0;
+
+const camera = new THREE.PerspectiveCamera(28, W / H, 0.1, 100);
+camera.position.set(1.3, 4.95, 19.2); camera.lookAt(0.1, 2.45, 0);
+
+// ---------- materials
+const chrome = new THREE.MeshPhysicalMaterial({ color: 0xe4e8ee, metalness: 1, roughness: 0.12, clearcoat: 0.8, clearcoatRoughness: 0.08 });
+const blackChrome = new THREE.MeshPhysicalMaterial({ color: 0x2c3038, metalness: 1, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06 });
+const gold = new THREE.MeshPhysicalMaterial({ color: 0xe2a63a, metalness: 1, roughness: 0.24, clearcoat: 0.6, clearcoatRoughness: 0.1 });
+const limeGlow = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: LIME, emissiveIntensity: 1.0, metalness: 0, roughness: 0.6, envMapIntensity: 0.1, toneMapped: false });
+const darkGlass = new THREE.MeshPhysicalMaterial({ color: 0x0a0c0f, metalness: 0.1, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.2 });
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; return t;
+}
+const rnd = ((s) => () => ((s = (s * 9301 + 49297) % 233280) / 233280))(17);
+function roundRectShape(w, h, r) {
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s;
+}
+function roundRectPath(w, h, r) { const s = roundRectShape(w, h, r); const p = new THREE.Path(); p.curves = s.curves; p.currentPoint = s.currentPoint; return p; }
+
+// ---------- screen picture
+const TW = 2048, TH = 1408; // 5.2 x 3.58 screen
+const screenTex = canvasTex(TW, TH, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, w * 0.4, h); bg.addColorStop(0, '#121a10'); bg.addColorStop(0.55, '#080b08'); bg.addColorStop(1, '#040505');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  const rg = g.createRadialGradient(w * 0.62, h * 0.5, 0, w * 0.62, h * 0.5, w * 0.6); rg.addColorStop(0, 'rgba(197,237,81,.16)'); rg.addColorStop(1, 'rgba(197,237,81,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  // header: INSIGHTS pill + headline bars
+  g.lineWidth = 6; g.strokeStyle = '#c5ed51'; g.fillStyle = 'rgba(197,237,81,.14)';
+  g.shadowColor = 'rgba(197,237,81,.9)'; g.shadowBlur = 24;
+  g.beginPath(); g.roundRect(110, 96, 520, 128, 64); g.fill(); g.stroke();
+  g.shadowBlur = 18; g.fillStyle = '#d4f56a'; g.font = '800 82px Arial'; g.textBaseline = 'middle'; g.fillText('INSIGHTS', 168, 163);
+  g.shadowBlur = 0;
+  g.fillStyle = '#f2f4f6'; g.beginPath(); g.roundRect(700, 112, 900, 44, 22); g.fill();
+  g.fillStyle = '#8b939c'; g.beginPath(); g.roundRect(700, 182, 620, 30, 15); g.fill();
+  g.fillStyle = 'rgba(197,237,81,.85)'; g.beginPath(); g.arc(1800, 160, 30, 0, Math.PI * 2); g.fill();
+  // chart area grid
+  const X0 = 110, X1 = w - 110, Y0 = 300, Y1 = h - 110;
+  g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 3;
+  for (let y = Y0; y <= Y1; y += 166) { g.beginPath(); g.moveTo(X0, y); g.lineTo(X1, y); g.stroke(); }
+  for (let x = X0; x <= X1; x += 228) { g.beginPath(); g.moveTo(x, Y0); g.lineTo(x, Y1); g.stroke(); }
+  // candles rising left to right
+  const N = 16, step = (X1 - X0 - 60) / N; let price = 0.1; const pts = [];
+  for (let i = 0; i < N; i++) {
+    const drift = 0.034 + (i > 6 && i < 9 ? -0.06 : 0);
+    const o = price, c = Math.max(0.04, Math.min(0.62, price + drift + (rnd() - 0.45) * 0.1)); price = c;
+    const hi = Math.max(o, c) + rnd() * 0.05, lo = Math.min(o, c) - rnd() * 0.05;
+    const py = (v) => Y1 - 30 - v * (Y1 - Y0 - 60);
+    const x = X0 + 40 + i * step + step / 2, up = c >= o;
+    g.shadowColor = up ? 'rgba(197,237,81,.95)' : 'rgba(200,210,220,.5)'; g.shadowBlur = up ? 30 : 10;
+    g.strokeStyle = up ? '#c5ed51' : '#8a929b'; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(x, py(hi)); g.lineTo(x, py(lo)); g.stroke();
+    g.fillStyle = up ? '#c5ed51' : '#5c646d';
+    const top = py(Math.max(o, c)), bh = Math.max(10, Math.abs(py(o) - py(c)));
+    g.beginPath(); g.roundRect(x - step * 0.33, top, step * 0.66, bh, 8); g.fill();
+    pts.push([x, py((o + c) / 2) - 40]);
+    // volume
+    g.shadowBlur = 0; g.fillStyle = up ? 'rgba(197,237,81,.35)' : 'rgba(150,160,170,.25)';
+    const vh = 30 + rnd() * 70; g.fillRect(x - step * 0.3, Y1 - vh + 20, step * 0.6, vh);
+  }
+  g.shadowBlur = 0;
+  // area under the trend line
+  g.beginPath(); g.moveTo(pts[0][0], Y1); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(pts[pts.length - 1][0], Y1); g.closePath();
+  const ag = g.createLinearGradient(0, Y0, 0, Y1); ag.addColorStop(0, 'rgba(197,237,81,.22)'); ag.addColorStop(1, 'rgba(197,237,81,0)'); g.fillStyle = ag; g.fill();
+  g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+  g.strokeStyle = 'rgba(235,250,190,.9)'; g.lineWidth = 7; g.lineJoin = 'round'; g.shadowColor = '#c5ed51'; g.shadowBlur = 26; g.stroke();
+  g.shadowBlur = 0;
+  // price tag
+  const [lx, ly] = pts[pts.length - 1];
+  g.fillStyle = '#c5ed51'; g.beginPath(); g.roundRect(w - 330, ly - 40, 220, 80, 14); g.fill();
+  g.fillStyle = '#0b0f06'; g.font = '800 54px Arial'; g.fillText('+12.4%', w - 312, ly + 2);
+  // glass glare across the screen
+  const gl = g.createLinearGradient(0, 0, w, h); gl.addColorStop(0, 'rgba(255,255,255,.07)'); gl.addColorStop(0.32, 'rgba(255,255,255,.02)'); gl.addColorStop(0.33, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gl; g.fillRect(0, 0, w, h);
+  g.save(); g.translate(w * 0.18, 0); g.rotate(0.62); const st = g.createLinearGradient(0, 0, 260, 0); st.addColorStop(0, 'rgba(255,255,255,0)'); st.addColorStop(0.5, 'rgba(255,255,255,.06)'); st.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = st; g.fillRect(0, -200, 260, h * 2); g.fillRect(330, -200, 70, h * 2); g.restore();
+});
+
+// ---------- tablet
+const tablet = new THREE.Group();
+const TWID = 5.8, THEI = 4.15;
+const body = new THREE.Mesh(new RoundedBoxGeometry(TWID - 0.1, THEI - 0.1, 0.42, 8, 0.16), darkGlass);
+body.castShadow = true; tablet.add(body);
+// chrome bezel frame (bevelled extrusion)
+{
+  const outer = roundRectShape(TWID + 0.16, THEI + 0.16, 0.42);
+  outer.holes.push(roundRectPath(TWID - 0.36, THEI - 0.36, 0.22));
+  const geo = new THREE.ExtrudeGeometry(outer, { depth: 0.34, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.07, bevelSegments: 8, curveSegments: 32 });
+  geo.translate(0, 0, -0.17);
+  const frame = new THREE.Mesh(geo, chrome); frame.castShadow = true; tablet.add(frame);
+  // thin lime light seam on the inner edge of the frame
+  const seam = roundRectShape(TWID - 0.34, THEI - 0.34, 0.21); seam.holes.push(roundRectPath(TWID - 0.42, THEI - 0.42, 0.18));
+  const sm = new THREE.Mesh(new THREE.ShapeGeometry(seam, 32), limeGlow); sm.position.z = 0.256; tablet.add(sm);
+}
+const screen = new THREE.Mesh(new THREE.PlaneGeometry(TWID - 0.44, THEI - 0.44),
+  new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false }));
+screen.position.z = 0.25; tablet.add(screen);
+// camera dot on the bezel
+const cam = new THREE.Mesh(new THREE.CircleGeometry(0.035, 24), new THREE.MeshBasicMaterial({ color: 0x1b1f24 })); cam.position.set(0, THEI / 2 - 0.09, 0.26); tablet.add(cam);
+
+// ---------- chrome arrow breaking out of the screen
+function densify(P, stepLen) {
+  const out = [P[0]];
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.max(1, Math.ceil(a.distanceTo(b) / stepLen)); for (let k = 1; k <= n; k++) out.push(a.clone().lerp(b, k / n)); }
+  return out;
+}
+function polyArrowShape(P0, hw, hh, hl, stepLen = 0) {
+  const P = stepLen ? densify(P0, stepLen) : P0;
+  const L = [], R = [];
+  const seg = (i) => new THREE.Vector2().subVectors(P[i + 1], P[i]).normalize();
+  const nrm = (d) => new THREE.Vector2(-d.y, d.x);
+  for (let i = 0; i < P.length; i++) {
+    let off;
+    if (i === 0) off = nrm(seg(0)).multiplyScalar(hw);
+    else if (i === P.length - 1) off = nrm(seg(i - 1)).multiplyScalar(hw);
+    else { const n1 = nrm(seg(i - 1)), n2 = nrm(seg(i)); const m = n1.clone().add(n2).normalize(); off = m.multiplyScalar(hw / Math.max(0.35, m.dot(n1))); }
+    L.push(P[i].clone().add(off)); R.push(P[i].clone().sub(off));
+  }
+  const d = seg(P.length - 2), n = nrm(d), E = P[P.length - 1];
+  const s = new THREE.Shape(); s.moveTo(L[0].x, L[0].y);
+  L.forEach((p) => s.lineTo(p.x, p.y));
+  const a = E.clone().add(n.clone().multiplyScalar(hh)), tipP = E.clone().add(d.clone().multiplyScalar(hl)), b = E.clone().sub(n.clone().multiplyScalar(hh));
+  s.lineTo(a.x, a.y); s.lineTo(tipP.x, tipP.y); s.lineTo(b.x, b.y);
+  for (let i = R.length - 1; i >= 0; i--) s.lineTo(R[i].x, R[i].y);
+  s.closePath(); return s;
+}
+const AP = [[-2.45, -0.55], [-1.2, 0.45], [-0.55, 0.0], [0.85, 1.25], [1.35, 0.95], [2.6, 2.2]].map(([x, y]) => new THREE.Vector2(x, y));
+function bendOut(geo0) { // lift the arrow out of the screen as it climbs (merged first so the bent faces shade smoothly)
+  geo0.deleteAttribute('uv'); const geo = mergeVertices(geo0, 1e-5);
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), t = Math.max(0, (x + 2.2) / 5.0); p.setZ(i, p.getZ(i) + 2.4 * Math.pow(t, 1.7)); }
+  geo.computeVertexNormals(); return geo;
+}
+const arrowGeo = bendOut(new THREE.ExtrudeGeometry(polyArrowShape(AP, 0.17, 0.48, 0.8, 0.1), { depth: 0.2, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.07, bevelSegments: 6, curveSegments: 8, steps: 1 }));
+// subdivide along x for the bend: rebuild via tessellation of the shape triangles is coarse, so re-extrude with more steps is not
+// possible along the outline; instead the shape outline gets extra points (below) so the bend stays smooth.
+const arrow = new THREE.Group();
+const arrowMesh = new THREE.Mesh(arrowGeo, chrome); arrowMesh.castShadow = true; arrow.add(arrowMesh);
+const coreGeo = bendOut(new THREE.ExtrudeGeometry(polyArrowShape(AP, 0.05, 0.2, 0.38, 0.1), { depth: 0.04, bevelEnabled: false }));
+const core = new THREE.Mesh(coreGeo, limeGlow); core.position.z = 0.31; arrow.add(core);
+arrow.position.set(0, -0.05, 0.42); tablet.add(arrow);
+
+tablet.position.set(-0.15, 2.72, -0.1);
+tablet.rotation.set(-0.08, 0.52, 0.0);
+scene.add(tablet);
+
+// ---------- pedestal: reflective dark disc with lime neon ring
+function disc(r, h, bev, mat) {
+  const pts = [new THREE.Vector2(0, -h / 2)];
+  const seg = 10;
+  pts.push(new THREE.Vector2(r - bev, -h / 2));
+  for (let i = 0; i <= seg; i++) { const a = -Math.PI / 2 + (i / seg) * Math.PI / 2; pts.push(new THREE.Vector2(r - bev + Math.cos(a) * bev, -h / 2 + bev + Math.sin(a) * bev)); }
+  for (let i = 0; i <= seg; i++) { const a = (i / seg) * Math.PI / 2; pts.push(new THREE.Vector2(r - bev + Math.cos(a) * bev, h / 2 - bev + Math.sin(a) * bev)); }
+  pts.push(new THREE.Vector2(0, h / 2));
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 160), mat); m.receiveShadow = true; m.castShadow = true; return m;
+}
+const pedTop = new THREE.MeshPhysicalMaterial({ color: 0x15181d, metalness: 0.85, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.03 });
+const ped1 = disc(3.9, 0.42, 0.12, pedTop); ped1.position.y = 0.21; scene.add(ped1);
+const ped2 = disc(4.3, 0.32, 0.1, blackChrome); ped2.position.y = -0.16; scene.add(ped2);
+// mirror-gloss top: real reflection of the tablet, dimmed and faded to the rim
+const mirrorShader = { name: 'PedestalMirror', uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null } },
+  vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec2 vP;
+    void main() { vUv = textureMatrix * vec4(position, 1.0); vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform vec3 color; uniform sampler2D tDiffuse; varying vec4 vUv; varying vec2 vP;
+    void main() { vec4 b = texture2DProj(tDiffuse, vUv); float r = length(vP) / 3.85; float f = 0.5 * (1.0 - smoothstep(0.35, 1.0, r));
+      vec3 base = vec3(0.012, 0.013, 0.016) + vec3(0.03, 0.034, 0.04) * (1.0 - r);
+      gl_FragColor = vec4(base + b.rgb * f, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` };
+const mirror = new Reflector(new THREE.CircleGeometry(3.8, 160), { shader: mirrorShader, textureWidth: W * PR, textureHeight: H * PR, clipBias: 0.003, multisample: 4 });
+mirror.rotation.x = -Math.PI / 2; mirror.position.y = 0.422; scene.add(mirror);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(3.93, 0.045, 16, 220), limeGlow); ring.rotation.x = Math.PI / 2; ring.position.y = 0.0; scene.add(ring);
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.45, 0.018, 12, 220), limeGlow); ring2.rotation.x = Math.PI / 2; ring2.position.y = 0.425; scene.add(ring2);
+// chrome cradle the tablet stands in
+const cradle = new THREE.Mesh(new RoundedBoxGeometry(4.9, 0.42, 1.15, 8, 0.16), blackChrome);
+cradle.position.set(-0.05, 0.58, 0.05); cradle.rotation.y = 0.52; cradle.castShadow = true; cradle.receiveShadow = true; scene.add(cradle);
+const cradleLine = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.05, 0.02), limeGlow);
+cradleLine.position.set(0, 0.04, 0.578); cradle.add(cradleLine);
+
+// ---------- glass article cards
+function cardTex(title, seed) {
+  return canvasTex(1024, 720, (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    { const bgc = g.createLinearGradient(0, 0, w * 0.6, h); bgc.addColorStop(0, 'rgba(22,32,16,.86)'); bgc.addColorStop(1, 'rgba(5,8,5,.9)'); g.fillStyle = bgc; g.beginPath(); g.roundRect(0, 0, w, h, 60); g.fill(); }
+    const cg = g.createLinearGradient(0, 0, w, h * 1.2); cg.addColorStop(0, 'rgba(255,255,255,.10)'); cg.addColorStop(0.38, 'rgba(255,255,255,.03)'); cg.addColorStop(0.39, 'rgba(255,255,255,0)'); cg.addColorStop(1, 'rgba(197,237,81,.06)');
+    g.fillStyle = cg; g.beginPath(); g.roundRect(14, 14, w - 28, h - 28, 56); g.fill();
+    g.strokeStyle = 'rgba(197,237,81,.95)'; g.lineWidth = 7; g.shadowColor = '#c5ed51'; g.shadowBlur = 22;
+    g.beginPath(); g.roundRect(14, 14, w - 28, h - 28, 56); g.stroke();
+    g.shadowBlur = 0;
+    // thumbnail
+    g.fillStyle = 'rgba(10,16,8,.75)'; g.beginPath(); g.roundRect(70, 80, 380, 300, 26); g.fill();
+    let r = seed; const rr = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+    g.strokeStyle = '#c5ed51'; g.lineWidth = 12; g.lineJoin = 'round'; g.shadowColor = '#c5ed51'; g.shadowBlur = 16; g.beginPath();
+    for (let i = 0; i <= 7; i++) { const x = 100 + i * 46, y = 330 - i * 26 - rr() * 60; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    g.shadowBlur = 0;
+    g.fillStyle = '#c5ed51'; g.font = '800 62px Arial'; g.textBaseline = 'middle'; g.fillText(title, 500, 130);
+    g.fillStyle = '#f4f6f8'; g.beginPath(); g.roundRect(500, 200, 430, 40, 20); g.fill(); g.beginPath(); g.roundRect(500, 262, 320, 40, 20); g.fill();
+    g.fillStyle = 'rgba(200,208,216,.6)';
+    for (let y = 450; y < 640; y += 52) { g.beginPath(); g.roundRect(70, y, 560 + rr() * 300, 24, 12); g.fill(); }
+  });
+}
+const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x0c1409, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.82,
+  clearcoat: 0.5, clearcoatRoughness: 0.03, specularIntensity: 0.6, envMapIntensity: 0.22, depthWrite: false });
+function card(title, seed, w = 2.2) {
+  const g = new THREE.Group(), h = w * 720 / 1024;
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, h, 0.14, 8, 0.07), glassMat); g.add(slab);
+  const fr = roundRectShape(w + 0.05, h + 0.05, 0.19); fr.holes.push(roundRectPath(w - 0.03, h - 0.03, 0.16));
+  const frGeo = new THREE.ExtrudeGeometry(fr, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 6, curveSegments: 24 }); frGeo.translate(0, 0, -0.06);
+  const frame = new THREE.Mesh(frGeo, chrome); frame.castShadow = true; g.add(frame);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.97, h * 0.96), new THREE.MeshBasicMaterial({ map: cardTex(title, seed), transparent: true, toneMapped: false, depthWrite: false }));
+  face.position.z = 0.075; g.add(face);
+  return g;
+}
+const cardA = card('MARKETS', 13, 2.5); cardA.position.set(-4.2, 4.3, -0.6); cardA.rotation.set(-0.16, 0.78, 0.14); scene.add(cardA);
+const cardB = card('ANALYSIS', 29, 2.3); cardB.position.set(4.35, 2.1, 0.9); cardB.rotation.set(-0.18, -0.68, -0.12); scene.add(cardB);
+
+// ---------- coins
+function coin(mat, faceMat, r = 0.78, ringGlowFace = false) {
+  const g = new THREE.Group();
+  const pts = []; const t = 0.2, seg = 8;
+  pts.push(new THREE.Vector2(0, -t / 2));
+  for (let i = 0; i <= seg; i++) { const a = -Math.PI / 2 + (i / seg) * Math.PI; pts.push(new THREE.Vector2(r - 0.06 + Math.cos(a) * 0.06 + 0.0, Math.sin(a) * t / 2)); }
+  pts.push(new THREE.Vector2(0, t / 2));
+  const edge = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), mat); edge.castShadow = true; g.add(edge);
+  // raised rim + embossed rising-bars symbol on both faces
+  for (const s of [1, -1]) {
+    const rimS = new THREE.Shape(); rimS.absarc(0, 0, r - 0.08, 0, Math.PI * 2); const hole = new THREE.Path(); hole.absarc(0, 0, r - 0.17, 0, Math.PI * 2, true); rimS.holes.push(hole);
+    const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(rimS, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 3, curveSegments: 64 }), mat);
+    const sym = new THREE.Group();
+    [[-0.27, 0.22], [-0.03, 0.36], [0.21, 0.52]].forEach(([x, hgt]) => {
+      const b = new THREE.Mesh(new THREE.ExtrudeGeometry(roundRectShape(0.15, hgt, 0.03), { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 3 }), faceMat);
+      b.position.set(x, -0.25 + hgt / 2, 0); sym.add(b);
+    });
+    const ar = new THREE.Mesh(new THREE.ExtrudeGeometry(polyArrowShape([[-0.42, -0.05], [-0.12, 0.17], [0.05, 0.05], [0.34, 0.34]].map(([x, y]) => new THREE.Vector2(x, y)), 0.035, 0.09, 0.14), { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 2 }), faceMat);
+    ar.position.z = 0.02; sym.add(ar);
+    const face = new THREE.Group(); face.add(rim, sym); face.position.z = s * t / 2; if (s < 0) face.rotation.y = Math.PI;
+    // rotate faces so the lathe (y axis) becomes the coin axis
+    g.add(face);
+  }
+  // lathe axis is y: turn the edge so the coin axis is z like the faces
+  edge.rotation.x = Math.PI / 2;
+  if (ringGlowFace) for (const z of [t / 2 + 0.032, -t / 2 - 0.032]) { const nr = new THREE.Mesh(new THREE.TorusGeometry(r - 0.125, 0.018, 10, 96), limeGlow); nr.position.z = z; g.add(nr); }
+  return g;
+}
+const coinFaceGold = new THREE.MeshPhysicalMaterial({ color: 0xf6c860, metalness: 1, roughness: 0.18, clearcoat: 0.8 });
+const coin1 = coin(gold, coinFaceGold, 0.82); coin1.position.set(-3.55, 1.25, 2.1); coin1.rotation.set(-0.25, 0.55, 0.18); scene.add(coin1);
+const coin2 = coin(chrome, chrome, 0.62, true); coin2.position.set(-2.55, 6.05, 0.2); coin2.rotation.set(0.15, 0.7, -0.2); scene.add(coin2);
+const coin3 = coin(gold, coinFaceGold, 0.5); coin3.position.set(2.35, 0.98, 2.55); coin3.rotation.set(-0.12, -0.42, 0.08); scene.add(coin3);
+
+// ---------- lights
+const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(5, 11, 9); key.castShadow = true;
+key.shadow.mapSize.set(4096, 4096); Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); key.shadow.radius = 8; key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
+scene.add(key);
+const rimL = new THREE.DirectionalLight(0xd8e8ff, 2.0); rimL.position.set(-9, 6, -7); scene.add(rimL);
+const rimR = new THREE.DirectionalLight(0xffffff, 1.2); rimR.position.set(9, 4, -6); scene.add(rimR);
+const limeFill = new THREE.PointLight(LIME, 18, 10, 2); limeFill.position.set(0.5, 1.2, 3.2); scene.add(limeFill);
+const limeBack = new THREE.PointLight(LIME, 14, 9, 2); limeBack.position.set(0, 4.5, -2.5); scene.add(limeBack);
+
+// ---------- glow (alpha gradients: they survive the transparent background)
+function radial(stops) { return canvasTex(512, 512, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); stops.forEach(([o, c]) => rg.addColorStop(o, c)); g.fillStyle = rg; g.fillRect(0, 0, w, w); }); }
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(197,237,81,.62)'], [0.4, 'rgba(170,225,70,.26)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+halo.scale.set(13, 9.5, 1); halo.position.set(0.3, 3.0, -3.2); scene.add(halo);
+// ring glow on the pedestal plane
+const ringGlowTex = canvasTex(1024, 1024, (g, w) => {
+  const rg = g.createRadialGradient(w / 2, w / 2, w * 0.40, w / 2, w / 2, w / 2);
+  rg.addColorStop(0, 'rgba(197,237,81,0)'); rg.addColorStop(0.42, 'rgba(197,237,81,.55)'); rg.addColorStop(0.55, 'rgba(197,237,81,.18)'); rg.addColorStop(1, 'rgba(197,237,81,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, w);
+});
+const ringGlow = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ map: ringGlowTex, transparent: true, depthWrite: false, toneMapped: false }));
+ringGlow.rotation.x = -Math.PI / 2; ringGlow.position.y = 0.0; scene.add(ringGlow);
+// lime pool on the pedestal top in front of the screen
+const pool = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 7.4), new THREE.MeshBasicMaterial({ map: radial([[0, 'rgba(197,237,81,.30)'], [0.6, 'rgba(197,237,81,.06)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+pool.rotation.x = -Math.PI / 2; pool.position.set(0.3, 0.432, 1.2); scene.add(pool);
+
+const tipGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(210,245,110,.55)'], [0.35, 'rgba(197,237,81,.18)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+tipGlow.scale.set(4.2, 4.2, 1); tablet.updateMatrixWorld(true); tablet.localToWorld(tipGlow.position.set(2.4, 2.0, 1.0)); tipGlow.position.z -= 1.2; scene.add(tipGlow);
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>

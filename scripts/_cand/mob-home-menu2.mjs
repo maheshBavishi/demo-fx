@@ -1,0 +1,21 @@
+import { chromium } from '@playwright/test';
+const OUT='C:/Users/Prince/AppData/Local/Temp/claude/4819cdb7b6137ad4/f40113d8-3aeb-45a7-8ca3-259e5006ee83/scratchpad/agents/mob-home/';
+const browser=await chromium.launch({channel:'chrome'});
+const ctx=await browser.newContext({viewport:{width:360,height:780},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+const page=await ctx.newPage();
+await page.goto('http://127.0.0.1:4173/',{waitUntil:'load'});await page.waitForTimeout(3000);
+await page.tap('button[aria-label="Toggle navigation menu"]');await page.waitForTimeout(900);
+const btn=page.locator('[class*=mobile] >> text=/^Markets$/i').first();
+console.log('count',await page.locator('[class*=mobile] >> text=/^Markets$/i').count());
+await btn.tap({timeout:5000}).catch(e=>console.log('tapfail',e.message.slice(0,200)));
+await page.waitForTimeout(800);
+await page.screenshot({path:OUT+'menu-360-markets.png'});
+const drawer=await page.evaluate(()=>{const d=document.querySelector('[class*=mobileMenu],[class*=mobileNav]');if(!d)return null;const cs=getComputedStyle(d);const b=d.getBoundingClientRect();return {cls:d.className,bg:cs.backgroundColor,bf:cs.backdropFilter,h:b.height,top:b.top,oy:cs.overflowY,maxh:cs.maxHeight};});
+console.log(JSON.stringify(drawer));
+const chain=await page.evaluate(()=>{const out=[];let n=document.querySelector("[class*=mobileNavList]");while(n&&n!==document.body){const cs=getComputedStyle(n),b=n.getBoundingClientRect();out.push({cls:n.className.toString().slice(0,80),top:Math.round(b.top),h:Math.round(b.height),sh:n.scrollHeight,oy:cs.overflowY,maxh:cs.maxHeight,bg:cs.backgroundColor,bgi:cs.backgroundImage.slice(0,60),bf:cs.backdropFilter,pos:cs.position});n=n.parentElement;}return out;});console.log(JSON.stringify(chain,null,1));await page.mouse.wheel(0,400);await page.evaluate(()=>{});
+console.log('after esc open?',await page.evaluate(()=>{const d=document.querySelector('[class*=mobileMenu],[class*=mobileNav]');return d?getComputedStyle(d).opacity+' '+d.getBoundingClientRect().height:null}));
+// step glow
+await page.tap('button[aria-label="Toggle navigation menu"]').catch(()=>{});
+const g=await page.evaluate(()=>{const out=[];for(const e of document.querySelectorAll('[class*=stepsToAutomated] *')){const cs=getComputedStyle(e);const b=e.getBoundingClientRect();if(b.width>100&&/rgb\(197, 237, 81\)|rgba\(197, 237, 81/.test(cs.backgroundColor+cs.backgroundImage)&&!/button/i.test(e.tagName))out.push({cls:e.className.toString().replace(/stepsToAutomated-module-scss-module__\w+__/g,'.'),w:Math.round(b.width),h:Math.round(b.height),br:cs.borderRadius,filter:cs.filter,bg:(cs.backgroundImage+' '+cs.backgroundColor).slice(0,140),op:cs.opacity,pos:cs.position,z:cs.zIndex});}return out;});
+console.log(JSON.stringify(g,null,1));
+await browser.close();

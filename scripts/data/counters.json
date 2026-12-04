@@ -1,0 +1,238 @@
+{
+ "/": [],
+ "/account-type": [
+  {
+   "hostClass": "accountTypeBanner-module-scss-module__C_a4yW__statValue",
+   "index": 0,
+   "final": "0.0"
+  },
+  {
+   "hostClass": "accountTypeBanner-module-scss-module__C_a4yW__statValue",
+   "index": 1,
+   "final": "1:2000"
+  },
+  {
+   "hostClass": "accountTypeBanner-module-scss-module__C_a4yW__statValue",
+   "index": 2,
+   "final": "< 12"
+  },
+  {
+   "hostClass": "accountTypeBanner-module-scss-module__C_a4yW__statValue",
+   "index": 3,
+   "final": "0.00"
+  }
+ ],
+ "/blog": [],
+ "/company": [],
+ "/contact": [],
+ "/forex": [
+  {
+   "hostClass": "forexBanner-module-scss-module__IBHMtW__statValue",
+   "index": 0,
+   "final": "0.0"
+  },
+  {
+   "hostClass": "forexBanner-module-scss-module__IBHMtW__statValue",
+   "index": 1,
+   "final": "1:500"
+  },
+  {
+   "hostClass": "forexBanner-module-scss-module__IBHMtW__statValue",
+   "index": 2,
+   "final": "< 15"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "$9.6T+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "89%"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "$3T+"
+  }
+ ],
+ "/metals": [
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 0,
+   "final": "0.1"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 1,
+   "final": "1:200"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 2,
+   "final": "< 12"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "$250B+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "0.10 pips"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "99.98%"
+  }
+ ],
+ "/indices": [
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 0,
+   "final": "0.4"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 1,
+   "final": "1:200"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 2,
+   "final": "$0"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "$50T+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "0.4 pts"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "24/5"
+  }
+ ],
+ "/commodities": [
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 0,
+   "final": "0.03"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 1,
+   "final": "1:100"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 2,
+   "final": "15+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "$4.5T+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "0.03 pts"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "1:100"
+  }
+ ],
+ "/stock": [
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 0,
+   "final": "0.0"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 1,
+   "final": "1:20"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 2,
+   "final": "500+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "500+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "1:20"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "$0"
+  }
+ ],
+ "/crypto": [
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 0,
+   "final": "24/7"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 1,
+   "final": "1:50"
+  },
+  {
+   "hostClass": "marketHeroBanner-module-scss-module__3M-mGG__statValue",
+   "index": 2,
+   "final": "$0"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 0,
+   "final": "$120B+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 1,
+   "final": "100+"
+  },
+  {
+   "hostClass": "contentSection-module-scss-module__vHfrvG__statNumber",
+   "index": 2,
+   "final": "24/7/365"
+  }
+ ],
+ "/introducing-broker": [],
+ "/privacy-policy": [],
+ "/risk-disclosure": [],
+ "/restricted-countries": [],
+ "/kyc-policy": [],
+ "/client-agreement": [],
+ "/privacy": [],
+ "/kyc": [],
+ "/restricted": [],
+ "/terms": [],
+ "/blog/algorithmic-execution-api-webhooks-retail-traders": [],
+ "/blog/gold-silver-central-bank-accumulation-trends": [],
+ "/blog/institutional-trading-strategies-volatile-forex-markets": [],
+ "/blog/macroeconomic-catalysts-nfp-cpi-currency-pairs": [],
+ "/blog/mastering-candlestick-confirmation-order-flow": [],
+ "/blog/mt5-vs-ctrader-choosing-trading-terminal": [],
+ "/blog/risk-management-position-sizing-drawdown-control": [],
+ "/blog/understanding-multi-asset-liquidity-zero-pip-spreads": []
+}

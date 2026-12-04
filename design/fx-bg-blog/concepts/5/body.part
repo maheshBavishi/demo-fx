@@ -1,0 +1,184 @@
+
+// =====================================================================================================================
+// Concept 5 "Insight lens": a large chrome magnifying glass held over a floating dark-glass market report (candles,
+// trend line, tickers); the lens shows the chart magnified. A glossy lime 3D arrow climbs out of the chart past the
+// lens; a gold and a chrome coin float beside it. No pedestal: it floats, like the Forex / Stock / Indices pictures.
+// =====================================================================================================================
+camera.fov = 30; camera.updateProjectionMatrix();
+camera.position.set(0.6, 1.2, 22); camera.lookAt(0.2, 0.15, 0);
+
+// ---------- the report: a dark-glass panel with a chart drawn on it (reused, zoomed, for the lens)
+const PW = 7.8, PH = 4.9, TXW = 2400, TXH = Math.round(TXW * PH / PW);
+const CANDLES5 = [[0.10, 0.20, 0.05, 0.25], [0.20, 0.14, 0.10, 0.24], [0.14, 0.30, 0.12, 0.33], [0.30, 0.26, 0.21, 0.35],
+  [0.26, 0.41, 0.24, 0.45], [0.41, 0.36, 0.31, 0.45], [0.36, 0.52, 0.34, 0.56], [0.52, 0.48, 0.44, 0.57], [0.48, 0.63, 0.46, 0.67],
+  [0.63, 0.58, 0.54, 0.68], [0.58, 0.76, 0.56, 0.80], [0.76, 0.88, 0.72, 0.92]];
+const CH = { x0: 150, x1: TXW - 150, y0: 420, y1: TXH - 190 };
+const cy = (v) => CH.y1 - v * (CH.y1 - CH.y0);
+const cx = (i) => CH.x0 + 90 + i * ((CH.x1 - CH.x0 - 180) / (CANDLES5.length - 1));
+function drawReport(g, w, h) {
+  const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#16210f'); bg.addColorStop(0.45, '#080c07'); bg.addColorStop(1, '#020302');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  const rg = g.createRadialGradient(w * 0.68, h * 0.5, 0, w * 0.68, h * 0.5, w * 0.6); rg.addColorStop(0, 'rgba(197,237,81,.13)'); rg.addColorStop(1, 'rgba(197,237,81,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  // header: INSIGHTS pill, title, ticker chips
+  g.textBaseline = 'middle';
+  g.lineWidth = 6; g.strokeStyle = '#c5ed51'; g.fillStyle = 'rgba(197,237,81,.16)'; g.shadowColor = 'rgba(197,237,81,.9)'; g.shadowBlur = 20;
+  g.beginPath(); g.roundRect(150, 96, 330, 92, 46); g.fill(); g.stroke(); g.shadowBlur = 0;
+  g.fillStyle = '#d9ff7a'; g.font = '800 50px Arial'; g.fillText('INSIGHTS', 196, 144);
+  g.fillStyle = '#f2f4f6'; g.font = '800 92px Arial'; g.fillText('Market Outlook', 530, 146);
+  g.fillStyle = 'rgba(200,208,216,.7)'; g.font = '600 46px Arial'; g.fillText('EUR/USD  ·  Daily analysis', 152, 262);
+  [['XAU/USD', '+1.8%'], ['EUR/USD', '+2.4%']].forEach(([t, p], i) => {
+    const x = w - 150 - 430 - i * 470, y = 96;
+    g.fillStyle = 'rgba(255,255,255,.06)'; g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(x, y, 430, 92, 24); g.fill(); g.stroke();
+    g.fillStyle = '#e8ebee'; g.font = '700 44px Arial'; g.fillText(t, x + 30, y + 48);
+    g.fillStyle = '#c5ed51'; g.font = '800 44px Arial'; g.fillText(p, x + 268, y + 48);
+  });
+  // grid + axis labels
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 2;
+  for (let k = 0; k <= 5; k++) { const y = CH.y0 + k * (CH.y1 - CH.y0) / 5; g.beginPath(); g.moveTo(CH.x0, y); g.lineTo(CH.x1, y); g.stroke(); }
+  for (let k = 0; k <= 8; k++) { const x = CH.x0 + k * (CH.x1 - CH.x0) / 8; g.beginPath(); g.moveTo(x, CH.y0); g.lineTo(x, CH.y1); g.stroke(); }
+  // area under the trend
+  const pts = CANDLES5.map((c, i) => [cx(i), cy((c[0] + c[1]) / 2 + 0.06)]);
+  const ag = g.createLinearGradient(0, CH.y0, 0, CH.y1); ag.addColorStop(0, 'rgba(197,237,81,.30)'); ag.addColorStop(1, 'rgba(197,237,81,0)');
+  g.fillStyle = ag; g.beginPath(); g.moveTo(pts[0][0], CH.y1); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(pts[pts.length - 1][0], CH.y1); g.closePath(); g.fill();
+  // candles
+  const bw = 78;
+  CANDLES5.forEach(([o, c, lo, hi], i) => {
+    const up = c >= o, x = cx(i);
+    g.strokeStyle = up ? '#c5ed51' : '#7d8590'; g.lineWidth = 8; g.shadowColor = up ? 'rgba(197,237,81,.85)' : 'transparent'; g.shadowBlur = up ? 22 : 0;
+    g.beginPath(); g.moveTo(x, cy(hi)); g.lineTo(x, cy(lo)); g.stroke();
+    const top = cy(Math.max(o, c)), bot = cy(Math.min(o, c));
+    if (up) { const cg = g.createLinearGradient(0, top, 0, bot); cg.addColorStop(0, '#eaff9e'); cg.addColorStop(1, '#8fbf2c'); g.fillStyle = cg; } else g.fillStyle = '#4a5058';
+    g.beginPath(); g.roundRect(x - bw / 2, top, bw, Math.max(16, bot - top), 12); g.fill(); g.shadowBlur = 0;
+  });
+  // trend line
+  g.strokeStyle = '#f0ffc0'; g.lineWidth = 10; g.lineJoin = 'round'; g.shadowColor = '#c5ed51'; g.shadowBlur = 30;
+  g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); g.shadowBlur = 0;
+  // price tag at the last point
+  const [lx, ly] = pts[pts.length - 1];
+  g.fillStyle = '#c5ed51'; g.beginPath(); g.roundRect(lx - 250, ly - 150, 230, 80, 18); g.fill();
+  g.fillStyle = '#0b1004'; g.font = '800 44px Arial'; g.fillText('1.0942', lx - 226, ly - 109);
+  // footer text lines (the article)
+  g.fillStyle = 'rgba(200,208,216,.38)';
+  g.beginPath(); g.roundRect(150, h - 118, 900, 30, 15); g.fill(); g.beginPath(); g.roundRect(1090, h - 118, 520, 30, 15); g.fill();
+}
+const reportTex = canvasTex(TXW, TXH, drawReport);
+
+const report = new THREE.Group();
+{ const slab = new THREE.Mesh(new RoundedBoxGeometry(PW + 0.16, PH + 0.16, 0.22, 8, 0.1), darkGlass); report.add(slab);
+  const fr = roundRectShape(PW + 0.22, PH + 0.22, 0.26); fr.holes.push(roundRectPath(PW + 0.02, PH + 0.02, 0.2));
+  const frGeo = new THREE.ExtrudeGeometry(fr, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.045, bevelSegments: 8, curveSegments: 24 }); frGeo.translate(0, 0, -0.08);
+  report.add(new THREE.Mesh(frGeo, chrome));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: reportTex, toneMapped: false }));
+  face.position.z = 0.112; face.name = 'face'; report.add(face);
+  // glass sheen over the screen
+  const sheen = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.05, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, envMapIntensity: 0.55, depthWrite: false }));
+  sheen.position.z = 0.118; report.add(sheen);
+  // lime edge seam under the frame
+  const seam = new THREE.Mesh(new THREE.BoxGeometry(PW - 0.6, 0.03, 0.03), limeGlow); seam.position.set(0, -PH / 2 - 0.16, 0.06); report.add(seam);
+}
+report.position.set(-1.2, 0.85, -1.6); report.rotation.set(-0.04, 0.3, 0.015); scene.add(report);
+report.updateMatrixWorld(true);
+
+// ---------- the magnifying glass
+const LR = 1.62;          // lens radius
+const mag = new THREE.Group();
+// chrome bezel: a rounded ring (lathe of a rounded rectangle section)
+{ const sec = []; const r0 = LR - 0.04, r1 = LR + 0.3, d = 0.42, rr = 0.12, seg = 8;
+  const corner = (cx2, cy2, a0) => { for (let i = 0; i <= seg; i++) { const a = a0 + (i / seg) * Math.PI / 2; sec.push(new THREE.Vector2(cx2 + Math.cos(a) * rr, cy2 + Math.sin(a) * rr)); } };
+  corner(r1 - rr, -d / 2 + rr, -Math.PI / 2); corner(r1 - rr, d / 2 - rr, 0); corner(r0 + rr, d / 2 - rr, Math.PI / 2); corner(r0 + rr, -d / 2 + rr, Math.PI);
+  sec.push(sec[0].clone());
+  const bez = new THREE.Mesh(new THREE.LatheGeometry(sec, 200), chrome); bez.rotation.x = Math.PI / 2; mag.add(bez);
+  // black-chrome inner step and lime neon ring on the front face
+  const step = new THREE.Mesh(new THREE.TorusGeometry(LR + 0.02, 0.06, 16, 200), blackChrome); step.position.z = 0.17; mag.add(step);
+  const neon = new THREE.Mesh(new THREE.TorusGeometry(LR + 0.15, 0.028, 12, 200), limeGlow); neon.position.z = 0.215; mag.add(neon);
+}
+// what the lens shows: the report behind it, magnified (drawn, so it is sharp and exact)
+const lensDisc = new THREE.Mesh(new THREE.CircleGeometry(LR - 0.02, 128), new THREE.MeshBasicMaterial({ toneMapped: false }));
+lensDisc.position.z = -0.12; mag.add(lensDisc);
+// lens glass: plano-convex, clear, with strong reflections
+{ const prof = [], n = 48, sag = 0.2;
+  for (let i = 0; i <= n; i++) { const r = (i / n) * (LR - 0.01); prof.push(new THREE.Vector2(r, 0.04 + sag * (1 - (r / LR) ** 2))); }
+  prof.push(new THREE.Vector2(LR - 0.01, -0.06)); prof.push(new THREE.Vector2(0, -0.06));
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0, roughness: 0.04,
+    specularIntensity: 1, envMapIntensity: 0.9, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+  const lens = new THREE.Mesh(new THREE.LatheGeometry(prof, 128), glass); lens.rotation.x = Math.PI / 2; mag.add(lens); }
+// handle, down-right: chrome collar, lime band, glossy black grip, chrome cap
+const HA = -0.92;                                   // direction (radians from +x)
+{ const h = new THREE.Group();
+  const prof = [[0, 0], [0.2, 0], [0.2, 0.16], [0.26, 0.24], [0.26, 0.62], [0.23, 0.68], [0.23, 0.72]].map(([r, y]) => new THREE.Vector2(r, y));
+  const collar = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), chrome); h.add(collar);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.245, 0.12, 96), limeGlow); band.position.y = 0.8; h.add(band);
+  const grip = []; const L0 = 0.86, L1 = 3.55;
+  for (let i = 0; i <= 40; i++) { const t = i / 40, y = L0 + t * (L1 - L0), r = 0.25 + 0.07 * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 0.03 * t; grip.push(new THREE.Vector2(r, y)); }
+  const gripM = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, L0), ...grip, new THREE.Vector2(0, L1)], 96),
+    new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, metalness: 0.2, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.3 }));
+  h.add(gripM);
+  // thin lime groove lines on the grip
+  for (const y of [1.25, 1.4]) { const g2 = new THREE.Mesh(new THREE.TorusGeometry(0.315, 0.012, 8, 96), limeGlow); g2.rotation.x = Math.PI / 2; g2.position.y = y; h.add(g2); }
+  const capP = []; for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI / 2; capP.push(new THREE.Vector2(0.33 * Math.cos(a), L1 + 0.22 * Math.sin(a))); }
+  const cap = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, L1 - 0.02), new THREE.Vector2(0.33, L1 - 0.02), ...capP], 96), chrome); h.add(cap);
+  const capRing = new THREE.Mesh(new THREE.TorusGeometry(0.335, 0.02, 8, 96), limeGlow); capRing.rotation.x = Math.PI / 2; capRing.position.y = L1 - 0.03; h.add(capRing);
+  h.rotation.z = HA - Math.PI / 2; h.position.set(Math.cos(HA) * (LR + 0.26), Math.sin(HA) * (LR + 0.26), 0);
+  mag.add(h); }
+mag.position.set(1.85, 0.05, 2.2); mag.rotation.set(0.12, -0.34, 0.0); scene.add(mag);
+mag.updateMatrixWorld(true);
+
+// magnified view: find where the camera looks through the lens centre onto the report, draw the report zoomed there
+{ const ray = new THREE.Raycaster(), c = mag.localToWorld(new THREE.Vector3(0, 0, 0));
+  ray.set(camera.position, c.clone().sub(camera.position).normalize());
+  const hit = ray.intersectObject(report.getObjectByName('face'))[0];
+  const u = 0.8, v = 0.56; void hit;
+  const ZOOM = 1.6, S = 1024;
+  const tex = canvasTex(S, S, (g) => {
+    const pxPerWorld = TXW / PW, regionR = (LR / ZOOM) * pxPerWorld, k = (S / 2) / regionR;
+    g.save(); g.beginPath(); g.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2); g.clip();
+    g.fillStyle = '#030403'; g.fillRect(0, 0, S, S);
+    g.translate(S / 2, S / 2); g.scale(k, k); g.translate(-u * TXW, -(1 - v) * TXH); drawReport(g, TXW, TXH); g.restore();
+    // lens depth: darker, slightly green rim; bright inner edge
+    const vg = g.createRadialGradient(S / 2, S / 2, S * 0.3, S / 2, S / 2, S / 2); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(0.82, 'rgba(0,0,0,.18)'); vg.addColorStop(1, 'rgba(2,6,0,.75)');
+    g.fillStyle = vg; g.fillRect(0, 0, S, S);
+    g.strokeStyle = 'rgba(220,255,150,.35)'; g.lineWidth = 6; g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 8, 0, Math.PI * 2); g.stroke();
+  });
+  lensDisc.material.map = tex; lensDisc.material.needsUpdate = true; }
+
+// ---------- glossy lime arrow climbing out of the chart, past the lens, to the top right
+{ const P = [[-6.3, -3.4], [-4.5, -1.75], [-3.5, -2.45], [-1.75, -0.55], [-0.95, -1.1], [0.45, 2.75]].map(([x, y]) => new THREE.Vector2(x, y));
+  const shape = polyArrowShape(P, 0.2, 0.56, 0.95);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.3, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.08, bevelSegments: 8, curveSegments: 8 });
+  geo.translate(0, 0, -0.15);
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xb4e83a, emissive: LIME, emissiveIntensity: 0.16, metalness: 0.55, roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.2 });
+  const arrow5 = new THREE.Mesh(geo, mat);
+  arrow5.position.set(0.15, 0.15, 0.6); arrow5.rotation.set(0.05, 0.22, 0); scene.add(arrow5);
+  // glow sprite at the tip
+  arrow5.updateMatrixWorld(true);
+  const tip = arrow5.localToWorld(new THREE.Vector3(0.45 + 0.5, 2.75 + 0.85, 0));
+  scene.userData.tip = tip; }
+
+// ---------- coins
+COIN_PART_HERE
+const coinG = coin(gold, coinFaceGold, 0.86); coinG.position.set(-5.4, 0.9, 1.4); coinG.rotation.set(-0.15, 0.62, 0.22); scene.add(coinG);
+const coinC = coin(chrome, chrome, 0.62, true); coinC.position.set(-1.4, -3.55, 2.6); coinC.rotation.set(-0.55, -0.35, 0.1); scene.add(coinC);
+const coinS = coin(gold, coinFaceGold, 0.46); coinS.position.set(4.9, 3.2, 0.8); coinS.rotation.set(0.2, -0.6, -0.25); /* top-right corner is kept clear for the page's Market Analysis tag */
+
+// ---------- lights
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(5, 10, 9); scene.add(key);
+const rimL = new THREE.DirectionalLight(0xd8e8ff, 1.8); rimL.position.set(-9, 6, -7); scene.add(rimL);
+const rimR = new THREE.DirectionalLight(0xffffff, 1.2); rimR.position.set(9, 4, -6); scene.add(rimR);
+const limeFill = new THREE.PointLight(LIME, 22, 12, 2); limeFill.position.set(-0.5, -0.5, 4.5); /* the lime point light made hot glints on the glass: the studio environment already has lime panels */
+
+// ---------- glow (alpha gradients survive the transparent background)
+function radial(stops) { return canvasTex(512, 512, (g, w) => { const rg = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); stops.forEach(([o, c]) => rg.addColorStop(o, c)); g.fillStyle = rg; g.fillRect(0, 0, w, w); }); }
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(197,237,81,.5)'], [0.42, 'rgba(160,215,60,.2)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+halo.scale.set(15, 11, 1); halo.position.set(-0.4, 0.8, -4.5); scene.add(halo);
+const tipGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(225,255,140,.75)'], [0.3, 'rgba(197,237,81,.25)'], [1, 'rgba(0,0,0,0)']]), transparent: true, depthWrite: false, toneMapped: false }));
+tipGlow.scale.set(3.4, 3.4, 1); tipGlow.position.copy(scene.userData.tip); tipGlow.position.z -= 0.6; scene.add(tipGlow);
+// sparkles
+{ const sp = radial([[0, 'rgba(240,255,190,1)'], [0.18, 'rgba(197,237,81,.6)'], [1, 'rgba(0,0,0,0)']]);
+  [[-3.2, 3.6, 0.5, 0.5], [3.9, -1.2, 1.5, 0.42], [-6.2, -1.6, 0.2, 0.36], [2.6, 4.3, -0.5, 0.34], [5.8, 1.0, 0.3, 0.3], [-4.6, -3.6, 1, 0.3], [0.2, 4.6, -1, 0.26]].forEach(([x, y, z, s]) => {
+    const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: sp, transparent: true, depthWrite: false, toneMapped: false })); m.scale.set(s, s, 1); m.position.set(x, y, z); scene.add(m); }); }
+
+renderer.render(scene, camera);
+window.__done = true;
+</script></body></html>

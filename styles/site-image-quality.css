@@ -1,0 +1,22 @@
+/* Preserve image detail and composition in the existing cards and dashboard panel. */
+html body img[src*="/assets/images/blog/"][class$="__leadImg"],
+html body img[src*="/assets/images/blog/"][class$="__thumbImg"],
+html body img[src*="/quality/trading-dashboard-original"] { object-fit:contain!important; background-color:transparent; }
+html body img[src*="/assets/images/blog/"][class$="__leadImg"],
+html body img[src*="/assets/images/blog/"][class$="__thumbImg"] { background:#000; }
+
+/* Match the rendered panoramic stage, not the phone's narrow viewport, when choosing detail. */
+@media(max-width:767px) {
+  html body .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/commodities-img"])::before {
+    background-image:linear-gradient(180deg,transparent 97%,rgba(0,0,0,.7)),linear-gradient(90deg,rgba(4,5,7,.74),rgba(4,5,7,.2)),image-set(url('/fx-bg/commodities/com-bg-7680.avif') type('image/avif'),url('/fx-bg/commodities/com-bg-7680.webp') type('image/webp'))!important;
+  }
+  html body .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/indices_3d"])::before {
+    background-image:linear-gradient(180deg,transparent 88%,rgb(4 8 6 / 70%)),linear-gradient(180deg,rgb(4 8 6 / 72%),rgb(4 8 6 / 45%) 55%,rgb(4 8 6 / 15%)),image-set(url('/fx-bg/indices/indices-bg.avif') type('image/avif'),url('/fx-bg/indices/indices-bg.webp') type('image/webp'))!important;
+  }
+  html body .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/stock_3d"])::before {
+    background-image:linear-gradient(180deg,rgba(3,6,12,.6),rgba(3,6,12,.45) 40%,rgba(3,6,12,.2) 62%,rgba(3,6,12,.15) 85%,rgba(0,0,0,.6)),image-set(url('/fx-bg/stock/stock-bg-7680.avif') type('image/avif'),url('/fx-bg/stock/stock-bg-7680.webp') type('image/webp'))!important;
+  }
+  html body .contactHero-module-scss-module__kCjsEG__contactHero::before {
+    background-image:image-set(url('/fx-bg/contact/contact-bg-7680.avif') type('image/avif'),url('/fx-bg/contact/contact-bg-7680.webp') type('image/webp'))!important;
+  }
+}

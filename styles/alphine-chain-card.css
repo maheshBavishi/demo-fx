@@ -1,0 +1,30 @@
+/* Preserve the approved complete artwork and its original chip/logo geometry. */
+html [class*="oneEcosystem"] [class*="alphineChainCard"] {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #050605;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: none;
+}
+html [class*="alphineChainCard"]::before,
+html [class*="alphineChainCard"]::after { display: none; }
+.fx-chain-card { position: relative; width: 100%; }
+.fx-chain-window { overflow: hidden; width: 100%; }
+.fx-chain-canvas { position: relative; width: 100%; }
+.fx-chain-card .fx-chain-image { display: block; width: 100%; height: auto; max-width: none; margin: 0; object-fit: contain; }
+/* Desktop copy is baked into the supplied artwork; retain the heading and description for screen readers. */
+.fx-chain-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  html [class*="oneEcosystem"] [class*="alphineChainCard"] { border: 1px solid #69762b; border-radius: 24px; }
+  .fx-chain-copy { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; padding: 24px 24px 0; }
+  .fx-chain-copy span { display: inline-block; padding: 4px 11px; border: 1px solid #778f22; border-radius: 99px; background: #202807; color: #c9f747; font-weight: 600; font-size: 11px; line-height: 1.2; text-transform: uppercase; }
+  .fx-chain-copy h3 { margin: 14px 0 12px; color: #f6f7f4; font-size: 24px; line-height: 1.2; letter-spacing: -.8px; }
+  .fx-chain-copy p { max-width: 40ch; margin: 0; color: #a8b0bb; font-size: 14px; line-height: 1.65; }
+  /* Crop only the text-bearing left portion on phones; keep every chip edge and its logo intact. */
+  .fx-chain-canvas { width: 193.897%; margin-left: -89.202%; margin-top: -5.07%; }
+  .fx-chain-window { margin-top: 16px; aspect-ratio: 1065 / 650; }
+}

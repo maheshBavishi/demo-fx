@@ -1,0 +1,20 @@
+/* Apply this class to your existing footer. Text remains live HTML. */
+.fxlyf-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #070808;
+  color: #f5f6f3;
+}
+.fxlyf-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("./fxlyf-footer-background.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+/* The SVG's neon group is already 20% opacity. Do not fade the whole footer. */

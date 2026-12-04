@@ -1,0 +1,65 @@
+[
+  {
+    "label": "Minimum Deposit",
+    "standard": "$50",
+    "plus": "$250",
+    "pro": "$1,000"
+  },
+  {
+    "label": "Spreads From",
+    "standard": "1.2 pips",
+    "plus": "0.6 pips",
+    "pro": "0.0 pips (raw)"
+  },
+  {
+    "label": "Commission Per Lot",
+    "standard": "None",
+    "plus": "$3 per lot per side",
+    "pro": "$3.50 per lot per side"
+  },
+  {
+    "label": "Maximum Leverage",
+    "standard": "Up to 1:1000",
+    "plus": "Up to 1:500",
+    "pro": "Up to 1:200",
+    "withhold": "A7"
+  },
+  {
+    "label": "Execution Model",
+    "standard": "Market execution",
+    "plus": "STP, no dealing-desk intervention",
+    "pro": "ECN, direct market access"
+  },
+  {
+    "label": "Order Execution Speed",
+    "standard": "< 18ms",
+    "plus": "< 14ms",
+    "pro": "< 9ms (Equinix NY4)",
+    "withhold": "B2"
+  },
+  {
+    "label": "Order Book Depth (L2)",
+    "standard": "Standard",
+    "plus": "Enhanced",
+    "pro": "Full Institutional L2"
+  },
+  {
+    "label": "Negative Balance Protection",
+    "standard": "Included",
+    "plus": "Included",
+    "pro": "Included",
+    "withhold": "B11"
+  },
+  {
+    "label": "Dedicated Account Manager",
+    "standard": "Ticket / Chat",
+    "plus": "Priority Chat",
+    "pro": "1-on-1 Dedicated"
+  },
+  {
+    "label": "Algorithmic / EA Trading",
+    "standard": "Supported",
+    "plus": "Supported",
+    "pro": "Ultra-low Latency API"
+  }
+]

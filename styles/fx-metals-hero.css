@@ -1,0 +1,147 @@
+/* Metals page hero background: components/backgrounds/MetalsHeroBackdrop.tsx (docs/FXLYF-3D-BACKGROUNDS.md).
+   Picture: the 8K remaster (scripts/remaster-metals-8k.py + build-metals-background.mjs), AVIF 10-bit with WebP
+   fallback, size chosen below by viewport width + pixel density (8K only for very large / high-density screens);
+   phones get a slice of the right part. Motion: ONE canvas (lib/fx-bg/metals-canvas.ts) - no CSS/SVG animation on the
+   artwork any more (the SVG layer repainted the whole hero every frame on the main thread). CSS animations left here:
+   the star glints on the bars and the floating price tags (compositor-only: transform / opacity / translate).
+   Keyframes start with "fx-metals-": the component pauses them off screen and in hidden tabs. */
+
+.fx-metals-hero { isolation: isolate; background-color: #050505; }
+/* fill the whole first screen: no dark band under the backdrop. Block layout, so the content stays where it is. */
+.fx-metals-hero { min-height: 100vh; min-height: 100svh; }
+/* the captured lime glows would tint the gold scene green */
+.fx-metals-hero > [class*="__glowCenter"], .fx-metals-hero > [class*="__glowRight"] { display: none; }
+
+/* ---- which picture: one custom property, used by the stage here and by the local site's still ::before (same file,
+   so the browser downloads it once). Device px needed ~ stage width x density; stage width = max(viewport, 1.74 x
+   height). ---- */
+.fx-metals-hero {
+  --fxm-ratio: 1654 / 951;
+  --fxm-img: image-set(
+    url(/fx-bg/metals/metals-8k-1920.avif) type("image/avif") 1x, url(/fx-bg/metals/metals-8k-1920.webp) type("image/webp") 1x,
+    url(/fx-bg/metals/metals-8k-2560.avif) type("image/avif") 1.3x, url(/fx-bg/metals/metals-8k-2560.webp) type("image/webp") 1.3x,
+    url(/fx-bg/metals/metals-8k-3840.avif) type("image/avif") 2x, url(/fx-bg/metals/metals-8k-3840.webp) type("image/webp") 2x,
+    url(/fx-bg/metals/metals-8k-5120.avif) type("image/avif") 2.6x, url(/fx-bg/metals/metals-8k-5120.webp) type("image/webp") 2.6x);
+  --fxm-img-old: url(/fx-bg/metals/metals-8k-2560.webp);
+}
+@media (min-width: 1921px) {
+  .fx-metals-hero { --fxm-img: image-set(
+    url(/fx-bg/metals/metals-8k-2560.avif) type("image/avif") 1x, url(/fx-bg/metals/metals-8k-2560.webp) type("image/webp") 1x,
+    url(/fx-bg/metals/metals-8k-3840.avif) type("image/avif") 1.5x, url(/fx-bg/metals/metals-8k-3840.webp) type("image/webp") 1.5x,
+    url(/fx-bg/metals/metals-8k-5120.avif) type("image/avif") 2x, url(/fx-bg/metals/metals-8k-5120.webp) type("image/webp") 2x,
+    url(/fx-bg/metals/metals-8k-7680.avif) type("image/avif") 2.6x, url(/fx-bg/metals/metals-8k-7680.webp) type("image/webp") 2.6x); }
+}
+@media (min-width: 2561px) {
+  .fx-metals-hero { --fxm-img: image-set(
+    url(/fx-bg/metals/metals-8k-3840.avif) type("image/avif") 1x, url(/fx-bg/metals/metals-8k-3840.webp) type("image/webp") 1x,
+    url(/fx-bg/metals/metals-8k-5120.avif) type("image/avif") 1.4x, url(/fx-bg/metals/metals-8k-5120.webp) type("image/webp") 1.4x,
+    url(/fx-bg/metals/metals-8k-7680.avif) type("image/avif") 1.8x, url(/fx-bg/metals/metals-8k-7680.webp) type("image/webp") 1.8x); }
+}
+@media (min-width: 3841px) {
+  .fx-metals-hero { --fxm-img: image-set(
+    url(/fx-bg/metals/metals-8k-7680.avif) type("image/avif") 1x, url(/fx-bg/metals/metals-8k-7680.webp) type("image/webp") 1x); }
+}
+/* phones and small tablets: only the right part of the art (from x = 960 of 1654) is ever visible */
+@media (max-width: 768px) {
+  .fx-metals-hero {
+    --fxm-ratio: 694 / 951;
+    --fxm-img: image-set(
+      url(/fx-bg/metals/metals-8k-m-720.avif) type("image/avif") 1x, url(/fx-bg/metals/metals-8k-m-720.webp) type("image/webp") 1x,
+      url(/fx-bg/metals/metals-8k-m-1440.avif) type("image/avif") 2x, url(/fx-bg/metals/metals-8k-m-1440.webp) type("image/webp") 2x,
+      url(/fx-bg/metals/metals-8k-m-2160.avif) type("image/avif") 3x, url(/fx-bg/metals/metals-8k-m-2160.webp) type("image/webp") 3x);
+    --fxm-img-old: url(/fx-bg/metals/metals-8k-m-1440.webp);
+  }
+}
+
+.fx-metals-bg {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  container-type: size;
+}
+
+/* The picture's own box, drawn like object-fit: cover, right-aligned and vertically centred: the canvas maps the
+   art the same way. Fallbacks: a plain WebP for browsers without image-set types, then painted panels. */
+.fx-metals-bg__stage {
+  position: absolute; right: 0; top: 50%;
+  width: max(100cqw, calc(100cqh * var(--fxm-ratio))); aspect-ratio: var(--fxm-ratio);
+  translate: 0 -50%;
+  background:
+    radial-gradient(ellipse 22% 30% at 76% 30%, rgb(214 160 82 / 32%), transparent 70%),
+    radial-gradient(ellipse 30% 9% at 74% 66%, rgb(214 160 82 / 16%), transparent 70%),
+    linear-gradient(90deg, #050505 40%, transparent 62%),
+    linear-gradient(180deg, transparent 40%, #050505 62%),
+    repeating-linear-gradient(90deg, #0b0b0b 0 3.1%, #1a1714 3.25%, #0b0b0b 3.4%) 0 0 / 100% 62% no-repeat,
+    #050505;
+}
+.fx-metals-bg__stage::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--fxm-img) 0 0 / 100% 100% no-repeat;
+}
+@supports not (background-image: image-set(url("/x.avif") type("image/avif") 1x)) {
+  .fx-metals-bg__stage::before { background-image: var(--fxm-img-old); }
+}
+
+/* the animation layer: one canvas over the picture, under the text scrim */
+.fx-metals-bg__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Keep the hero text above and readable. */
+.fx-metals-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgb(5 5 5 / 55%) 0, rgb(5 5 5 / 18%) 38%, transparent 55%);
+}
+@media (max-width: 1024px) {
+  .fx-metals-bg::after { background: linear-gradient(90deg, rgb(5 5 5 / 76%) 0, rgb(5 5 5 / 44%) 54%, transparent 78%); }
+}
+@media (max-width: 768px) {
+  /* One column: the panels sit behind the text, so darken more, most at the top where the text is. */
+  .fx-metals-bg::after { background: linear-gradient(180deg, rgb(5 5 5 / 80%) 0, rgb(5 5 5 / 55%) 55%, rgb(5 5 5 / 25%) 100%); }
+}
+
+/* ---- Bars: glints, inside the artwork column, in exactly the bars picture's box (1100x653, centred,
+   as tall as the wrapper, which is as tall as the picture). ---- */
+.fx-metals-bars {
+  position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1100 / 653; translate: -50% 0;
+  z-index: 3; pointer-events: none;
+}
+/* Four-point star glints on the bar edges. */
+.fx-metals-bars__glint {
+  position: absolute; width: 5.5%; aspect-ratio: 1; translate: -50% -50%; opacity: 0; mix-blend-mode: screen;
+  background:
+    radial-gradient(closest-side, #fff 0, rgb(255 244 214 / 85%) 12%, rgb(255 214 140 / 25%) 35%, transparent 60%),
+    linear-gradient(90deg, transparent 0, rgb(255 248 228 / 90%) 50%, transparent 100%) 50% 50% / 100% 5% no-repeat,
+    linear-gradient(0deg, transparent 0, rgb(255 248 228 / 90%) 50%, transparent 100%) 50% 50% / 5% 100% no-repeat;
+  will-change: transform, opacity;
+  animation: fx-metals-glint 7.5s ease-in-out infinite;
+}
+@keyframes fx-metals-glint {
+  0%, 74%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); }
+  82% { opacity: 1; transform: scale(1) rotate(45deg); }
+  90% { opacity: 0; transform: scale(.35) rotate(90deg); }
+}
+
+/* The page's own floating price tags drift gently (translate, so their hover styles keep working). Keep the
+   bottom-right execution chip clear of the PALLADIUM inscription on the front bar across desktop and mobile. */
+.fx-metals-hero [class*="__floatingCard"] { animation: fx-metals-float 6s ease-in-out infinite; will-change: translate; }
+.fx-metals-hero [class*="__cardBottomRight"] { animation-duration: 7s; animation-delay: -2.3s; }
+.fx-metals-hero [class*="__cardBottomLeft"] { animation-duration: 6.6s; animation-delay: -4.1s; }
+@media (min-width: 769px) {
+  .fx-metals-hero [class*="__floatingCard"][class*="__cardBottomRight"] { bottom: calc(8% - 56px) !important; right: -3% !important; }
+}
+@media (max-width: 768px) {
+  .fx-metals-hero { padding-bottom: 82px !important; }
+  .fx-metals-hero [class*="__floatingCard"][class*="__cardBottomRight"] { bottom: -66px !important; right: 0 !important; }
+}
+@media (max-width: 568px) {
+  .fx-metals-hero { padding-bottom: 72px !important; }
+  .fx-metals-hero [class*="__floatingCard"][class*="__cardBottomRight"] { bottom: -56px !important; right: 0 !important; }
+}
+@keyframes fx-metals-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-metals-bars__glint, .fx-metals-hero [class*="__floatingCard"] { animation: none !important; }
+  .fx-metals-bg__canvas { display: none; }
+}
+
+@media print { .fx-metals-bg, .fx-metals-bars { display: none; } }

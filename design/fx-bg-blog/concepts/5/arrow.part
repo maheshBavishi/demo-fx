@@ -1,0 +1,25 @@
+function densify(P, stepLen) {
+  const out = [P[0]];
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.max(1, Math.ceil(a.distanceTo(b) / stepLen)); for (let k = 1; k <= n; k++) out.push(a.clone().lerp(b, k / n)); }
+  return out;
+}
+function polyArrowShape(P0, hw, hh, hl, stepLen = 0) {
+  const P = stepLen ? densify(P0, stepLen) : P0;
+  const L = [], R = [];
+  const seg = (i) => new THREE.Vector2().subVectors(P[i + 1], P[i]).normalize();
+  const nrm = (d) => new THREE.Vector2(-d.y, d.x);
+  for (let i = 0; i < P.length; i++) {
+    let off;
+    if (i === 0) off = nrm(seg(0)).multiplyScalar(hw);
+    else if (i === P.length - 1) off = nrm(seg(i - 1)).multiplyScalar(hw);
+    else { const n1 = nrm(seg(i - 1)), n2 = nrm(seg(i)); const m = n1.clone().add(n2).normalize(); off = m.multiplyScalar(hw / Math.max(0.35, m.dot(n1))); }
+    L.push(P[i].clone().add(off)); R.push(P[i].clone().sub(off));
+  }
+  const d = seg(P.length - 2), n = nrm(d), E = P[P.length - 1];
+  const s = new THREE.Shape(); s.moveTo(L[0].x, L[0].y);
+  L.forEach((p) => s.lineTo(p.x, p.y));
+  const a = E.clone().add(n.clone().multiplyScalar(hh)), tipP = E.clone().add(d.clone().multiplyScalar(hl)), b = E.clone().sub(n.clone().multiplyScalar(hh));
+  s.lineTo(a.x, a.y); s.lineTo(tipP.x, tipP.y); s.lineTo(b.x, b.y);
+  for (let i = R.length - 1; i >= 0; i--) s.lineTo(R[i].x, R[i].y);
+  s.closePath(); return s;
+}

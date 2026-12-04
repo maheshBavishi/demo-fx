@@ -1,0 +1,81 @@
+@font-face { font-family:InterTightReference; font-style:normal; font-weight:400 700; font-display:swap; src:url("/fonts/footer-reference/InterTight-Latin.woff2") format("woff2"); }
+/* Footer proportions and typography matched to the supplied 1643 × 957 reference. */
+html body footer[class*="footer-module"][class$="__footer"] {
+  color:#f3f3f3; background:#050606!important; isolation:isolate; overflow:clip;
+  padding:95px 0 64px; min-height:58.2471vw; font-family:InterTightReference,Arial,sans-serif;
+
+  /* The supplied reference is static. Keep legacy decorative FX from being
+     reintroduced by a stale tab or an older captured-page script. */
+  &, &::before, &::after { animation:none!important; transition:none!important; }
+  & > .fxlyf-footer-fx { display:none!important; animation:none!important; transition:none!important; }
+
+  &::before {
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url('/fx-bg/footer/footer-reference-v2-1643.webp') center / 100% 100% no-repeat!important;
+  }
+  & [class$="__footerContainer"] { position:relative; z-index:2; width:84.18%; max-width:1600px; margin:0 auto; padding:0; }
+  & [class$="__topGrid"] { display:grid; grid-template-columns:1.44fr 1.34fr .94fr .94fr 1.54fr; gap:36px; align-items:start; }
+  & [class$="__brandCol"] { display:flex; flex-direction:column; gap:18px; }
+  & [class$="__brandCol"] [class$="__logo"] { height:42px; width:auto; max-width:100%; object-fit:contain; }
+  & [class$="__brandCol"] [class$="__brandDesc"] { color:#ededed; font-size:15px; line-height:24.5px; max-width:100%; margin:0; }
+  & [class$="__brandCol"] [class$="__socialIcons"] { gap:11px; padding-top:6px; }
+  & [class$="__brandCol"] [class$="__socialIcons"] [class$="__socialBtn"] { width:34px; height:34px; color:#eee; background:#ffffff08; border-color:#ffffff12; }
+  & [class$="__col"] { gap:18px; min-width:0; }
+  & [class$="__topGrid"] > [class$="__col"]:nth-child(2) { gap:14px; }
+  & [class$="__col"] [class$="__colTitle"], & [class$="__subscribeCol"] [class$="__colTitle"] { font-family:InterTightReference,Arial,sans-serif; font-weight:600; font-size:18px; line-height:24px; color:#f7f7f7; letter-spacing:0; margin:3px 0 0; }
+  & [class$="__col"] [class$="__titleWrap"] { gap:5px; }
+  & [class$="__col"] [class$="__accentBar"] { width:28px; height:2px; background:#c5ed51; }
+  & [class$="__companyInfo"] { gap:12px; }
+  & [class$="__companyInfo"] [class$="__infoBlock"] { gap:0; }
+  & [class$="__companyInfo"] [class$="__infoBlock"] :is([class$="__infoLabel"],[class$="__infoValue"],[class$="__infoLink"]) { color:#ededed!important; font-family:InterTightReference,Arial,sans-serif; font-family:inherit; font-size:14px; line-height:21px; }
+  & [class$="__linkList"] { gap:14px; }
+  & [class$="__linkList"] [class$="__linkItem"] { color:#ededed; font-size:15px; line-height:21px; }
+  & [class$="__linkList"] [class$="__linkItem"]:hover { color:#c5ed51; }
+  & [class$="__subscribeCol"] { min-width:0; gap:13px; }
+  & [class$="__subscribeCol"] [class$="__subscribeDesc"] { color:#ededed; font-size:15px; line-height:22.5px; }
+  & [class$="__subscribeCol"] [class$="__subscribeForm"] { margin-top:4px; gap:12px; }
+  & [class$="__subscribeCol"] [class$="__inputWrap"] { min-height:50px; padding:4px 4px 4px 20px; background:#ffffff05; border-color:#ffffff17; }
+  & [class$="__subscribeCol"] [class$="__inputWrap"] [class$="__emailInput"] { font-size:14px; line-height:21px; }
+  & [class$="__subscribeCol"] [class$="__inputWrap"] [class$="__emailInput"]::placeholder { color:#bcbcbc; }
+  & [class$="__subscribeCol"] [class$="__inputWrap"] [class$="__submitBtn"] { height:40px; width:96px; min-width:96px; padding:0 16px; background:#b9ef31; color:#080b05; font-family:InterTightReference,Arial,sans-serif; font-weight:600; font-size:14px; }
+  & [class$="__subscribeCol"] [class$="__checkboxLabel"] { gap:8px; align-items:center; }
+  & [class$="__subscribeCol"] [class$="__checkboxLabel"] [class$="__checkbox"] { width:17px; height:17px; border-radius:2px; border-color:#ffffff29; }
+  & [class$="__subscribeCol"] [class$="__checkboxLabel"] [class$="__checkboxText"] { color:#ededed; font-size:14px; line-height:20px; }
+  & [class$="__divider"] { height:1px; margin:51px 0 34px; background:#ffffff70; }
+  & [class$="__legalSection"] { gap:16px; padding-bottom:32px; }
+  & [class$="__legalSection"] [class$="__legalBlock"] { gap:4px; }
+  & [class$="__legalSection"] [class$="__legalBlock"] [class$="__legalHeading"] { color:#f3f3f3; font-family:InterTightReference,Arial,sans-serif; font-weight:600; font-size:13.5px; line-height:20px; letter-spacing:0; }
+  & [class$="__legalSection"] [class$="__legalBlock"] [class$="__legalText"] { color:#ededed!important; font-size:13px; line-height:21px; margin:0; }
+  & [class$="__bottomBar"] { border-top:1px solid #ffffff70; padding:22px 0 0; }
+  & [class$="__bottomBar"] p { color:#f5f5f5; font-family:InterTightReference,Arial,sans-serif; font-weight:700; font-size:14.5px; line-height:22px; letter-spacing:0; }
+}
+@media(max-width:1279px) {
+  html body footer[class*="footer-module"][class$="__footer"] {
+    min-height:0; padding:64px 0 48px;
+    &::before { background:url('/fx-bg/footer/footer-reference-v2-top.webp') center top / 100% auto no-repeat,url('/fx-bg/footer/footer-reference-v2-bottom.webp') center bottom / 100% auto no-repeat,#050606!important; }
+    & [class$="__footerContainer"] { width:calc(100% - 64px); }
+    & [class$="__topGrid"] { grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+    & [class$="__subscribeCol"] { grid-column:span 2; max-width:480px; }
+  }
+}
+@media(max-width:900px) {
+  html body footer[class*="footer-module"][class$="__footer"] {
+    & [class$="__footerContainer"] { width:calc(100% - 40px); }
+    & [class$="__topGrid"] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; }
+    & [class$="__brandCol"] { grid-column:span 2; max-width:420px; }
+  }
+}
+@media(max-width:600px) {
+  html body footer[class*="footer-module"][class$="__footer"] {
+    padding:54px 0 46px;
+    &::before { background:url('/fx-bg/footer/footer-reference-v2-top.webp') center top / 100% auto no-repeat,url('/fx-bg/footer/footer-reference-v2-bottom.webp') center bottom / 100% auto no-repeat,#050606!important; }
+    & [class$="__footerContainer"] { width:calc(100% - 40px); }
+    & [class$="__topGrid"] { grid-template-columns:minmax(0,1fr); gap:30px; }
+    & [class$="__brandCol"], & [class$="__subscribeCol"] { grid-column:auto; max-width:none; }
+    & [class$="__brandCol"] [class$="__logo"] { height:38px; }
+    & [class$="__brandCol"] [class$="__brandDesc"] { font-size:14px; line-height:23px; }
+    & [class$="__divider"] { margin:32px 0 26px; }
+    & [class$="__legalSection"] { gap:18px; padding-bottom:28px; }
+    & [class$="__legalSection"] [class$="__legalBlock"] [class$="__legalText"] { font-size:12px; line-height:20px; }
+  }
+}

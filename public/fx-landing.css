@@ -1,0 +1,1578 @@
+/* ==========================================================================
+   FXLYF — Sovereign Institutional Forex Design System (?logo=1)
+   Harmonized with the Midnight Navy-Emerald Forex WebGPU Environment
+   & Pinned #C5ED51 3D SDF Particle Logo Centerpiece
+   ========================================================================== */
+
+@font-face {
+  font-family: 'PPNeueMontreal';
+  src: url('/fonts/PPNeueMontreal-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fx-lime: #C5ED51;
+  --fx-lime-bright: #DEFF75;
+  --fx-lime-soft: rgba(197, 237, 81, 0.11);
+  --fx-lime-line: rgba(197, 237, 81, 0.24);
+  --fx-teal: #8BBF3B;
+  --fx-teal-soft: rgba(139, 191, 59, 0.12);
+  --fx-gold: #D4E486;
+  --fx-gold-soft: rgba(212, 228, 134, 0.14);
+  --fx-obsidian: #030603;
+  --fx-obsidian-elev: rgba(7, 13, 6, 0.80);
+  --fx-obsidian-card: rgba(8, 15, 7, 0.76);
+  --fx-hairline: rgba(224, 240, 206, 0.09);
+  --fx-hairline-strong: rgba(197, 237, 81, 0.36);
+  --fx-text: #F6FAF3;
+  --fx-text-2: #A6B69E;
+  --fx-text-3: #687962;
+  --fx-font-display: 'PPNeueMontreal', 'Segoe UI Variable Display', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fx-font-sans: 'Segoe UI Variable Text', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fx-font-mono: 'Cascadia Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Root Page & WebGPU Canvas Integration ──────────────────────────────── */
+html.fx-brand-mode,
+html.fx-brand-mode body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: var(--fx-obsidian) !important;
+  color: var(--fx-text) !important;
+  font-family: var(--fx-font-sans) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  scroll-behavior: smooth !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.fx-brand-mode #__nuxt {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: auto !important;
+}
+
+html.fx-brand-mode #gl-canvas,
+html.fx-brand-mode #gl-canvas canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+}
+
+/* Completely suppress all original Hashgraph Ventures UI chrome */
+html.fx-brand-mode .header-logo,
+html.fx-brand-mode .sound-toggle,
+html.fx-brand-mode .back-button,
+html.fx-brand-mode .scroll-indicator,
+html.fx-brand-mode .navigation,
+html.fx-brand-mode .nav,
+html.fx-brand-mode .outro,
+html.fx-brand-mode .footer,
+html.fx-brand-mode .intro,
+html.fx-brand-mode .investors,
+html.fx-brand-mode .portfolio,
+html.fx-brand-mode .team,
+html.fx-brand-mode .loader,
+html.fx-brand-mode [class*="header-logo"],
+html.fx-brand-mode [class*="sound-toggle"],
+html.fx-brand-mode [class*="scroll-bar"],
+html.fx-brand-mode [class*="scrollbar"],
+html.fx-brand-mode #__nuxt main > *:not(#gl-canvas) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Scroll-choreographed atmospheric veil (keeps Hero luminous, lower sections ultra-clean) */
+#fx-scroll-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 62% at 72% 28%, rgba(12, 22, 9, 0.56) 0%, rgba(3, 6, 3, 0.95) 68%);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  transition: opacity 0.28s ease-out;
+}
+
+#fx-app {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  pointer-events: none;
+}
+
+#fx-app *,
+#fx-app *::before,
+#fx-app *::after {
+  box-sizing: border-box;
+}
+
+.fx-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.fx-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Staged Entrance & Scroll Reveal Choreography (12 Principles) ───────── */
+@keyframes fxRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fxNavDrop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fxLineSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-enter {
+  opacity: 0;
+  animation: fxRiseIn 0.56s var(--fx-ease) forwards;
+  animation-delay: var(--fx-delay, 0ms);
+}
+
+.fx-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.fx-line-mask > span {
+  display: inline-block;
+  opacity: 0;
+  animation: fxLineSlide 0.62s var(--fx-ease) forwards;
+  animation-delay: var(--fx-delay, 180ms);
+}
+
+[data-fx-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.62s var(--fx-ease) var(--fx-stagger, 0ms),
+    transform 0.62s var(--fx-ease) var(--fx-stagger, 0ms);
+}
+
+[data-fx-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ── Sovereign Institutional Navigation ─────────────────────────────────── */
+.fx-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  pointer-events: auto;
+  padding: 22px 0;
+  transition: padding 0.35s var(--fx-ease), background 0.35s var(--fx-ease), border-color 0.35s var(--fx-ease), backdrop-filter 0.35s var(--fx-ease);
+  border-bottom: 1px solid transparent;
+  animation: fxNavDrop 0.52s var(--fx-ease) both;
+}
+
+.fx-nav.is-scrolled {
+  padding: 14px 0;
+  background: rgba(4, 8, 4, 0.84);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom-color: rgba(197, 237, 81, 0.10);
+}
+
+.fx-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.fx-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--fx-text);
+  transition: transform 0.28s var(--fx-ease);
+}
+
+.fx-brand:hover {
+  transform: translateY(-1px);
+}
+
+.fx-brand__mark {
+  width: 28px !important;
+  height: 32px !important;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(197, 237, 81, 0.42));
+  transition: filter 0.3s var(--fx-ease), transform 0.3s var(--fx-ease);
+}
+
+.fx-brand:hover .fx-brand__mark {
+  filter: drop-shadow(0 0 18px rgba(197, 237, 81, 0.65));
+  transform: scale(1.04);
+}
+
+.fx-brand__name {
+  font-family: var(--fx-font-display);
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.fx-brand__sep {
+  width: 1px;
+  height: 15px;
+  background: rgba(216, 185, 110, 0.32);
+}
+
+.fx-brand__edition {
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  color: var(--fx-gold);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.fx-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fx-nav__links a {
+  position: relative;
+  color: var(--fx-text-2);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  padding: 4px 0;
+  transition: color 0.22s ease;
+}
+
+.fx-nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--fx-teal), var(--fx-lime));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--fx-ease);
+}
+
+.fx-nav__links a:hover,
+.fx-nav__links a.is-active {
+  color: #FFFFFF;
+}
+
+.fx-nav__links a:hover::after,
+.fx-nav__links a.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.fx-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.fx-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  color: var(--fx-text-2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 20, 8, 0.68);
+  border: 1px solid rgba(197, 237, 81, 0.20);
+}
+
+.fx-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-lime);
+  box-shadow: 0 0 10px var(--fx-lime);
+  animation: fxBeacon 2.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.fx-pulse-dot--teal {
+  background: var(--fx-teal);
+  box-shadow: 0 0 10px var(--fx-teal);
+}
+
+@keyframes fxBeacon {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.76); }
+}
+
+/* ── Executive Architectural Buttons w/ Sheen Sweep ─────────────────────── */
+.fx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 25px;
+  border-radius: 999px;
+  font-family: var(--fx-font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--fx-ease), box-shadow 0.28s var(--fx-ease), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.fx-btn:active {
+  transform: scale(0.982);
+}
+
+.fx-btn svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0;
+  display: block;
+  transition: transform 0.28s var(--fx-ease);
+}
+
+.fx-btn:hover svg {
+  transform: translateX(3.5px);
+}
+
+.fx-btn--primary {
+  background: linear-gradient(135deg, #D5F868 0%, #C5ED51 55%, #B4E03E 100%);
+  color: #04100B;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.48) inset, 0 10px 30px rgba(197, 237, 81, 0.24);
+}
+
+.fx-btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -115%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.52) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 0.65s var(--fx-ease);
+  pointer-events: none;
+}
+
+.fx-btn--primary:hover {
+  background: linear-gradient(135deg, #E2FF84 0%, #CFF55C 60%, #BCE847 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset, 0 16px 40px rgba(197, 237, 81, 0.36);
+}
+
+.fx-btn--primary:hover::after {
+  left: 145%;
+}
+
+.fx-btn--ghost {
+  background: rgba(10, 18, 8, 0.56);
+  color: var(--fx-text);
+  border-color: rgba(197, 237, 81, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.fx-btn--ghost:hover {
+  border-color: rgba(197, 237, 81, 0.48);
+  background: rgba(197, 237, 81, 0.08);
+  color: var(--fx-lime);
+  transform: translateY(-2px);
+}
+
+.fx-btn--sm {
+  padding: 9px 19px;
+  font-size: 12.5px;
+}
+
+/* ── HERO — Sovereign Institutional Forex Showcase (100vh) ──────────────── */
+.fx-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 114px 0 28px;
+  position: relative;
+  pointer-events: none;
+}
+
+.fx-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 565px) 1fr;
+  align-items: center;
+  gap: 44px;
+  flex: 1;
+}
+
+.fx-hero__content {
+  pointer-events: auto;
+  position: relative;
+  z-index: 5;
+}
+
+.fx-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fx-text-2);
+  background: rgba(10, 18, 8, 0.68);
+  border: 1px solid rgba(197, 237, 81, 0.22);
+  border-radius: 999px;
+  padding: 6px 15px;
+  margin-bottom: 24px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.26);
+}
+
+.fx-kicker-pill strong {
+  color: var(--fx-lime);
+  font-weight: 600;
+}
+
+.fx-hero__title {
+  font-family: var(--fx-font-display);
+  font-size: clamp(46px, 5.2vw, 74px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.042em;
+  margin: 0 0 22px;
+  color: #FFFFFF;
+}
+
+.fx-hero__title .fx-muted {
+  color: rgba(235, 244, 226, 0.56);
+}
+
+.fx-hero__title .fx-lime {
+  background: linear-gradient(96deg, #E4FF88 0%, #C5ED51 58%, #9BC93A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 28px rgba(197, 237, 81, 0.26));
+}
+
+.fx-hero__desc {
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--fx-text-2);
+  max-width: 485px;
+  margin: 0 0 32px;
+}
+
+.fx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+/* Institutional Trust Credentials Bar */
+.fx-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(210, 234, 245, 0.09);
+}
+
+.fx-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--fx-text-2);
+}
+
+.fx-trust-item svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: var(--fx-gold);
+  flex-shrink: 0;
+  display: block;
+}
+
+.fx-hero__stage {
+  min-height: 500px;
+  pointer-events: none;
+  position: relative;
+}
+
+/* Bottom Hero Live Institutional FX Market Ticker Rail */
+.fx-hero__rail {
+  margin-top: auto;
+  padding: 15px 20px;
+  border-radius: 16px;
+  background: rgba(7, 13, 6, 0.68);
+  border: 1px solid rgba(197, 237, 81, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: auto;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+}
+
+.fx-ticker-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px;
+}
+
+.fx-ticker-pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--fx-font-mono);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  transition: background 0.42s var(--fx-ease);
+}
+
+.fx-ticker-pair.tick-up {
+  background: rgba(197, 237, 81, 0.13);
+}
+
+.fx-ticker-pair.tick-down {
+  background: rgba(44, 214, 165, 0.12);
+}
+
+.fx-ticker-pair__sym {
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.fx-ticker-pair__rate {
+  color: var(--fx-text-2);
+}
+
+.fx-ticker-pair__chg {
+  font-size: 10.5px;
+  color: var(--fx-lime);
+}
+
+.fx-ticker-pair__chg.is-neg {
+  color: var(--fx-teal);
+}
+
+.fx-sculpture-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fx-text-2);
+}
+
+.fx-sculpture-badge__sep {
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.fx-sculpture-badge strong {
+  color: var(--fx-gold);
+  font-weight: 600;
+}
+
+/* ── Main Editorial Content Flow ────────────────────────────────────────── */
+.fx-main {
+  position: relative;
+  z-index: 12;
+  pointer-events: auto;
+  background: linear-gradient(180deg, rgba(3, 6, 3, 0) 0%, rgba(3, 6, 3, 0.90) 7%, rgba(3, 6, 3, 0.96) 100%);
+}
+
+.fx-section {
+  padding: 110px 0;
+  scroll-margin-top: 84px;
+  border-top: 1px solid rgba(210, 234, 245, 0.07);
+}
+
+.fx-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fx-lime);
+  margin-bottom: 18px;
+}
+
+.fx-section__title {
+  font-family: var(--fx-font-display);
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.036em;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.fx-section__lead {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--fx-text-2);
+  margin: 0;
+}
+
+/* ── SECTION 1: Institutional Trust & Monumental Hairline Figures ───────── */
+.fx-manifesto {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.fx-manifesto__copy {
+  margin-top: 22px;
+  max-width: 450px;
+}
+
+.fx-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--fx-hairline);
+  border-left: 1px solid var(--fx-hairline);
+}
+
+.fx-figure {
+  padding: 34px 32px;
+  border-right: 1px solid var(--fx-hairline);
+  border-bottom: 1px solid var(--fx-hairline);
+  background: rgba(8, 15, 7, 0.52);
+  transition: background 0.28s ease;
+}
+
+.fx-figure:hover {
+  background: rgba(197, 237, 81, 0.04);
+}
+
+.fx-figure__idx {
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  color: var(--fx-gold);
+  margin-bottom: 16px;
+  letter-spacing: 0.10em;
+}
+
+.fx-figure__val {
+  font-family: var(--fx-font-display);
+  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.fx-figure__val span {
+  color: var(--fx-lime);
+}
+
+.fx-figure__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fx-text);
+  margin-bottom: 4px;
+}
+
+.fx-figure__note {
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  color: var(--fx-text-3);
+}
+
+/* ── SECTION 2: Asymmetric 12-Col Bento Grid w/ Spotlight Borders ───────── */
+.fx-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 52px;
+}
+
+.fx-section-head__left {
+  max-width: 650px;
+}
+
+.fx-section-head__right {
+  max-width: 410px;
+}
+
+.fx-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Mouse-tracking specular spotlight card base */
+.fx-card {
+  position: relative;
+  border-radius: 22px;
+  background: var(--fx-obsidian-card);
+  border: 1px solid rgba(210, 234, 245, 0.09);
+  padding: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color 0.3s ease, transform 0.32s var(--fx-ease), box-shadow 0.32s var(--fx-ease);
+}
+
+.fx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(197, 237, 81, 0.10),
+    rgba(44, 214, 165, 0.04) 40%,
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.fx-card:hover {
+  border-color: rgba(197, 237, 81, 0.34);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.30);
+}
+
+.fx-card:hover::before {
+  opacity: 1;
+}
+
+.fx-span-7 { grid-column: span 7; }
+.fx-span-5 { grid-column: span 5; }
+.fx-span-4 { grid-column: span 4; }
+
+.fx-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.fx-card__tag {
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--fx-lime);
+}
+
+.fx-card__pill {
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  color: var(--fx-gold);
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(216, 185, 110, 0.08);
+  border: 1px solid rgba(216, 185, 110, 0.22);
+}
+
+.fx-card__title {
+  font-family: var(--fx-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 10px;
+}
+
+.fx-card__copy {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--fx-text-2);
+  margin: 0;
+  max-width: 500px;
+}
+
+/* Bespoke Visual Artifacts inside Bento Cards */
+.fx-visual-box {
+  margin-top: 26px;
+  border-radius: 14px;
+  background: rgba(4, 9, 4, 0.88);
+  border: 1px solid rgba(197, 237, 81, 0.10);
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-wave-canvas {
+  display: block;
+  width: 100%;
+  height: 178px;
+}
+
+.fx-topo-svg {
+  display: block;
+  width: 100% !important;
+  height: 178px !important;
+}
+
+@keyframes fxDashFlow {
+  to { stroke-dashoffset: -36; }
+}
+
+.fx-flow-path {
+  stroke-dasharray: 5 7;
+  animation: fxDashFlow 2.8s linear infinite;
+}
+
+.fx-flow-path--slow {
+  stroke-dasharray: 4 10;
+  animation: fxDashFlow 4.4s linear infinite;
+}
+
+/* Regional FX Corridor Latency Matrix Artifact */
+.fx-latency-list {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fx-latency-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fx-font-mono);
+  font-size: 11.5px;
+}
+
+.fx-latency-row__city {
+  color: var(--fx-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.fx-latency-row__bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(210, 234, 245, 0.08);
+  overflow: hidden;
+}
+
+.fx-latency-row__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fx-teal), var(--fx-lime));
+  transition: width 0.6s var(--fx-ease);
+}
+
+.fx-latency-row__ms {
+  text-align: right;
+  color: var(--fx-lime);
+}
+
+/* ── SECTION 3: Interactive Forex Telemetry Workbench ───────────────────── */
+.fx-console {
+  border-radius: 26px;
+  background: rgba(7, 13, 6, 0.88);
+  border: 1px solid rgba(197, 237, 81, 0.12);
+  overflow: hidden;
+  backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.fx-console__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(210, 234, 245, 0.08);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.fx-console__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fx-font-mono);
+  font-size: 11.5px;
+  color: var(--fx-text-2);
+  letter-spacing: 0.06em;
+}
+
+.fx-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(2, 8, 14, 0.65);
+  border: 1px solid rgba(210, 234, 245, 0.09);
+}
+
+.fx-tab {
+  border: none;
+  background: transparent;
+  color: var(--fx-text-2);
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.26s var(--fx-ease), color 0.22s ease, transform 0.2s var(--fx-ease);
+}
+
+.fx-tab:hover {
+  color: #FFFFFF;
+}
+
+.fx-tab.is-active {
+  background: var(--fx-lime);
+  color: #04100B;
+  font-weight: 600;
+}
+
+.fx-console__body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+.fx-console__gauges {
+  padding: 34px 32px;
+  border-right: 1px solid rgba(210, 234, 245, 0.08);
+}
+
+.fx-gauge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.fx-gauge__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--fx-font-mono);
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.fx-gauge__top span:first-child {
+  color: var(--fx-text-2);
+}
+
+.fx-gauge__top span:last-child {
+  color: var(--fx-lime);
+  font-weight: 500;
+}
+
+.fx-gauge__track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(210, 234, 245, 0.07);
+  overflow: hidden;
+}
+
+.fx-gauge__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--fx-teal) 0%, var(--fx-lime) 100%);
+  box-shadow: 0 0 14px rgba(197, 237, 81, 0.32);
+  width: 0%;
+  transition: width 0.62s var(--fx-ease);
+}
+
+.fx-console__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(210, 234, 245, 0.08);
+}
+
+.fx-kpi__val {
+  font-family: var(--fx-font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.fx-kpi__lbl {
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fx-text-3);
+  margin-top: 3px;
+}
+
+.fx-console__feed {
+  padding: 28px 30px;
+  background: rgba(3, 9, 15, 0.60);
+  display: flex;
+  flex-direction: column;
+}
+
+.fx-feed__title {
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fx-text-3);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.fx-feed__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--fx-font-mono);
+  font-size: 11.5px;
+}
+
+@keyframes fxRowSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-feed__row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(210, 234, 245, 0.028);
+  border: 1px solid rgba(210, 234, 245, 0.055);
+  animation: fxRowSlide 0.36s var(--fx-ease) both;
+  animation-delay: var(--fx-row-delay, 0ms);
+}
+
+.fx-feed__time { color: var(--fx-text-3); }
+.fx-feed__msg { color: var(--fx-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-feed__ok {
+  color: var(--fx-lime);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(197, 237, 81, 0.11);
+  border: 1px solid rgba(197, 237, 81, 0.26);
+}
+
+/* ── SECTION 4: Institutional Forex Suite Grid ──────────────────────────── */
+.fx-eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fx-eco-card {
+  padding: 28px;
+  min-height: 224px;
+}
+
+.fx-eco-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.fx-monogram {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(197, 237, 81, 0.11), rgba(44, 214, 165, 0.08));
+  border: 1px solid rgba(197, 237, 81, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fx-lime);
+  transition: transform 0.28s var(--fx-ease), border-color 0.28s ease;
+}
+
+.fx-eco-card:hover .fx-monogram {
+  transform: scale(1.06);
+  border-color: rgba(197, 237, 81, 0.45);
+}
+
+.fx-monogram svg {
+  width: 19px !important;
+  height: 19px !important;
+  display: block;
+}
+
+.fx-eco-card__arrow {
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--fx-text-3);
+  transition: transform 0.26s var(--fx-ease), color 0.25s ease;
+}
+
+.fx-eco-card:hover .fx-eco-card__arrow {
+  transform: translate(3px, -3px);
+  color: var(--fx-lime);
+}
+
+.fx-eco-card__name {
+  font-family: var(--fx-font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 8px;
+}
+
+.fx-eco-card__desc {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--fx-text-2);
+  margin: 0 0 22px;
+}
+
+.fx-eco-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid rgba(210, 234, 245, 0.07);
+  font-family: var(--fx-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.fx-eco-card__foot span:first-child { color: var(--fx-text-3); }
+.fx-eco-card__foot span:last-child { color: var(--fx-lime); }
+
+/* ── SECTION 5: Institutional Onboarding Monolith ───────────────────────── */
+.fx-cta-wrap {
+  padding: 52px 0 112px;
+  scroll-margin-top: 84px;
+}
+
+.fx-monolith {
+  position: relative;
+  border-radius: 28px;
+  padding: 72px 48px;
+  text-align: center;
+  background: radial-gradient(ellipse 68% 58% at 50% 0%, rgba(197, 237, 81, 0.13) 0%, rgba(8, 15, 7, 0.92) 62%);
+  border: 1px solid rgba(197, 237, 81, 0.28);
+  overflow: hidden;
+  backdrop-filter: blur(22px);
+}
+
+.fx-monolith::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fx-gold), var(--fx-lime), transparent);
+}
+
+.fx-monolith__title {
+  font-family: var(--fx-font-display);
+  font-size: clamp(30px, 3.8vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.036em;
+  line-height: 1.08;
+  color: #FFFFFF;
+  max-width: 680px;
+  margin: 0 auto 16px;
+}
+
+.fx-monolith__sub {
+  font-size: 16px;
+  color: var(--fx-text-2);
+  max-width: 540px;
+  margin: 0 auto 36px;
+}
+
+.fx-pill-form {
+  display: flex;
+  align-items: center;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(3, 10, 16, 0.90);
+  border: 1px solid rgba(210, 234, 245, 0.15);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fx-pill-form:focus-within {
+  border-color: rgba(197, 237, 81, 0.55);
+  box-shadow: 0 0 0 4px rgba(197, 237, 81, 0.10);
+}
+
+.fx-pill-form input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px 18px;
+  color: #FFFFFF;
+  font-family: var(--fx-font-sans);
+  font-size: 14px;
+}
+
+.fx-pill-form input::placeholder {
+  color: var(--fx-text-3);
+}
+
+.fx-form-msg {
+  margin-top: 16px;
+  min-height: 22px;
+  font-family: var(--fx-font-mono);
+  font-size: 12px;
+  color: var(--fx-lime);
+}
+
+/* ── SECTION 6: Swiss Institutional Footer ──────────────────────────────── */
+.fx-footer {
+  border-top: 1px solid rgba(197, 237, 81, 0.09);
+  background: #020502;
+  padding: 72px 0 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 44px;
+  margin-bottom: 56px;
+}
+
+.fx-footer__blurb {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fx-text-2);
+  max-width: 320px;
+  margin: 18px 0 0;
+}
+
+.fx-footer__col h4 {
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fx-gold);
+  margin: 0 0 18px;
+}
+
+.fx-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.fx-footer__col a {
+  color: var(--fx-text-2);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.fx-footer__col a:hover {
+  color: var(--fx-lime);
+}
+
+.fx-footer__bottom {
+  padding-top: 24px;
+  border-top: 1px solid rgba(210, 234, 245, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--fx-font-mono);
+  font-size: 11px;
+  color: var(--fx-text-3);
+  letter-spacing: 0.06em;
+}
+
+.fx-footer__clock {
+  color: var(--fx-lime);
+}
+
+/* ── Focus Accessibility & Mobile Drawer ────────────────────────────────── */
+#fx-app a:focus-visible,
+#fx-app button:focus-visible,
+#fx-app input:focus-visible {
+  outline: 2px solid var(--fx-lime);
+  outline-offset: 3px;
+}
+
+.fx-menu-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(210, 234, 245, 0.16);
+  background: rgba(8, 22, 33, 0.60);
+  color: var(--fx-text);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.fx-menu-btn:hover {
+  border-color: var(--fx-lime);
+  color: var(--fx-lime);
+}
+
+.fx-menu-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block;
+}
+
+.fx-mobile-drawer {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 16px;
+  right: 16px;
+  z-index: 58;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(5, 16, 25, 0.96);
+  border: 1px solid rgba(197, 237, 81, 0.26);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  pointer-events: auto;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.fx-mobile-drawer.is-open {
+  display: flex;
+  animation: fxRiseIn 0.3s var(--fx-ease) both;
+}
+
+.fx-mobile-drawer a {
+  color: var(--fx-text);
+  text-decoration: none;
+  font-family: var(--fx-font-display);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.fx-mobile-drawer a:hover {
+  background: rgba(197, 237, 81, 0.09);
+  color: var(--fx-lime);
+}
+
+/* ── Responsive Breakpoints (1920, 1440, 1366, Tablet, Mobile) ──────────── */
+@media (max-width: 1440px) {
+  .fx-wrap { max-width: 1240px; }
+  .fx-hero__grid { grid-template-columns: minmax(0, 525px) 1fr; gap: 36px; }
+}
+
+@media (max-width: 1100px) {
+  .fx-wrap { padding: 0 28px; }
+  .fx-nav__links { display: none; }
+  .fx-menu-btn { display: inline-flex; }
+  .fx-hero {
+    padding: 96px 0 26px;
+    justify-content: flex-start;
+  }
+  .fx-hero__grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+  }
+  .fx-hero__content {
+    max-width: 600px;
+  }
+  .fx-hero__title {
+    font-size: clamp(38px, 6.2vw, 56px);
+    margin-bottom: 16px;
+  }
+  .fx-hero__desc {
+    font-size: 15.5px;
+    margin-bottom: 24px;
+  }
+  .fx-hero__stage {
+    min-height: 42vh;
+  }
+  .fx-manifesto { grid-template-columns: 1fr; gap: 40px; }
+  .fx-span-7, .fx-span-5 { grid-column: span 12; }
+  .fx-console__body { grid-template-columns: 1fr; }
+  .fx-console__gauges { border-right: none; border-bottom: 1px solid rgba(210, 234, 245, 0.08); }
+  .fx-eco-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .fx-wrap { padding: 0 20px; }
+  .fx-nav { padding: 14px 0; }
+  .fx-hero { padding: 76px 0 18px; }
+  .fx-kicker-pill { font-size: 9.5px; letter-spacing: 0.06em; padding: 5px 11px; margin-bottom: 14px; }
+  .fx-hero__title { font-size: 34px; line-height: 1.04; margin-bottom: 14px; }
+  .fx-hero__desc { font-size: 14px; line-height: 1.58; margin-bottom: 18px; }
+  .fx-hero__actions { gap: 10px; margin-bottom: 16px; }
+  .fx-trust-strip { gap: 8px 14px; padding-top: 12px; }
+  .fx-trust-item { font-size: 9.5px; }
+  .fx-btn { padding: 11px 18px; font-size: 12.5px; }
+  .fx-hero__stage { min-height: 46vh; }
+  .fx-hero__rail { padding: 12px 14px; }
+  .fx-ticker-strip { gap: 10px; }
+  .fx-ticker-pair:nth-child(n+4) { display: none; }
+  .fx-section { padding: 76px 0; }
+  .fx-figures, .fx-eco-grid, .fx-footer__grid { grid-template-columns: 1fr; }
+  .fx-live-tag, .fx-brand__sep, .fx-brand__edition { display: none; }
+  .fx-sculpture-badge { font-size: 10px; gap: 8px; }
+  .fx-monolith { padding: 48px 22px; }
+  .fx-pill-form { flex-direction: column; border-radius: 20px; padding: 10px; gap: 10px; }
+  .fx-pill-form input, .fx-pill-form .fx-btn { width: 100%; }
+  .fx-feed__row { grid-template-columns: 62px 1fr auto; gap: 8px; font-size: 10.5px; }
+}
+
+/* ── Reduced Motion Accessibility ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html.fx-brand-mode,
+  html.fx-brand-mode body {
+    scroll-behavior: auto !important;
+  }
+  .fx-nav,
+  .fx-enter,
+  .fx-line-mask > span,
+  .fx-feed__row,
+  .fx-mobile-drawer.is-open {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-fx-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .fx-pulse-dot,
+  .fx-flow-path,
+  .fx-flow-path--slow {
+    animation: none !important;
+  }
+  #fx-app *,
+  #fx-app *::before,
+  #fx-app *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

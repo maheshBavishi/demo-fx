@@ -1,0 +1,224 @@
+{
+  "account-type": [
+    {
+      "step": 1,
+      "title": "Register",
+      "desc": "Create your Fxlyf account in minutes with your email and basic details.",
+      "headline": "Create your account in minutes",
+      "subtext": "Get immediate access to institutional markets with our swift, 256-bit SSL encrypted onboarding process.",
+      "badges": [
+        "Instant Verification",
+        "256-bit Security",
+        "Zero Setup Fees"
+      ],
+      "mockupData": {
+        "title": "Account Registration",
+        "field1": "Status: Ready for Activation",
+        "field2": "Platform: MT5 / WebTrader / Mobile",
+        "field3": "Trading Portal: Client Dashboard"
+      }
+    },
+    {
+      "step": 2,
+      "title": "Verify",
+      "desc": "Complete quick identity verification (KYC) by uploading a valid ID and proof of address.",
+      "headline": "Automated 2-Minute KYC",
+      "subtext": "Comply with tier-1 international regulatory standards with automated AI biometric verification.",
+      "badges": [
+        "AI Document Scanning",
+        "Tier-1 Compliance",
+        "Encrypted Vault"
+      ],
+      "mockupData": {
+        "title": "Identity Verification",
+        "field1": "ID Check: Passed in 90 Secs",
+        "field2": "Compliance: Institutional Grade",
+        "field3": "Account Tier: Fully Unlocked"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Fund",
+      "desc": "Deposit instantly via bank transfer, card, or e-wallet, starting from as little as $50.",
+      "headline": "Instant Multi-Rail Funding",
+      "subtext": "Deposit effortlessly via USDT (TRC-20, BEP-20, ERC-20), bank wire, or Visa/Mastercard with 0% fees.",
+      "badges": [
+        "0% Deposit Fees",
+        "Instant Crypto Rails",
+        "Segregated Bank Vaults"
+      ],
+      "mockupData": {
+        "title": "Deposit Gateway",
+        "field1": "Method: USDT / Visa / Wire",
+        "field2": "Deposit Fee: 0.00%",
+        "field3": "Processing: Instant On-Chain"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Trade",
+      "desc": "Launch MT5, WebTrader, or the mobile app and place your first trade.",
+      "headline": "Execute With Microsecond Speed",
+      "subtext": "Connect to deep institutional liquidity with true raw spreads from 0.0 pips and leverage up to 1:1000.",
+      "badges": [
+        "< 12ms Execution",
+        "Zero Requotes",
+        "80+ FX Currency Pairs"
+      ],
+      "mockupData": {
+        "title": "Live Order Execution",
+        "field1": "Order Type: Market Execution (NDD)",
+        "field2": "Raw Spread: 0.0 Pips",
+        "field3": "Latency: 9.4ms (Equinix NY4)"
+      }
+    }
+  ],
+  "forex": [
+    {
+      "step": 1,
+      "title": "Register",
+      "desc": "Create your Fxlyf account in minutes with your email and basic details.",
+      "headline": "Create Your Global Account",
+      "subtext": "Get immediate access to institutional Forex markets with our swift, encrypted onboarding process.",
+      "badges": [
+        "Instant Verification",
+        "256-bit Security",
+        "Zero Setup Fees"
+      ],
+      "mockupData": {
+        "title": "Account Registration",
+        "field1": "Status: Ready for Activation",
+        "field2": "Platform: All Devices Supported",
+        "field3": "Trading Portal: Client Dashboard"
+      }
+    },
+    {
+      "step": 2,
+      "title": "Verify",
+      "desc": "Complete quick identity verification (KYC) by uploading a valid ID and proof of address.",
+      "headline": "Automated 2-Minute KYC",
+      "subtext": "Comply with tier-1 international regulatory standards with automated AI biometric verification.",
+      "badges": [
+        "AI Document Scanning",
+        "Tier-1 Compliance",
+        "Encrypted Vault"
+      ],
+      "mockupData": {
+        "title": "Identity Verification",
+        "field1": "ID Check: Passed in 90 Secs",
+        "field2": "Compliance: Institutional Grade",
+        "field3": "Account Tier: Unlocked for Trading"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Fund",
+      "desc": "Deposit instantly via bank transfer, card, or e-wallet, starting from as little as $50.",
+      "headline": "Instant Multi-Rail Funding",
+      "subtext": "Deposit effortlessly via USDT (TRC-20, BEP-20, ERC-20), bank wire, or Visa/Mastercard with 0% fees.",
+      "badges": [
+        "0% Deposit Fees",
+        "Instant Crypto Rails",
+        "Segregated Bank Vaults"
+      ],
+      "mockupData": {
+        "title": "Deposit Gateway",
+        "field1": "Method: USDT / Visa / Wire",
+        "field2": "Deposit Fee: 0.00%",
+        "field3": "Processing: Instant On-Chain"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Trade",
+      "desc": "Launch MT5, WebTrader, or the mobile app and place your first trade.",
+      "headline": "Execute With Microsecond Speed",
+      "subtext": "Connect to deep institutional liquidity with true raw spreads from 0.0 pips and leverage up to 1:500.",
+      "badges": [
+        "< 12ms Execution",
+        "Zero Requotes",
+        "80+ FX Currency Pairs"
+      ],
+      "mockupData": {
+        "title": "Live Order Execution",
+        "field1": "Order Type: Market Execution (NDD)",
+        "field2": "Raw Spread: 0.0 Pips",
+        "field3": "Latency: 9.4ms (Equinix NY4)"
+      }
+    }
+  ],
+  "markets": [
+    {
+      "step": 1,
+      "title": "Register",
+      "desc": "Create your Fxlyf account in minutes with your email and basic details.",
+      "headline": "Create Your Global Account",
+      "subtext": "Get immediate access to global multi-asset markets with our swift, encrypted onboarding process.",
+      "badges": [
+        "Instant Verification",
+        "256-bit Security",
+        "Zero Setup Fees"
+      ],
+      "mockupData": {
+        "title": "Account Registration",
+        "field1": "Status: Ready for Activation",
+        "field2": "Platform: All Devices Supported",
+        "field3": "Trading Portal: Client Dashboard"
+      }
+    },
+    {
+      "step": 2,
+      "title": "Verify",
+      "desc": "Complete quick identity verification (KYC) by uploading a valid ID and proof of address.",
+      "headline": "Automated 2-Minute KYC",
+      "subtext": "Comply with tier-1 international regulatory standards with automated AI biometric verification.",
+      "badges": [
+        "AI Document Scanning",
+        "Tier-1 Compliance",
+        "Encrypted Vault"
+      ],
+      "mockupData": {
+        "title": "Identity Verification",
+        "field1": "ID Check: Passed in 90 Secs",
+        "field2": "Compliance: Institutional Grade",
+        "field3": "Account Tier: Unlocked for Trading"
+      }
+    },
+    {
+      "step": 3,
+      "title": "Fund",
+      "desc": "Deposit instantly via bank transfer, card, or e-wallet, starting from as little as $50.",
+      "headline": "Instant Multi-Rail Funding",
+      "subtext": "Deposit effortlessly via USDT (TRC-20, BEP-20, ERC-20), bank wire, or Visa/Mastercard with 0% fees.",
+      "badges": [
+        "0% Deposit Fees",
+        "Instant Crypto Rails",
+        "Segregated Bank Vaults"
+      ],
+      "mockupData": {
+        "title": "Deposit Gateway",
+        "field1": "Method: USDT / Visa / Wire",
+        "field2": "Deposit Fee: 0.00%",
+        "field3": "Processing: Instant On-Chain"
+      }
+    },
+    {
+      "step": 4,
+      "title": "Trade",
+      "desc": "Launch MT5, WebTrader, or the mobile app and place your first trade.",
+      "headline": "Execute With Microsecond Speed",
+      "subtext": "Connect to deep institutional liquidity with ultra-tight spreads and flexible leverage across global markets.",
+      "badges": [
+        "< 12ms Execution",
+        "Zero Requotes",
+        "Multi-Asset CFDs"
+      ],
+      "mockupData": {
+        "title": "Live Order Execution",
+        "field1": "Order Type: Market Execution (NDD)",
+        "field2": "Execution: Institutional STP",
+        "field3": "Latency: 9.4ms (Equinix NY4)"
+      }
+    }
+  ]
+}

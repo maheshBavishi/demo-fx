@@ -1,0 +1,291 @@
+{
+  "updated": "2026-11-22",
+  "project": "C:/Users/Prince/Downloads/FX/fxlyf-next-source (branch reconstruction, local only)",
+  "statuses": [
+    "COMPLETE",
+    "PARTIAL",
+    "BLOCKED",
+    "PENDING BUSINESS APPROVAL",
+    "PENDING LEGAL APPROVAL",
+    "FAILED",
+    "NOT STARTED",
+    "NOT APPLICABLE"
+  ],
+  "criticalPath": [
+    "T-BIZ-1 portal + entity facts",
+    "T-LEGAL-1 counsel review of A1-A9",
+    "T-STG-1 protected staging authorisation"
+  ],
+  "tasks": [
+    {
+      "id": "T-REL-1",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Release/review/original content modes; withhold unapproved content from release builds",
+      "files": [
+        "lib/content-mode.ts",
+        "components/release/*",
+        "app/page.tsx",
+        "app/company/page.tsx",
+        "app/{terms,client-agreement,kyc-policy,kyc,privacy-policy,privacy,restricted-countries,restricted}/page.tsx",
+        "components/sections/{CompanyHero,OurValues,WhyYumePrime,OurStory,CryptoBlock}.tsx",
+        "components/layout/{SiteFooter,PhoneDetail}.tsx",
+        "components/interactive/HowToStart.tsx",
+        "lib/site-config.ts",
+        "app/sitemap.ts"
+      ],
+      "tests": [
+        "tests/unit/release.test.ts",
+        "tests/e2e/release.spec.ts"
+      ],
+      "status": "COMPLETE",
+      "evidence": "content-scan-release.json: 0 blocked on 29 routes"
+    },
+    {
+      "id": "T-REL-2",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Content release gate (rules + scanner + e2e)",
+      "files": [
+        "content/release-rules.json",
+        "scripts/content-scan.mjs",
+        "tests/e2e/release.spec.ts"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "T-REL-3",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Privacy audit: no cookies, no third-party requests (B9, A9)",
+      "files": [
+        "tests/e2e/release.spec.ts"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "T-CMP-A1",
+      "priority": "P0",
+      "owner": "business",
+      "title": "Replacement home copy for withheld Alphine/scheme sections",
+      "dependency": "business-approved facts",
+      "status": "PENDING BUSINESS APPROVAL"
+    },
+    {
+      "id": "T-CMP-A3",
+      "priority": "P0",
+      "owner": "business+counsel",
+      "title": "Regulator, licence number, register link for the operating entity",
+      "dependency": "licence evidence; FSRA does not license forex",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "T-CMP-A4",
+      "priority": "P0",
+      "owner": "business",
+      "title": "Legal entity name, registered address, registration number, jurisdiction",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "T-CMP-A5",
+      "priority": "P0",
+      "owner": "counsel",
+      "title": "Finalise Privacy Policy, Restricted Countries, Terms, Client Agreement, KYC",
+      "status": "PENDING LEGAL APPROVAL"
+    },
+    {
+      "id": "T-CMP-A6",
+      "priority": "P0",
+      "owner": "counsel",
+      "title": "Confirm safeguarding arrangement; align Risk Disclosure wording",
+      "status": "PENDING LEGAL APPROVAL"
+    },
+    {
+      "id": "T-CMP-A7",
+      "priority": "P0",
+      "owner": "business",
+      "title": "Approved leverage/spread table per account, instrument and jurisdiction",
+      "status": "PENDING BUSINESS APPROVAL",
+      "note": "figures withheld from release builds; captured values in lib/business-facts.ts"
+    },
+    {
+      "id": "T-CMP-A8",
+      "priority": "P0",
+      "owner": "business",
+      "title": "Verify support@fxlyf.com and other mailboxes",
+      "status": "PENDING BUSINESS APPROVAL"
+    },
+    {
+      "id": "T-CMP-B",
+      "priority": "P1",
+      "owner": "business+counsel",
+      "title": "B1-B3 withheld in release builds; B4/B6 listed; evidence or approval needed to restore",
+      "status": "PENDING LEGAL APPROVAL"
+    },
+    {
+      "id": "T-CMP-D1",
+      "priority": "P1",
+      "owner": "counsel",
+      "title": "India eligibility / geo-restriction decision (RBI Alert List)",
+      "status": "PENDING LEGAL APPROVAL"
+    },
+    {
+      "id": "T-BIZ-1",
+      "priority": "P1",
+      "owner": "business",
+      "title": "Brokerage platform: portal, registration, demo, IB URLs (+ sandbox)",
+      "dependency": "portal.fxlyf.com is NXDOMAIN",
+      "status": "BLOCKED"
+    },
+    {
+      "id": "T-BIZ-2",
+      "priority": "P1",
+      "owner": "business",
+      "title": "Contact-form receiver and mailing-list provider",
+      "files": [
+        "lib/server/deliver.ts"
+      ],
+      "status": "PARTIAL",
+      "note": "code complete, mock-verified only"
+    },
+    {
+      "id": "T-SEC-1",
+      "priority": "P2",
+      "owner": "lead",
+      "title": "Shared rate-limit store for multi-instance hosting; HSTS on final domain",
+      "status": "BLOCKED",
+      "dependency": "hosting + domain"
+    },
+    {
+      "id": "T-PERF-1",
+      "priority": "P2",
+      "owner": "lead",
+      "title": "Mobile 90+ on picture-led pages (responsive hero images, font subsetting)",
+      "status": "PENDING BUSINESS APPROVAL",
+      "dependency": "image-quality and font-licence sign-off"
+    },
+    {
+      "id": "T-STG-1",
+      "priority": "P3",
+      "owner": "owner",
+      "title": "Protected staging on a separate Vercel project",
+      "status": "BLOCKED",
+      "dependency": "explicit authorisation"
+    },
+    {
+      "id": "T-MON-1",
+      "priority": "P3",
+      "owner": "owner",
+      "title": "Monitoring provider (uptime, errors, RUM)",
+      "status": "NOT STARTED",
+      "dependency": "provider choice"
+    },
+    {
+      "id": "T-REL-4",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Withhold A7/B1/B2/B3 claims in release builds; gate reads visible text",
+      "files": [
+        "components/sections/*",
+        "lib/claims.ts",
+        "content/release-rules.json",
+        "scripts/content-scan.mjs"
+      ],
+      "status": "COMPLETE",
+      "evidence": "content-scan-release-3.json; claims matrix 155/163 withheld"
+    },
+    {
+      "id": "T-REL-5",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Third-party scene assets return 404 while the scene is off (A9)",
+      "files": [
+        "next.config.ts",
+        "tests/e2e/release.spec.ts"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "T-FACT-1",
+      "priority": "P1",
+      "owner": "lead",
+      "title": "Typed business-facts register with approval states",
+      "files": [
+        "lib/business-facts.ts",
+        "tests/unit/release.test.ts"
+      ],
+      "status": "COMPLETE",
+      "note": "no fact approved"
+    },
+    {
+      "id": "T-A11Y-1",
+      "priority": "P2",
+      "owner": "lead",
+      "title": "Accessibility pass (heading order, toggle names, link text)",
+      "files": [
+        "components/release/WithheldDocument.tsx",
+        "components/interactive/FullComparison.tsx",
+        "components/interactive/BlogListClient.tsx"
+      ],
+      "status": "COMPLETE",
+      "note": "manual screen-reader pass not done"
+    },
+    {
+      "id": "T-RIGHTS-1",
+      "priority": "P1",
+      "owner": "owner",
+      "title": "Confirm rights to site images, logo, GeneralSans",
+      "status": "PENDING BUSINESS APPROVAL"
+    },
+    {
+      "id": "T-P6-1",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Withhold the 8 visible claims + UPI row; all gate rules block-level",
+      "status": "COMPLETE",
+      "evidence": "FXLYF-VISIBLE-CLAIMS-REVIEW.md; claims matrix 163/163 withheld"
+    },
+    {
+      "id": "T-P6-2",
+      "priority": "P0",
+      "owner": "lead",
+      "title": "Deploy guard: only release builds may become public",
+      "files": [
+        "lib/deploy-guard.ts",
+        "next.config.ts"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "T-P6-3",
+      "priority": "P1",
+      "owner": "lead",
+      "title": "Keyboard a11y tests; focus ring and dialog focus fixes",
+      "status": "COMPLETE",
+      "note": "manual screen-reader pass NOT performed"
+    },
+    {
+      "id": "T-P6-4",
+      "priority": "P1",
+      "owner": "lead",
+      "title": "Leakage test across client-side navigation",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "T-P6-5",
+      "priority": "P3",
+      "owner": "owner",
+      "title": "Create protected Vercel staging project and run check:staging",
+      "status": "BLOCKED",
+      "dependency": "authorisation + Vercel login"
+    },
+    {
+      "id": "T-P6-6",
+      "priority": "P0",
+      "owner": "owner",
+      "title": "Manual checks: RBI Alert List PDF, FCA Warning List",
+      "status": "NOT STARTED",
+      "dependency": "browser access by a person"
+    }
+  ]
+}

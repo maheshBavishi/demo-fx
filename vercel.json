@@ -1,6 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/_next/static/immutable/:path*", "destination": "/_fx_immutable/:path*" }
+  ],
   "redirects": [
     { "source": "/kyc", "destination": "/kyc-policy", "permanent": true },
     { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },

@@ -15,7 +15,7 @@ function copyPublicFiles(source, relative = '') {
   for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
     const rel = path.posix.join(relative.split(path.sep).join('/'), entry.name);
     const from = path.join(source, entry.name);
-    if (NEVER_PUBLIC.test(rel) || path.resolve(from) === outputRoot || path.resolve(from).startsWith(outputRoot + path.sep)) continue;
+    if (NEVER_PUBLIC.test(rel) || rel.startsWith('styles/captured/') || path.resolve(from) === outputRoot || path.resolve(from).startsWith(outputRoot + path.sep)) continue;
 
     const to = path.join(outputRoot, rel);
     if (entry.isDirectory()) {
@@ -28,8 +28,24 @@ function copyPublicFiles(source, relative = '') {
   }
 }
 
+function copyCapturedStyles(directory, relative = '') {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const rel = path.posix.join(relative, entry.name);
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      copyCapturedStyles(file, rel);
+    } else if (entry.isFile() && /\.css$/i.test(entry.name) && !NEVER_PUBLIC.test(rel)) {
+      const target = path.join(outputRoot, '_fx_immutable', 'chunks', entry.name);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(file, target);
+    }
+  }
+}
+
 fs.mkdirSync(outputRoot, { recursive: true });
 copyPublicFiles(sourceRoot);
+const capturedStyles = path.join(sourceRoot, 'styles', 'captured');
+if (fs.existsSync(capturedStyles)) copyCapturedStyles(capturedStyles);
 
 const homepage = path.join(outputRoot, 'fxlyf-home.html');
 if (!fs.existsSync(homepage)) throw new Error('Homepage file fxlyf-home.html was not found in the build output.');

@@ -1,0 +1,249 @@
+/* ===== Partners (Introducing Broker) hero: the same split layout as the market and Account Types heroes =====
+   Owner (2026-11-26): "set up the partner page design like forex, stock, metals, indices, commodities and account-type".
+   Those heroes have the text on the left (badge, headline, text, buttons), the 3D picture with its glass tags on the
+   right, and the stats row under both, behind a thin line, all in the first screen. The partner hero was one centred
+   column (picture below the fold, stats two screens down). Layout only: same content, same picture and tags.
+   The hero's inner box becomes a grid. Sizes, colours and spacing are measured on the Account Types hero (badge pill,
+   76 px headline scale, 580 px text, stats row 54 px under the buttons behind a 12 % white line, white values, grey
+   labels, glass tags with a white hairline border).
+   Local site: fx-bg/partner/partner-hero.css (linked in introducing-broker/index.html, loaded by fxlyf-site.js on
+   in-site navigation). Rebuild: styles/fx-partner-hero.css (imported by components/sections/IntroducingHero.tsx).
+   Keep both identical. "html" outranks the page's own module rules. */
+@media (min-width: 1025px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 160px; padding-bottom: 60px; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+  /* text column top-aligned (as on Account Types); the empty fifth row absorbs the picture's extra height */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 48px;
+    grid-template-rows: auto auto auto auto 1fr auto; align-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge {
+    grid-column: 1; grid-row: 1; justify-self: start; margin: 0 0 24px; padding: 7px 16px 7px 12px; gap: 10px;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) { color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 {
+    grid-column: 1; grid-row: 2; margin: 0 0 24px; text-align: left; font-size: clamp(44px, 4.15vw, 63px); line-height: 1.02; letter-spacing: -2px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p {
+    grid-column: 1; grid-row: 3; margin: 0 0 36px; text-align: left; max-width: 580px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter { grid-column: 1; grid-row: 4; justify-content: flex-start; margin: 0; flex-wrap: wrap; }
+  /* the picture and its glass tags in the right column, centred against the text */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage {
+    grid-column: 2; grid-row: 1 / 6; align-self: center; justify-self: center;
+    width: 100%; max-width: 600px; height: auto; aspect-ratio: 860 / 600; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper { width: 82%; height: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper > img { width: 100%; max-width: 100%; height: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__stageBackdrop { left: 20%; right: 20%; top: 4%; bottom: 4%; width: auto; height: auto; }
+  /* the glass tags sit around the pyramid (like the tags around the Account Types coin), not across it */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge { padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(11, 18, 33, .82);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .6), 0 0 20px rgba(197, 237, 81, .12); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopLeft { left: -10%; right: auto; top: 3%; bottom: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopRight { left: auto; right: -9%; top: 40%; bottom: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeBottomCenter { left: -6%; right: auto; top: auto; bottom: 1%; }
+  /* the stats row under both columns, behind a thin line, white values and grey labels (as on Account Types) */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip {
+    grid-column: 1 / -1; grid-row: 6; width: 100%; max-width: none; margin: 54px 0 0; padding: 50px 0 0;
+    border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem { align-items: flex-start; justify-content: flex-start; text-align: left; padding: 0; border: 0; background: none; gap: 6px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem > * { text-align: left; align-self: flex-start; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber { color: #fff; font-size: 36px; line-height: 1; letter-spacing: -.5px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel { color: rgba(255, 255, 255, .55); font-size: 13px; letter-spacing: .6px; }
+}
+/* up to 1440 px wide the stage reaches the screen edge: the right-hand tag stays inside it */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopRight { right: -1%; }
+}
+/* short laptop screens: a little less air so the stats row stays in the first screen */
+@media (min-width: 1025px) and (max-height: 820px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 130px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip { margin-top: 32px; padding-top: 30px; }
+}
+
+/* ---- tablets and phones: the same as Account Types on a phone (2026-11-26, owner: Partners "not coming properly
+   like" the other pages). The partner hero was centred, with full-width buttons and the stats in a boxed card; the
+   other heroes are left-aligned: white glass badge, 32 px headline, 15 px text, buttons at their own width one under the
+   other, picture, then the stats in two columns under a thin line (white values, grey upper-case labels). ---- */
+@media (max-width: 1024px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner { align-items: flex-start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge {
+    align-self: flex-start; justify-self: start; margin: 0 0 24px; padding: 7px 16px 7px 12px; gap: 10px;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) { color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 { text-align: left; align-self: stretch; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p {
+    text-align: left; align-self: stretch; padding: 0; color: rgba(255, 255, 255, .72); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; align-self: flex-start; gap: 12px; width: auto; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter > *,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter button,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter a { width: auto; max-width: 100%; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage { align-self: center; margin-top: 36px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip {
+    align-self: stretch; width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 24px 0 0;
+    border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    justify-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem {
+    align-items: flex-start; justify-content: flex-start; text-align: left; padding: 0; border: 0; background: none; gap: 4px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem > * { text-align: left; align-self: flex-start; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber {
+    color: #fff; font-family: GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif; font-size: 26px; line-height: 1; letter-spacing: -.5px; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel {
+    color: rgba(255, 255, 255, .55); font-size: 11px; letter-spacing: .6px; }
+}
+@media (max-width: 768px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 95px; padding-bottom: 50px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 { font-size: 32px; line-height: 1.1; letter-spacing: -.5px; margin: 0 0 16px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p { font-size: 15px; line-height: 1.55; margin: 0 0 24px; }
+}
+
+
+/* ===== Partners page sections below the hero: the same card and heading style as Forex / Account Types (2026-11-26,
+   owner: "details part coming like other page type"). Content and pictures unchanged; styling only.
+   Measured on Forex ("Why Trade" cards: black card, lime-tinted 1 px border, 24 px radius, 48/40 px padding, left
+   text, icon box top-left, number top-right, 26 px title, 16 px text at 65 %; "How to start" step cards: STEP pill,
+   first step lit) and on Account Types (section badge with glowing dot; highlighted Pro plan card). ===== */
+/* section badges, as on the other pages (lime dot with glow in a faint lime pill) */
+html :is(.threePillars-module-scss-module__UtQOfq__eyebrow, .howitWorks-module-scss-module__XH234a__eyebrow,
+  .rebateStructure-module-scss-module__WC4MQa__eyebrow, .whyPartner-module-scss-module__r67JFW__eyebrow) {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important; padding: 6px 18px 6px 14px !important; margin-bottom: 16px !important; border-radius: 99px !important;
+  background: rgba(197, 237, 81, .08) !important; border: 1px solid rgba(197, 237, 81, .28) !important; box-shadow: 0 0 20px rgba(197, 237, 81, .12) !important;
+  color: #c5ed51 !important; font-size: 12px !important; letter-spacing: 1.2px !important; }
+html :is(.threePillars-module-scss-module__UtQOfq__eyebrow, .howitWorks-module-scss-module__XH234a__eyebrow,
+  .rebateStructure-module-scss-module__WC4MQa__eyebrow, .whyPartner-module-scss-module__r67JFW__eyebrow)::before {
+  content: "" !important; width: 6px !important; height: 6px !important; border-radius: 50% !important; background: #c5ed51 !important; box-shadow: 0 0 8px #c5ed51 !important; flex: none !important; }
+
+/* "Three pillars" and "Why partner": feature cards as on Forex (left text, icon box, number, picture at the bottom) */
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__grid,
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__grid { counter-reset: fx-card !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item,
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__item {
+  position: relative !important; counter-increment: fx-card !important; text-align: left !important; background: #000 !important; border: 1px solid rgba(197, 237, 81, .3) !important; border-radius: 24px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .05) !important; overflow: hidden !important; }
+/* the card's number, top right (01, 02 ...) */
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item::after,
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__item::after {
+  content: counter(fx-card, decimal-leading-zero) !important; position: absolute !important; top: 60px !important; right: 40px !important; color: rgba(255, 255, 255, .35) !important;
+  font: 13px/1 GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif !important; letter-spacing: 1px !important; }
+/* Three pillars: a lime box with the pillar's number (its picture is the illustration), then title and text */
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item { padding: 48px 40px 0 !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content { text-align: left !important; align-items: flex-start !important; padding: 0 !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content::before {
+  content: "" !important; display: block !important; width: 40px !important; height: 40px !important; margin-bottom: 28px !important; border-radius: 10px !important; box-sizing: border-box !important;
+  background: rgba(197, 237, 81, .08) center / 22px 22px no-repeat !important; border: 1px solid rgba(197, 237, 81, .3) !important; }
+/* the pillars' icons, drawn in lime like the other pages' card icons: percent (rebate share), checked user (instant
+   account), wallet (withdrawal) */
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item:nth-child(1) .threePillars-module-scss-module__UtQOfq__content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5ed51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='19' y1='5' x2='5' y2='19'/%3E%3Ccircle cx='6.5' cy='6.5' r='2.5'/%3E%3Ccircle cx='17.5' cy='17.5' r='2.5'/%3E%3C/svg%3E") !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item:nth-child(2) .threePillars-module-scss-module__UtQOfq__content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5ed51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpolyline points='16 11 18 13 22 9'/%3E%3C/svg%3E") !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item:nth-child(3) .threePillars-module-scss-module__UtQOfq__content::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c5ed51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12V7H5a2 2 0 0 1 0-4h14v4'/%3E%3Cpath d='M3 5v14a2 2 0 0 0 2 2h16v-5'/%3E%3Cpath d='M18 12a2 2 0 0 0 0 4h4v-4Z'/%3E%3C/svg%3E") !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content h3 {
+  text-align: left !important; color: #fff !important; font-family: GeneralSans-Semibold, system-ui, sans-serif !important; font-size: 26px !important; line-height: 1.25 !important; letter-spacing: -.3px !important; margin: 0 0 14px !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content p {
+  text-align: left !important; color: rgba(255, 255, 255, .65) !important; font-size: 16px !important; line-height: 1.6 !important; margin: 0 !important; max-width: none !important; }
+html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__img { justify-content: center !important; margin-top: 24px !important; }
+/* Why partner: its own icon in the same lime box, the point as a left-aligned card title, the picture below */
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__item { padding: 48px 40px 0 !important; align-items: stretch !important; }
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__contentWrapper { align-items: flex-start !important; text-align: left !important; gap: 28px !important; }
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__iconCenter {
+  display: grid !important; place-items: center !important; width: 40px !important; height: 40px !important; margin: 0 !important; border-radius: 10px !important; background: rgba(197, 237, 81, .08) !important; border: 1px solid rgba(197, 237, 81, .3) !important; }
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__iconCenter svg { width: 26px !important; height: 26px !important; }
+html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__contentWrapper p {
+  margin: 0 !important; text-align: left !important; color: #fff !important; font-family: GeneralSans-Semibold, system-ui, sans-serif !important; font-size: 26px !important; line-height: 1.25 !important; letter-spacing: -.3px !important; max-width: 520px !important; }
+
+/* "How it works": the step cards as on Forex / Account Types ("STEP 01" pill; the first step lit) */
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem .howitWorks-module-scss-module__XH234a__header h3 {
+  display: inline-block !important; padding: 7px 16px !important; border-radius: 99px !important; background: rgba(197, 237, 81, .12) !important; border: 1px solid rgba(197, 237, 81, .25) !important;
+  color: #c5ed51 !important; font: 13px/1.4 GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif !important; letter-spacing: .8px !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem .howitWorks-module-scss-module__XH234a__header h3::before { content: "STEP " !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem .howitWorks-module-scss-module__XH234a__header { margin-bottom: 20px !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem {
+  border-color: rgba(197, 237, 81, .2) !important; box-shadow: 0 10px 24px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04) !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem h4 { font-size: 24px !important; margin-bottom: 12px !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem p { font-size: 15px !important; line-height: 1.55 !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem:first-child {
+  border-color: rgba(197, 237, 81, .75) !important; box-shadow: 0 0 30px rgba(197, 237, 81, .14), 0 10px 24px rgba(0, 0, 0, .5) !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem:first-child .howitWorks-module-scss-module__XH234a__header h3 {
+  background: #c5ed51 !important; color: #111307 !important; border-color: #c5ed51 !important; box-shadow: 0 0 16px rgba(197, 237, 81, .45) !important; }
+html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem:first-child h4 { color: #c5ed51 !important; }
+
+/* Rebate structure: plan cards as on Account Types; the top tier (Pro) is the highlighted plan */
+html .rebateStructure-module-scss-module__WC4MQa__rebateStructure .rebateStructure-module-scss-module__WC4MQa__box {
+  border-color: rgba(197, 237, 81, .3) !important; box-shadow: 0 16px 36px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .05) !important; }
+html .rebateStructure-module-scss-module__WC4MQa__rebateStructure .rebateStructure-module-scss-module__WC4MQa__header h3 {
+  font-family: GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif !important; letter-spacing: -.8px !important; }
+html .rebateStructure-module-scss-module__WC4MQa__rebateStructure .rebateStructure-module-scss-module__WC4MQa__item:nth-child(3) .rebateStructure-module-scss-module__WC4MQa__box {
+  border: 2px solid #c5ed51 !important; background: linear-gradient(160deg, #090e09 0%, #000 100%) !important;
+  box-shadow: 0 0 40px rgba(197, 237, 81, .16), 0 16px 36px rgba(0, 0, 0, .75) !important; }
+html .rebateStructure-module-scss-module__WC4MQa__rebateStructure .rebateStructure-module-scss-module__WC4MQa__item:nth-child(3) .rebateStructure-module-scss-module__WC4MQa__tierBadge {
+  background: #c5ed51 !important; color: #111307 !important; border-color: #c5ed51 !important; }
+
+/* phones: the cards' padding and type as on the other pages' phone cards */
+@media (max-width: 768px) {
+  html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item,
+  html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__item { padding: 32px 24px 0 !important; }
+  html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__item::after,
+  html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__item::after { top: 44px !important; right: 24px !important; }
+  html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content h3,
+  html .whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__contentWrapper p { font-size: 22px !important; }
+  html .threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__content p { font-size: 15px !important; }
+  html .howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__subgridItem h4 { font-size: 20px !important; }
+}
+
+/* No animated background on the Partners hero (owner, 2026-11-26: "partner and blog coming background you are properly
+   remove"): the WebGL globe layer is not shown (fx-bg.js does not even start it for a hidden layer). The hero is the plain
+   page colour, with its picture, tags and text. */
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero > .fx-bg { display: none !important; }
+
+
+/* ===== Partners hero parts exactly as on Stock (2026-11-27, owner: badge, headline, subtext, CTA buttons and stats
+   row "like that type"). Values measured on the Stock hero (the same on every market page): see blog-hero.css for the
+   list. The stats row moves into the text column under the buttons (desktop: one line with thin dividers; phones: two
+   columns right under the buttons, before the picture). These rules come last and win. ===== */
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge { margin-bottom: 26px !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) {
+  font-size: 13px !important; letter-spacing: .6px !important; color: rgba(255, 255, 255, .85) !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { width: 11px !important; height: 11px !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 {
+  font-size: clamp(48px, 5.28vw, 76px) !important; line-height: .96 !important; letter-spacing: -2px !important; margin: 0 0 24px !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p {
+  max-width: 520px !important; color: rgba(255, 255, 255, .7) !important; letter-spacing: .2px !important; font-size: 18px !important; line-height: 1.6 !important; margin: 0 0 40px !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber {
+  color: #fff !important; font: 30px/30px GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: -.5px !important; margin: 0 !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel {
+  color: rgba(255, 255, 255, .5) !important; font: 13px/normal GeneralSans-Medium, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: .4px !important; text-transform: uppercase !important; }
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem { gap: 4px !important; }
+@media (min-width: 1025px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 130px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  /* rows: badge, headline, subtext, buttons, stats, then the free space; the picture spans them all, centred */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner { grid-template-rows: auto auto auto auto auto 1fr !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage { grid-row: 1 / -1 !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip {
+    grid-column: 1 !important; grid-row: 5 !important; align-self: start !important; display: flex !important; flex-wrap: wrap !important; gap: 24px !important;
+    width: auto !important; max-width: 660px !important; margin: 48px 0 0 !important; padding: 32px 0 0 !important; justify-items: start !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem + .introducingHero-module-scss-module__DQ8N8G__statItem {
+    border-left: 1px solid rgba(255, 255, 255, .14) !important; padding-left: 24px !important; }
+}
+@media (max-width: 1024px) {
+  /* stats right under the buttons, before the picture (as on Stock) */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner { display: flex !important; flex-direction: column !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip { order: 5 !important; margin-top: 30px !important; padding-top: 22px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage { order: 10 !important; }
+}
+@media (max-width: 768px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 70px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge { padding: 6px 14px 6px 10px !important; margin-bottom: 20px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) { font-size: 12px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 { font-size: 34px !important; line-height: 1.05 !important; letter-spacing: -1px !important; margin-bottom: 16px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p { font-size: 15px !important; line-height: 1.5 !important; margin-bottom: 24px !important; max-width: 100% !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber { font-size: 22px !important; line-height: 22px !important; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel { font-size: 11px !important; }
+}
+
+/* the badge dot exactly as on Stock (10-11 px, nothing around it) */
+html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { width: 10px !important; height: 10px !important; min-width: 0 !important; flex: 0 0 10px !important; padding: 0 !important; border: 0 !important; box-sizing: border-box !important; }
+
+/* Partners has four stats (Stock three): the row stays on one line, a little wider than Stock's 660 px */
+@media (min-width: 1025px) { html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip { flex-wrap: nowrap !important; max-width: 780px !important; } }

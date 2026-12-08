@@ -1,0 +1,38 @@
+/* Warm the journal artwork on link intent and accent the existing article-list headings. */
+(function () {
+  'use strict';
+  if (window.__fxBlogHero) return;
+  window.__fxBlogHero = true;
+  var warm = null;
+  function intent(e) {
+    if (warm || location.pathname === '/blog') return;
+    var a = e.target && e.target.closest && e.target.closest('a[href="/blog"]'); if (!a) return;
+    warm = ["/assets/images/forex_3d_transparent.png.webp"].map(function (u) { var i = new Image(); i.src = u; if (i.decode) i.decode().catch(function () {}); return i; });
+  }
+  addEventListener('pointerover', intent, { capture: true, passive: true });
+  addEventListener('touchstart', intent, { capture: true, passive: true });
+  addEventListener('focusin', intent, true);
+
+
+  function accentHeadings() {
+    if (!document.querySelector('.fx-journal')) return;
+    var headings = document.querySelectorAll('#insights [class*="__titleWrap"] h2, #insights [class*="__latestHeader"] h3');
+    headings.forEach(function (heading) {
+      var text = heading.firstChild;
+      if (heading.childNodes.length !== 1 || !text || text.nodeType !== 3) return;
+      var match = /^(.*\s)(\S+)$/.exec(text.textContent);
+      if (!match) return;
+      var accent = document.createElement('span');
+      accent.className = 'fx-accent';
+      accent.textContent = match[2];
+      text.textContent = match[1];
+      heading.appendChild(accent);
+    });
+  }
+  function start() {
+    accentHeadings();
+    new MutationObserver(accentHeadings).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();

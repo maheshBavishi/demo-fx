@@ -1,0 +1,66 @@
+// Indices page hero: adds the animated layers over the owner's backdrop (see indices-hero.css for the full picture).
+// The drawing code is indices-scene.js, generated from the rebuild (fxlyf-next-source/lib/fx-bg/indices-scene.ts),
+// so both sites run the same animation. Added only after React has hydrated the hero (inserting earlier causes
+// React #418 and a section re-render). Scoped to the market hero that shows the Indices globe picture.
+import { mountIndicesScene, mountIndicesArt, watchIndicesAnimations } from './indices-scene.js';
+
+const SECTION = '.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection';
+const CONTENT = '.marketHeroBanner-module-scss-module__3M-mGG__contentAlignment';
+const WRAPPER = '.marketHeroBanner-module-scss-module__3M-mGG__imgWrapper';
+const GLOBE = 'img[src*="/indices_3d"]';
+const SRC = '/fx-bg/indices/indices-bg.webp';
+const SRCSET = '/fx-bg/indices/indices-bg-1x.webp 1672w, /fx-bg/indices/indices-bg.webp 3344w';
+// cover, right-aligned: the picture is at least as wide as the hero, wider on tall (phone) heroes
+const SIZES = '(max-width: 768px) 180vh, max(100vw, 178vh)';
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function build(section) {
+  const root = document.createElement('div');
+  root.className = 'fx-idx-bg';
+  root.setAttribute('aria-hidden', 'true');
+  const img = new Image();
+  img.className = 'fx-idx-bg__img'; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+  img.sizes = SIZES; img.srcset = SRCSET; img.src = SRC;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'fx-idx-bg__canvas';
+  root.append(img, canvas);
+
+  // insert once the picture is decoded: the ::before still underneath is the same picture, so no pop
+  const insert = () => {
+    if (!section.isConnected || section.querySelector(':scope > .fx-idx-bg')) return;
+    section.insertBefore(root, section.firstChild);
+    mountIndicesScene(canvas, section, { still: reduced() });
+    const wrapper = section.querySelector(WRAPPER), globe = wrapper?.querySelector(GLOBE);
+    if (wrapper && globe) {
+      const art = () => mountIndicesArt(wrapper, globe);
+      if (globe.complete) art(); else globe.addEventListener('load', art, { once: true });
+    }
+    watchIndicesAnimations(section);
+  };
+  img.decode ? img.decode().then(insert, insert) : (img.onload = insert);
+}
+
+const indicesHero = () => [...document.querySelectorAll(SECTION)].find((s) => s.querySelector(GLOBE));
+const hasFiber = (n) => !!n && Object.keys(n).some((k) => k.startsWith('__reactFiber$'));
+let startedAt = 0, retry = 0;
+function tryStart() {
+  if (!startedAt) startedAt = performance.now();
+  clearTimeout(retry);
+  const section = indicesHero();
+  if (!section) { startedAt = 0; return; }
+  if (section.querySelector(':scope > .fx-idx-bg') || section.dataset.fxIndices) return;
+  if (hasFiber(section) && hasFiber(section.querySelector(CONTENT))) { section.dataset.fxIndices = '1'; startedAt = 0; return build(section); }
+  if (performance.now() - startedAt < 15000) retry = setTimeout(tryStart, 200);
+}
+// in-app navigation (to Indices from another page, or back to it) brings a new hero: start again when one appears
+let navT = 0;
+const start = () => {
+  tryStart();
+  new MutationObserver(() => { clearTimeout(navT); navT = setTimeout(tryStart, 150); }).observe(document.body, { childList: true, subtree: true });
+};
+const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(start, { timeout: 1200 }), 300);
+if (!window.__fxIndicesHero) {
+  window.__fxIndicesHero = true;
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+}

@@ -1,0 +1,149 @@
+/* ===== Contact page hero (local reference site): the owner's graphite / deep-blue / jade glow artwork =====
+   (fxlyf-contact-background-8k.zip). Images: fxlyf-next-source/scripts/build-contact-background.mjs.
+   1) the hero's ::before paints the still picture at once (no script needed, no blank first frame);
+   2) contact-hero.js adds the animated layers after React has hydrated the hero (and the class .fx-contact-hero).
+   Everything from "Shared rules" down is a copy of fxlyf-next-source/styles/fx-contact-hero.css: keep both in step.
+   "html" + !important: outranks fxlyf-perf.css (it strips section ::before backgrounds). The section class is unique
+   to the Contact page, so no :has() scoping is needed. */
+html .contactHero-module-scss-module__kCjsEG__contactHero { isolation: isolate; background-color: #08090d; min-height: 100vh; min-height: 100svh; }
+html .contactHero-module-scss-module__kCjsEG__contactHero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: image-set(url(/fx-bg/contact/contact-bg-1672.avif) type("image/avif") 1x, url(/fx-bg/contact/contact-bg-3344.avif) type("image/avif") 2x,
+    url(/fx-bg/contact/contact-bg-1672.webp) type("image/webp") 1x, url(/fx-bg/contact/contact-bg-3344.webp) type("image/webp") 2x) 100% 100% / cover no-repeat, #08090d !important;
+}
+/* the readability veil is the same as the animated layer's (.cnt__shade), so the first frame = the final picture */
+@media (max-width: 1024px) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero::before { background: linear-gradient(90deg, rgba(8, 9, 13, .6), rgba(8, 9, 13, .15) 60%, transparent),
+    image-set(url(/fx-bg/contact/contact-bg-1672.avif) type("image/avif") 1x, url(/fx-bg/contact/contact-bg-3344.avif) type("image/avif") 2x,
+    url(/fx-bg/contact/contact-bg-1672.webp) type("image/webp") 1x, url(/fx-bg/contact/contact-bg-3344.webp) type("image/webp") 2x) 100% 100% / cover no-repeat, #08090d !important; }
+}
+@media (max-width: 768px) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero::before { background: linear-gradient(180deg, rgba(8, 9, 13, .55), rgba(8, 9, 13, .25) 45%, rgba(8, 9, 13, .1)),
+    image-set(url(/fx-bg/contact/contact-bg-1672.avif) type("image/avif") 1x, url(/fx-bg/contact/contact-bg-3344.avif) type("image/avif") 2x,
+    url(/fx-bg/contact/contact-bg-1672.webp) type("image/webp") 1x, url(/fx-bg/contact/contact-bg-3344.webp) type("image/webp") 2x) 100% 100% / cover no-repeat, #08090d !important; }
+}
+/* The ::before keeps painting under the animated layer (2026-11-26): the layer shows the very same file (contact-hero.js
+   reuses the one the browser chose for the ::before), so adding it changes nothing; its light effects fade in. */
+/* the artwork replaces the shared WebGL globe scene and the captured lime glows on this hero */
+html .contactHero-module-scss-module__kCjsEG__contactHero > .fx-bg,
+html .contactHero-module-scss-module__kCjsEG__contactHero > [class*="__glowLeft"],
+html .contactHero-module-scss-module__kCjsEG__contactHero > [class*="__glowRight"] { display: none !important; }
+
+/* ---------- Shared rules (copy of fxlyf-next-source/styles/fx-contact-hero.css) ---------- */
+.fx-contact-hero { position: relative; isolation: isolate; overflow: hidden; background-color: #08090d; min-height: 100vh; min-height: 100svh; }
+/* the captured lime glow blobs would tint the artwork's blue / jade light */
+.fx-contact-hero > [class*="__glowLeft"], .fx-contact-hero > [class*="__glowRight"] { display: none; }
+
+.cnt { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; container-type: size; }
+/* the artwork's own box (1672 x 941), covering the hero from the bottom-right corner (the glows are on the right) */
+.cnt__stage { position: absolute; right: 0; bottom: 0; width: max(100cqw, 100cqh * 1.77683); height: max(100cqh, 100cqw * 0.56280);
+  transform-origin: 82% 55%; will-change: transform; }
+.cnt__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+
+/* living aurora: each glow's own cut-out, moving over the still picture */
+.cnt__glow { position: absolute; inset: 0; background: 0 0 / 100% 100% no-repeat; will-change: transform, opacity; }
+.cnt__glow--blue { background-image: url(/fx-bg/contact/contact-blue.webp); transform-origin: 88% 12%; opacity: .45; }
+.cnt__glow--jade { background-image: url(/fx-bg/contact/contact-jade.webp); transform-origin: 78% 92%; opacity: .4; }
+
+/* aurora curtains: soft vertical rays, visible only inside the glows */
+.cnt__curtain { position: absolute; inset: 0; overflow: hidden; opacity: .55;
+  -webkit-mask: url(/fx-bg/contact/contact-glow-mask.webp) 0 0 / 100% 100% no-repeat; mask: url(/fx-bg/contact/contact-glow-mask.webp) 0 0 / 100% 100% no-repeat; }
+.cnt__curtain > i { position: absolute; top: -12%; bottom: -12%; left: -20%; width: 140%; will-change: transform;
+  background: repeating-linear-gradient(90deg, rgba(120, 225, 205, 0) 0, rgba(120, 225, 205, 0) 2%, rgba(160, 240, 220, .16) 3.2%, rgba(120, 225, 205, 0) 4.4%, rgba(120, 225, 205, 0) 7%);
+  transform: skewX(-12deg); }
+.cnt__curtain > i + i {
+  background: repeating-linear-gradient(90deg, rgba(110, 170, 255, 0) 0, rgba(110, 170, 255, 0) 3.5%, rgba(150, 195, 255, .13) 5.5%, rgba(110, 170, 255, 0) 7.5%, rgba(110, 170, 255, 0) 11%);
+  transform: skewX(-7deg); }
+
+/* bokeh: soft out-of-focus lights in the glows (radial gradients: no blur filter) */
+.cnt__bokeh { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(circle, rgb(var(--c) / 55%) 0, rgb(var(--c) / 22%) 42%, rgb(var(--c) / 8%) 60%, rgb(var(--c) / 0%) 71%); }
+
+/* fine static grain against banding (outside the stage: never scaled by the drift) */
+.cnt__grain { position: absolute; inset: 0; background: url(/fx-bg/contact/contact-grain.png) 0 0 / 192px 192px repeat; opacity: .038; }
+/* readability where the text sits over the glows (tablets: side veil; phones: the stacked text on top) */
+.cnt__shade { position: absolute; inset: 0; }
+@media (max-width: 1024px) {
+  .cnt__shade { background: linear-gradient(90deg, rgba(8, 9, 13, .6), rgba(8, 9, 13, .15) 60%, transparent); }
+}
+@media (max-width: 768px) {
+  .cnt__shade { background: linear-gradient(180deg, rgba(8, 9, 13, .55), rgba(8, 9, 13, .25) 45%, rgba(8, 9, 13, .1)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the layer's picture and veil equal the ::before underneath: only its light effects visibly fade in */
+  .cnt { animation: cnt-in 1.2s ease-out both; }
+  .cnt__stage { animation: cnt-drift 52s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .cnt__glow--blue { animation: cnt-blue 23s ease-in-out infinite alternate; }
+  .cnt__glow--jade { animation: cnt-jade 31s ease-in-out -9s infinite alternate; }
+  .cnt__curtain { animation: cnt-curtain 9s ease-in-out infinite alternate; }
+  .cnt__curtain > i { animation: cnt-rays-a 30s linear infinite; }
+  .cnt__curtain > i + i { animation: cnt-rays-b 43s linear infinite; }
+  .cnt__bokeh { animation: cnt-bokeh var(--bd) ease-in-out var(--bl) infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) { .cnt__bokeh { opacity: calc(var(--bo) * .6); } }
+@keyframes cnt-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cnt-drift { from { transform: scale(1); } to { transform: scale(1.035) translate3d(-.5%, -.3%, 0); } }
+@keyframes cnt-blue {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: .32; }
+  55% { opacity: .72; }
+  100% { transform: translate3d(-3.2%, 2.6%, 0) scale(1.08) rotate(-1.2deg); opacity: .5; }
+}
+@keyframes cnt-jade {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); opacity: .28; }
+  45% { opacity: .66; }
+  100% { transform: translate3d(2.6%, -2.2%, 0) scale(1.07) rotate(1deg); opacity: .45; }
+}
+@keyframes cnt-curtain { from { opacity: .3; } to { opacity: .75; } }
+@keyframes cnt-rays-a { from { transform: translate3d(0, 0, 0) skewX(-12deg); } to { transform: translate3d(7%, 0, 0) skewX(-12deg); } }
+@keyframes cnt-rays-b { from { transform: translate3d(0, 0, 0) skewX(-7deg); } to { transform: translate3d(-11%, 0, 0) skewX(-7deg); } }
+@keyframes cnt-bokeh {
+  from { transform: translate3d(0, 0, 0) scale(.9); opacity: calc(var(--bo) * .25); }
+  to { transform: translate3d(var(--bx), var(--by), 0) scale(1.08); opacity: var(--bo); }
+}
+@media print { .cnt { display: none !important; } }
+
+/* synchronized-first-frame */
+.cnt{animation:none!important}
+
+/* ===== Contact stats strip exactly as Account Types (2026-11-30, owner: "same stats strip set up into contact page"),
+   the same way as the Company and Partners pages. contact-hero.js builds .fxct-stats (non-React) at the end of the hero's
+   .container-xl after hydration: a full-width strip under the text AND the message form, like Account Types' statsStrip
+   (same sizes, line, colours, breakpoints, fade-up; the numbers count in). Three stats, so three equal columns; at
+   768 px and below two columns like Account Types' 2 x 2, the third item on the next row on the left (the
+   upper-case labels do not fit three across below about 615 px, and not at all at 390 / 360 px). The React row (statsStrip, inside the text column) is
+   hidden (not removed). Until the strip is added its place is kept by an empty block of the same height, so nothing
+   moves when it arrives. ===== */
+html .contactHero-module-scss-module__kCjsEG__contactHero .contactHero-module-scss-module__kCjsEG__statsStrip { display: none !important; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats {
+  border-top: 1px solid #ffffff1f; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 54px; padding-top: 50px;
+  position: relative; z-index: 2; opacity: 1; transform: none; text-align: left;
+  transition: opacity .45s cubic-bezier(.16,1,.3,1) 0ms, transform .7s cubic-bezier(.25,.46,.45,.94) 300ms; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats.fxct-stats--pre,
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats,
+html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { opacity: 0; transform: translateY(30px); transition: none; }
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { transition: none; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__value { color: #fff; letter-spacing: -.5px; align-items: baseline; font-family: GeneralSans-Bold; font-size: clamp(26px, 2.5vw, 36px); line-height: 1; display: flex; white-space: nowrap; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__accent { color: #c5ed51; margin-left: 4px; font-family: GeneralSans-Semibold; font-size: .6em; }
+html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__label { color: #ffffff8c; text-transform: uppercase; letter-spacing: .6px; font-family: GeneralSans-Medium; font-size: 13px; }
+/* the strip's place before it is added: margin-top + 1 px line + padding-top + value (line-height 1) + 4 px + label */
+html .contactHero-module-scss-module__kCjsEG__contactHero .container-xl:not(:has(> .fxct-stats))::after { content: ""; display: block; height: calc(54px + 1px + 50px + clamp(26px, 2.5vw, 36px) + 4px + 17px); }
+@media (max-width: 1024px) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { gap: 18px; margin-top: 42px; padding-top: 40px; }
+  html .contactHero-module-scss-module__kCjsEG__contactHero .container-xl:not(:has(> .fxct-stats))::after { height: calc(42px + 1px + 40px + clamp(26px, 2.5vw, 36px) + 4px + 17px); }
+}
+@media (max-width: 768px) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 36px; padding-top: 36px; }
+  html .contactHero-module-scss-module__kCjsEG__contactHero .container-xl:not(:has(> .fxct-stats))::after { height: calc(36px + 1px + 36px + 2 * (26px + 4px + 17px) + 24px); }
+}
+@media (max-width: 568px) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; padding-top: 24px; }
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__value { font-size: 26px; }
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats__label { font-size: 11.5px; }
+  html .contactHero-module-scss-module__kCjsEG__contactHero .container-xl:not(:has(> .fxct-stats))::after { height: calc(28px + 1px + 24px + 2 * (26px + 4px + 16px) + 16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .contactHero-module-scss-module__kCjsEG__contactHero .fxct-stats { transition: none; }
+}

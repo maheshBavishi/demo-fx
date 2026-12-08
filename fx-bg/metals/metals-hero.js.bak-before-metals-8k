@@ -1,0 +1,95 @@
+// Metals page hero: animated layer over the owner's precious-metals artwork (see metals-hero.css for the full picture).
+// Same layers as the rebuild (fxlyf-next-source/components/backgrounds/MetalsHeroBackdrop.tsx).
+// Added only after React has hydrated the hero (inserting earlier causes React #418 and a section re-render).
+// The motion on the artwork (bevel lights, sparks, gold candle wave + comet, gold dust) is metals-extras.js/.css,
+// GENERATED from the rebuild (fxlyf-next-source/lib/fx-bg/metals-extras.ts). The light sweeps were removed 2026-11-25.
+import { mountMetalsExtras, syncMetalsGroups } from './metals-extras.js';
+const SECTION = '.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection';
+const CONTENT = '.marketHeroBanner-module-scss-module__3M-mGG__contentAlignment';
+const WRAPPER = '.marketHeroBanner-module-scss-module__3M-mGG__imgWrapper';
+const SRC = '/fx-bg/metals/metals-bg.webp';
+const SRCSET = '/fx-bg/metals/metals-bg-1x.webp 1654w, /fx-bg/metals/metals-bg.webp 3308w';
+const SIZES = '(max-width: 768px) 175vh, max(100vw, 175vh)';
+// star glints on the bar edges: x %, y % of the bars picture, delay s
+const GLINTS = [[45.6, 3.6, 0], [66.6, 14.8, 2.6], [27.4, 21.6, 5.1], [85.8, 27.2, 1.4], [54.6, 79.4, 3.9], [32.8, 71.6, 6.3]];
+
+const div = (cls, tag = 'div') => { const n = document.createElement(tag); n.className = cls; return n; };
+const picture = (cls) => {
+  const img = new Image();
+  img.className = cls; img.alt = ''; img.decoding = 'async'; img.draggable = false;
+  img.sizes = SIZES; img.srcset = SRCSET; img.src = SRC;
+  return img;
+};
+
+function build(section) {
+  const root = div('fx-metals-bg');
+  root.setAttribute('aria-hidden', 'true');
+  const stage = div('fx-metals-bg__stage');
+  const base = picture('fx-metals-bg__img');
+  stage.append(base, div('fx-metals-bg__glow'), div('fx-metals-bg__floor'));
+  root.append(stage);
+
+  // bars: glints, in exactly the bars picture's box
+  const wrapper = section.querySelector(WRAPPER), barsImg = wrapper?.querySelector('img');
+  let bars = null;
+  if (barsImg) {
+    bars = div('fx-metals-bars', 'span');
+    bars.setAttribute('aria-hidden', 'true');
+    for (const [x, y, d] of GLINTS) {
+      const g = div('fx-metals-bars__glint', 'span');
+      g.style.left = `${x}%`; g.style.top = `${y}%`; g.style.animationDelay = `${d}s`;
+      bars.append(g);
+    }
+  }
+
+  // insert once the picture is decoded: the ::before still underneath is the same picture, so no pop
+  const insert = () => {
+    if (section.querySelector(':scope > .fx-metals-bg')) return;
+    section.insertBefore(root, section.firstChild);
+    if (bars) wrapper.append(bars);
+    mountMetalsExtras(stage);
+    syncMetalsGroups(section);
+    watch(section);
+  };
+  base.decode ? base.decode().then(insert, insert) : (base.onload = insert);
+}
+
+// Pause every fx-metals-* animation off screen and in hidden tabs.
+function watch(section) {
+  let visible = true;
+  const ours = () => section.getAnimations({ subtree: true }).filter((a) => a.animationName?.startsWith('fx-metals-'));
+  const apply = () => {
+    const run = visible && !document.hidden;
+    for (const a of ours()) { if (run) a.play(); else a.pause(); }
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; apply(); }, { rootMargin: '100px 0px' }).observe(section);
+  document.addEventListener('visibilitychange', apply);
+}
+
+// The Metals hero is the market hero that shows the metals bars (Indices, Crypto ... reuse the same hero class).
+const metalsHero = () => [...document.querySelectorAll(SECTION)].find((s) => s.querySelector('img[src*="/metals-img"]'));
+const hasFiber = (n) => !!n && Object.keys(n).some((k) => k.startsWith('__reactFiber$'));
+let startedAt = 0, retry = 0;
+function tryStart() {
+  if (!startedAt) startedAt = performance.now();
+  clearTimeout(retry);
+  const section = metalsHero();
+  if (!section) { startedAt = 0; return; }
+  if (section.querySelector(':scope > .fx-metals-bg') || section.dataset.fxMetals) return;
+  if (hasFiber(section) && hasFiber(section.querySelector(CONTENT))) { section.dataset.fxMetals = '1'; startedAt = 0; return build(section); }
+  if (performance.now() - startedAt < 15000) retry = setTimeout(tryStart, 200);
+}
+// in-app navigation (to Metals from another page, or back to it) brings a new hero: start again when one appears
+let navT = 0;
+const start = () => {
+  tryStart();
+  new MutationObserver(() => { clearTimeout(navT); navT = setTimeout(tryStart, 150); }).observe(document.body, { childList: true, subtree: true });
+};
+const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(start, { timeout: 1200 }), 300);
+if (window.__fxMetalsHero) { /* already running (loaded twice) */ } else {
+  window.__fxMetalsHero = true;
+  if (!document.querySelector('link[href="/fx-bg/metals/metals-extras.css"]')) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/fx-bg/metals/metals-extras.css'; document.head.appendChild(l);
+  }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+}

@@ -1,0 +1,105 @@
+/* Algorithmic Execution article - frame + backdrop around the crypto-basket banner photo (owner, 2026-12-02).
+   The photo's neon was dimmed to 30 % (fxlyf-next-source/scripts/dim-automation-neon.py), so the frame now carries
+   the lime accent: a hairline that lights up where the photo's beams and floor glow are, HUD corner ticks,
+   and a soft lime light pool under the card. Scoped to this picture only; the page background is untouched. */
+
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) {
+  isolation: isolate;
+}
+
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"] {
+  background: #030503;
+  border-color: transparent;
+  box-shadow:
+    0 34px 80px -22px rgba(0, 0, 0, .9),
+    0 22px 70px -34px rgba(197, 237, 81, .38);
+}
+
+/* Background removed (owner, 2026-12-02 round 2): the photo's backdrop is gone. The cut-out coins + basket
+   (fx-bg/blog/automation-cutout-*.webp) are painted on the card over a designed backdrop: a lime light behind
+   the basket, a fine perspective grid, a floor glow and a contact shadow. The <img> stays in place (invisible)
+   so the layout, alt text and React markup are unchanged. */
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"] {
+  --fxab-cut: image-set(url("/fx-bg/blog/automation-cutout-1100.webp?v=2") 1x, url("/fx-bg/blog/automation-cutout-1825.webp?v=2") 2x);
+  /* owner (2026-12-02): plain black behind the cut-out */
+  background: var(--fxab-cut) center / cover no-repeat, #000;
+}
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) [class*="__bannerImage"] {
+  opacity: 0 !important;
+}
+@media (max-width: 767px) {
+  html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"] {
+    --fxab-cut: image-set(url("/fx-bg/blog/automation-cutout-640.webp?v=2") 1x, url("/fx-bg/blog/automation-cutout-1100.webp?v=2") 2x);
+  }
+}
+
+/* hairline frame: graphite on the sides, lime light top-centre and bottom-centre */
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 60% at 50% 100%, rgba(197, 237, 81, .75), rgba(197, 237, 81, 0) 72%),
+    radial-gradient(34% 50% at 50% 0%, rgba(197, 237, 81, .45), rgba(197, 237, 81, 0) 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06) 45%, rgba(255, 255, 255, .1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* glass top reflection, soft edge vignette and lime HUD corner ticks */
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"]::before {
+  --t: rgba(197, 237, 81, .6);
+  --i: 16px;  /* inset */
+  --l: 22px;  /* tick length */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--t), var(--t)) left var(--i) top var(--i) / var(--l) 1px no-repeat,
+    linear-gradient(var(--t), var(--t)) left var(--i) top var(--i) / 1px var(--l) no-repeat,
+    linear-gradient(var(--t), var(--t)) right var(--i) top var(--i) / var(--l) 1px no-repeat,
+    linear-gradient(var(--t), var(--t)) right var(--i) top var(--i) / 1px var(--l) no-repeat,
+    linear-gradient(var(--t), var(--t)) left var(--i) bottom var(--i) / var(--l) 1px no-repeat,
+    linear-gradient(var(--t), var(--t)) left var(--i) bottom var(--i) / 1px var(--l) no-repeat,
+    linear-gradient(var(--t), var(--t)) right var(--i) bottom var(--i) / var(--l) 1px no-repeat,
+    linear-gradient(var(--t), var(--t)) right var(--i) bottom var(--i) / 1px var(--l) no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 22%);
+  box-shadow: inset 0 0 60px 0 rgba(0, 0, 0, .4);   /* edge-only vignette: the coins stay as they are */
+}
+
+/* lime light pool under the card (replaces the generic centred glow) */
+html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__ambientGlow"] {
+  display: block !important;  /* article-editorial hides every article's glow with !important */
+  top: auto;
+  bottom: -16%;
+  width: 88%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(197, 237, 81, .24), rgba(197, 237, 81, .07) 45%, rgba(197, 237, 81, 0) 72%);
+  animation: fxab-breathe 7s ease-in-out infinite alternate;
+}
+
+@keyframes fxab-breathe {
+  from { opacity: .7; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__imageOverlayContainer"]::before {
+    --i: 9px;
+    --l: 13px;
+    box-shadow: inset 0 0 30px 0 rgba(0, 0, 0, .4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html [class*="__bannerWrapper"]:has(img[src*="automation-hq-v1"]) > [class*="__ambientGlow"] { animation: none; opacity: .85; }
+}

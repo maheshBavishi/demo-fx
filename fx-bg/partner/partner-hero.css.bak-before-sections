@@ -1,0 +1,98 @@
+/* ===== Partners (Introducing Broker) hero: the same split layout as the market and Account Types heroes =====
+   Owner (2026-11-26): "set up the partner page design like forex, stock, metals, indices, commodities and account-type".
+   Those heroes have the text on the left (badge, headline, text, buttons), the 3D picture with its glass tags on the
+   right, and the stats row under both, behind a thin line, all in the first screen. The partner hero was one centred
+   column (picture below the fold, stats two screens down). Layout only: same content, same picture and tags.
+   The hero's inner box becomes a grid. Sizes, colours and spacing are measured on the Account Types hero (badge pill,
+   76 px headline scale, 580 px text, stats row 54 px under the buttons behind a 12 % white line, white values, grey
+   labels, glass tags with a white hairline border).
+   Local site: fx-bg/partner/partner-hero.css (linked in introducing-broker/index.html, loaded by fxlyf-site.js on
+   in-site navigation). Rebuild: styles/fx-partner-hero.css (imported by components/sections/IntroducingHero.tsx).
+   Keep both identical. "html" outranks the page's own module rules. */
+@media (min-width: 1025px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 160px; padding-bottom: 60px; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+  /* text column top-aligned (as on Account Types); the empty fifth row absorbs the picture's extra height */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); column-gap: 48px;
+    grid-template-rows: auto auto auto auto 1fr auto; align-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge {
+    grid-column: 1; grid-row: 1; justify-self: start; margin: 0 0 24px; padding: 7px 16px 7px 12px; gap: 10px;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) { color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 {
+    grid-column: 1; grid-row: 2; margin: 0 0 24px; text-align: left; font-size: clamp(44px, 4.15vw, 63px); line-height: 1.02; letter-spacing: -2px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p {
+    grid-column: 1; grid-row: 3; margin: 0 0 36px; text-align: left; max-width: 580px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .72); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter { grid-column: 1; grid-row: 4; justify-content: flex-start; margin: 0; flex-wrap: wrap; }
+  /* the picture and its glass tags in the right column, centred against the text */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage {
+    grid-column: 2; grid-row: 1 / 6; align-self: center; justify-self: center;
+    width: 100%; max-width: 600px; height: auto; aspect-ratio: 860 / 600; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper { width: 82%; height: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper > img { width: 100%; max-width: 100%; height: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__stageBackdrop { left: 20%; right: 20%; top: 4%; bottom: 4%; width: auto; height: auto; }
+  /* the glass tags sit around the pyramid (like the tags around the Account Types coin), not across it */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge { padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(11, 18, 33, .82);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .6), 0 0 20px rgba(197, 237, 81, .12); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopLeft { left: -10%; right: auto; top: 3%; bottom: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopRight { left: auto; right: -9%; top: 40%; bottom: auto; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeBottomCenter { left: -6%; right: auto; top: auto; bottom: 1%; }
+  /* the stats row under both columns, behind a thin line, white values and grey labels (as on Account Types) */
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip {
+    grid-column: 1 / -1; grid-row: 6; width: 100%; max-width: none; margin: 54px 0 0; padding: 50px 0 0;
+    border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem { align-items: flex-start; justify-content: flex-start; text-align: left; padding: 0; border: 0; background: none; gap: 6px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem > * { text-align: left; align-self: flex-start; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber { color: #fff; font-size: 36px; line-height: 1; letter-spacing: -.5px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel { color: rgba(255, 255, 255, .55); font-size: 13px; letter-spacing: .6px; }
+}
+/* up to 1440 px wide the stage reaches the screen edge: the right-hand tag stays inside it */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopRight { right: -1%; }
+}
+/* short laptop screens: a little less air so the stats row stays in the first screen */
+@media (min-width: 1025px) and (max-height: 820px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 130px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip { margin-top: 32px; padding-top: 30px; }
+}
+
+/* ---- tablets and phones: the same as Account Types on a phone (2026-11-26, owner: Partners "not coming properly
+   like" the other pages). The partner hero was centred, with full-width buttons and the stats in a boxed card; the
+   other heroes are left-aligned: white glass badge, 32 px headline, 15 px text, buttons at their own width one under the
+   other, picture, then the stats in two columns under a thin line (white values, grey upper-case labels). ---- */
+@media (max-width: 1024px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner { align-items: flex-start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge {
+    align-self: flex-start; justify-self: start; margin: 0 0 24px; padding: 7px 16px 7px 12px; gap: 10px;
+    background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .14); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > .introducingHero-module-scss-module__DQ8N8G__badge > span:not(.introducingHero-module-scss-module__DQ8N8G__badgeDot) { color: #fff; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__badgeDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 { text-align: left; align-self: stretch; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p {
+    text-align: left; align-self: stretch; padding: 0; color: rgba(255, 255, 255, .72); }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; align-self: flex-start; gap: 12px; width: auto; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter > *,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter button,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter a { width: auto; max-width: 100%; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage { align-self: center; margin-top: 36px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip {
+    align-self: stretch; width: 100%; max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 24px 0 0;
+    border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+    justify-items: start; text-align: left; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem {
+    align-items: flex-start; justify-content: flex-start; text-align: left; padding: 0; border: 0; background: none; gap: 4px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statItem > * { text-align: left; align-self: flex-start; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statNumber {
+    color: #fff; font-family: GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif; font-size: 26px; line-height: 1; letter-spacing: -.5px; margin: 0; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__statsStrip .introducingHero-module-scss-module__DQ8N8G__statItem .introducingHero-module-scss-module__DQ8N8G__statLabel {
+    color: rgba(255, 255, 255, .55); font-size: 11px; letter-spacing: .6px; }
+}
+@media (max-width: 768px) {
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero { padding-top: 95px; padding-bottom: 50px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > h1 { font-size: 32px; line-height: 1.1; letter-spacing: -.5px; margin: 0 0 16px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__heroInner > p { font-size: 15px; line-height: 1.55; margin: 0 0 24px; }
+}

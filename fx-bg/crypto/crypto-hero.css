@@ -1,0 +1,52 @@
+/* ===== Crypto page hero background (2026-11-30): the owner's silver-and-mint particle stream (fxlyf-crypto-background-8k.zip) =====
+   Pictures: crypto-bg-1920 / -3840 / -7680 (.avif + .webp) and crypto-bg-portrait (phones: the right-hand slice), cut
+   from a real 8K master by fxlyf-next-source/scripts/build-crypto-background.mjs (every particle of the stream redrawn
+   crisp at 8K). Each screen gets one of them by the same media queries as crypto-hero.js.
+   1) section::before paints the still picture at once (part of the page's first frame; the loading gate waits for it);
+   2) crypto-hero.js adds the animated layer after React has hydrated: the same picture + ONE canvas (crypto-canvas.js):
+      light comets with long mint tails along the stream, the two light nodes breathing and flaring, particles drifting
+      and twinkling along the ribbon, motes rising into the haze, the mint haze breathing, a slow camera drift.
+   "html" + !important: outranks the "flatten page surfaces" rule in fxlyf-perf.css. The shared WebGL floor chart is not
+   used on this hero (fx-bg.js skips hosts with the crypto picture): the artwork has its own particle stream. */
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"]) {
+  isolation: isolate; background-color: #070b0d !important;
+  /* the artwork reaches the bottom of the window, as in the owner's design (no black band); content stays put */
+  min-height: 100vh; min-height: 100svh;
+}
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"])::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(/fx-bg/crypto/crypto-bg-1920.webp) 72% 80% / cover no-repeat, #070b0d !important;
+  background: image-set(url(/fx-bg/crypto/crypto-bg-1920.avif) type("image/avif"), url(/fx-bg/crypto/crypto-bg-1920.webp) type("image/webp")) 72% 80% / cover no-repeat, #070b0d !important;
+}
+@media (min-width: 2001px), (min-resolution: 1.5dppx) {
+  html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"])::before { background: image-set(url(/fx-bg/crypto/crypto-bg-3840.avif) type("image/avif"), url(/fx-bg/crypto/crypto-bg-3840.webp) type("image/webp")) 72% 80% / cover no-repeat, #070b0d !important; }
+}
+@media (min-width: 3600px), (min-width: 1800px) and (min-resolution: 2dppx), (min-width: 2400px) and (min-resolution: 1.5dppx) {
+  html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"])::before { background: image-set(url(/fx-bg/crypto/crypto-bg-7680.avif) type("image/avif"), url(/fx-bg/crypto/crypto-bg-7680.webp) type("image/webp")) 72% 80% / cover no-repeat, #070b0d !important; }
+}
+@media (max-width: 540px) {
+  /* phones: the slice with the rising stream; a soft veil keeps the text on top of the mint haze easy to read */
+  html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"])::before { background: linear-gradient(180deg, rgba(7, 11, 13, .62) 0%, rgba(7, 11, 13, .38) 38%, rgba(7, 11, 13, 0) 62%), image-set(url(/fx-bg/crypto/crypto-bg-portrait.avif) type("image/avif"), url(/fx-bg/crypto/crypto-bg-portrait.webp) type("image/webp")) 50% 50% / cover no-repeat, #070b0d !important; }
+}
+/* the artwork has its own particle stream and light: no shared floor chart, no generic glows on this hero */
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"]) > .fx-bg,
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"]) > .marketHeroBanner-module-scss-module__3M-mGG__glowCenter,
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/crypto_3d"]) > .marketHeroBanner-module-scss-module__3M-mGG__glowRight { display: none !important; }
+
+/* ---- the animated layer (crypto-hero.js), z-index -1 inside the isolated section: below all hero content ---- */
+.fxk { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+/* picture + canvas move together (slow camera drift): they never separate */
+.fxk__media { position: absolute; inset: 0; transform-origin: 78% 70%; will-change: transform;
+  animation: fxk-drift 26s ease-in-out infinite alternate; }
+@keyframes fxk-drift { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.035) translate3d(-0.6%, -0.5%, 0); } }
+.fxk__img, .fxk__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fxk__img { object-fit: cover; object-position: 72% 80%; }
+/* the canvas fades in once (no pop when the light appears over the still picture) */
+.fxk__canvas { opacity: 0; transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1); }
+.fxk--live .fxk__canvas { opacity: 1; }
+@media (max-width: 540px) {
+  .fxk__img { object-position: 50% 50%; }
+  /* the same veil as the still picture */
+  .fxk__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 11, 13, .62) 0%, rgba(7, 11, 13, .38) 38%, rgba(7, 11, 13, 0) 62%); }
+}
+@media (prefers-reduced-motion: reduce) { .fxk__media { animation: none; } .fxk__canvas { transition: none; } }

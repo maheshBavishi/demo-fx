@@ -1,0 +1,353 @@
+/* ===== Animated 3D backgrounds (components/backgrounds/FxBackgrounds.tsx, lib/fx-bg/engine.ts) =====
+   The canvas sits behind the section's own content (isolation + z-index:-1) and fades in once live. */
+.fx-bg-host { isolation: isolate; }
+.fx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.4s ease; }
+.fx-bg.is-live { opacity: 1; }
+.fx-bg > canvas { display: block; width: 100%; height: 100%; }
+.fx-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+/* hero: keep the left (text) side dark, melt into the page at the bottom */
+.fx-bg--hero { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.fx-bg--hero::after { background: linear-gradient(90deg, rgba(5, 8, 14, .82) 0%, rgba(5, 8, 14, .5) 36%, rgba(5, 8, 14, 0) 62%); }
+.fx-bg--plain { -webkit-mask-image: linear-gradient(180deg, #000 75%, transparent 100%); mask-image: linear-gradient(180deg, #000 75%, transparent 100%); }
+/* band: fade in and out at the section edges */
+.fx-bg--band { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+/* top: only behind the title area of long pages */
+.fx-bg--top { bottom: auto; height: min(820px, 100%); -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
+/* floor: a chart running along the bottom of a hero, under its text and artwork (market pages) */
+.fx-bg--floor { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 90%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 90%, transparent 100%); }
+/* stage: full-height chart (home hero), only the last few pixels melt into the next section */
+.fx-bg--stage { -webkit-mask-image: linear-gradient(180deg, #000 93%, transparent 100%); mask-image: linear-gradient(180deg, #000 93%, transparent 100%); }
+/* home hero chart: keep the text column dark on wide screens, and a soft brand light behind the F / the rising price */
+.fx-bg--chart.fx-bg--stage { background: radial-gradient(38% 52% at 76% 44%, rgba(197, 237, 81, .1), rgba(16, 107, 92, .06) 46%, transparent 74%), radial-gradient(60% 40% at 70% 100%, rgba(16, 107, 92, .1), transparent 70%); }
+@media (min-width: 1025px) {
+  .fx-bg--stage::after { background: linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .32) 30%, rgba(0, 0, 0, 0) 50%); }
+}
+/* chart: a faint brand glow behind the landscape, strongest where the newest prices are */
+.fx-bg--chart { background: radial-gradient(48% 55% at 74% 50%, rgba(197, 237, 81, .055), rgba(16, 107, 92, .04) 45%, transparent 75%); }
+@media (max-width: 1024px) and (orientation: portrait) {
+  .fx-bg--chart { background: radial-gradient(90% 26% at 62% 70%, rgba(197, 237, 81, .05), transparent 70%); }
+}
+@media (max-width: 1024px) {
+  .fx-bg--hero::after { background: linear-gradient(180deg, rgba(5, 8, 14, .55) 0%, rgba(5, 8, 14, .35) 45%, rgba(5, 8, 14, .7) 100%); }
+}
+/* no WebGL / context lost: a still brand glow instead */
+.fx-bg--fallback { opacity: 1; background: radial-gradient(60% 70% at 72% 40%, rgba(197, 237, 81, .10), rgba(16, 107, 92, .06) 45%, transparent 75%); }
+.fx-bg--fallback > canvas { display: none; }
+/* edge fade done in WebGL by fx-bg.js (2026-11-25, smoother scrolling): masking a layer whose canvas changes every frame
+   made the browser re-mask a section-sized layer each frame. The engine copies the mask into --fx-fade and fades the
+   picture itself; the static parts (layer background, moved to ::before, and the ::after shade) keep the CSS fade. */
+.fx-bg.fx-bg--glfade:not(.fx-bg--fallback) { -webkit-mask-image: none !important; mask-image: none !important; background: none !important; }
+.fx-bg.fx-bg--glfade:not(.fx-bg--fallback)::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--fx-bgimg, none); -webkit-mask-image: var(--fx-fade); mask-image: var(--fx-fade); }
+.fx-bg.fx-bg--glfade:not(.fx-bg--fallback)::after { -webkit-mask-image: var(--fx-fade); mask-image: var(--fx-fade); }
+@media print { .fx-bg { display: none; } }
+/* the candle chart starts empty and builds from the first frame: no wrapper fade-in (it hid the first candles) */
+.fx-bg.fx-bg--candles { transition: none; }
+/* home hero candles (lib/fx-bg/engine.ts, scene "candles"): the live price tag, trading-platform style */
+.fx-candles-tag { position: absolute; top: 0; right: 10px; z-index: 1; pointer-events: none; will-change: transform;
+  padding: 4px 7px; border-radius: 3px; font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .02em; color: #fff; background: #37424a; box-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
+.fx-candles-tag::before { content: ""; position: absolute; left: -5px; top: 50%; transform: translateY(-50%);
+  border: 5px solid transparent; border-left: 0; border-right-color: #37424a; }
+@media (max-width: 1024px) { .fx-candles-tag { font-size: 10px; right: 6px; } }
+/* the three indicator lines' axis labels (lib/fx-bg/engine.ts, MAS): small value pills in each line's colour, under the live tag */
+.fx-candles-ma { position: absolute; top: 0; right: 10px; z-index: 1; pointer-events: none; will-change: transform; opacity: 0;
+  transition: opacity .6s ease; padding: 3px 6px; border-radius: 3px; font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .02em; color: #fff; background: var(--ma); box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+.fx-candles-ma::before { content: ""; position: absolute; left: -4px; top: 50%; transform: translateY(-50%);
+  border: 4px solid transparent; border-left: 0; border-right-color: var(--ma); }
+@media (max-width: 1024px) { .fx-candles-ma { font-size: 9px; right: 6px; padding: 3px 5px; } }
+@media print { .fx-candles-ma { display: none; } }
+/* the live dot (lib/fx-bg/engine.ts, liveDot): where the price line leaves the forming candle, a small point with a ring
+   pulsing out of it - the market is live. Moved by transform only; still under reduced motion. */
+.fx-candles-live { position: absolute; top: 0; left: 0; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%;
+  z-index: 1; pointer-events: none; will-change: transform; opacity: 0; transition: opacity .6s ease;
+  background: #f2ffe0; box-shadow: 0 0 6px 1px rgba(198, 242, 78, .85), 0 0 16px 3px rgba(198, 242, 78, .35); }
+.fx-candles-live::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid rgba(198, 242, 78, .8); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .fx-candles-live::after { animation: fx-live-ring 1.8s cubic-bezier(.2, .6, .4, 1) infinite; } }
+@keyframes fx-live-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.6); opacity: 0; } }
+@media print { .fx-candles-live { display: none; } }
+/* the candle chart is as clear on the left as on the right (owner's request): no text-column shade over it; instead a
+   soft dark halo keeps the hero text readable where candles pass behind it (invisible on the black background) */
+@media (min-width: 1025px) { .fx-bg--candles.fx-bg--stage::after { background: none; } }
+.herobanner-module-scss-module__Xvyr4a__headline, .herobanner-module-scss-module__Xvyr4a__subtext,
+.herobanner-module-scss-module__Xvyr4a__statsRow {
+  text-shadow: 0 0 3px rgba(0, 0, 0, .9), 0 0 14px rgba(0, 0, 0, .85), 0 0 30px rgba(0, 0, 0, .7); }
+/* the rising chart passes behind the buttons on the left: the outline button gets a dark glass fill (it was see-through) */
+.herobanner-module-scss-module__Xvyr4a__btnAlignment .button-module-scss-module__Z2k9va__white button { background-color: rgba(5, 6, 8, .78); }
+.herobanner-module-scss-module__Xvyr4a__btnAlignment .button-module-scss-module__Z2k9va__white button:hover { background-color: rgba(42, 44, 46, .92); }
+/* ===== Home hero background: the FXLYF chart artwork, pre-rendered (scripts/build-hero-background.mjs) =====
+   One plain image painted by CSS on ::before, no frame, script or WebGL: graphite waves + grid. Candles, channel
+   lines and volume bars are left out (owner's request); the bars' former band is repaired and fades to black.
+   Pinned to the bottom so the waves keep their place on any screen shape (cropping takes the dark top).
+   "html" + !important: outranks the local site's "flatten page surfaces" rule (fxlyf-perf.css), which strips
+   section ::before backgrounds; this one is the hero's real background. */
+.herobanner-module-scss-module__Xvyr4a__herobanner { isolation: isolate; }
+html .herobanner-module-scss-module__Xvyr4a__herobanner::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+html .herobanner-module-scss-module__Xvyr4a__herobanner::before {
+  background:
+    linear-gradient(180deg, transparent calc(100% - 14px), #000 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .32) 30%, rgba(0, 0, 0, 0) 50%),
+    image-set(url(/fx-bg/hero/hero-desktop.avif) type("image/avif") 1x, url(/fx-bg/hero/hero-desktop.webp) type("image/webp") 1x, url(/fx-bg/hero/hero-base.webp) type("image/webp") 2x) 50% 100% / cover no-repeat,
+    #050608 !important;
+}
+@media (min-width: 1921px) {
+  html .herobanner-module-scss-module__Xvyr4a__herobanner::before {
+    background:
+      linear-gradient(180deg, transparent calc(100% - 14px), #000 100%),
+      linear-gradient(90deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .32) 30%, rgba(0, 0, 0, 0) 50%),
+      url(/fx-bg/hero/hero-base.webp) 50% 100% / cover no-repeat,
+      #050608 !important;
+  }
+}
+/* the hero's own shading overlay would darken the waves (the local site's flatten rule already removes it):
+   the ::before layer carries the text shade instead, so both sites look the same */
+html .herobanner-module-scss-module__Xvyr4a__herobanner > .herobanner-module-scss-module__Xvyr4a__overlay { background: none !important; }
+@media (max-width: 1024px) {
+  /* one-column hero: the waves run behind the headline and stats, so dim them for legible text */
+  html .herobanner-module-scss-module__Xvyr4a__herobanner::before {
+    background:
+      linear-gradient(180deg, transparent calc(100% - 14px), #000 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .62) 45%, rgba(0, 0, 0, .55) 75%, rgba(0, 0, 0, .2) 100%),
+      url(/fx-bg/hero/hero-base.webp) 50% 100% / cover no-repeat,
+      #050608 !important;
+  }
+}
+@media print { html .herobanner-module-scss-module__Xvyr4a__herobanner::before { display: none !important; } }
+/* loading-mobile-start */
+@media(max-width:540px){html .herobanner-module-scss-module__Xvyr4a__herobanner::before{background-image:linear-gradient(180deg,transparent calc(100% - 14px),#000 100%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.55) 75%,rgba(0,0,0,.2) 100%),image-set(url(/fx-bg/hero/hero-mobile.avif) type("image/avif") 1x,url(/fx-bg/hero/hero-mobile.webp) type("image/webp") 1x)!important}}
+/* loading-mobile-end */
+
+/* ===== Page-specific backgrounds for legal pages and blog articles (background-only override) ===== */
+/* Prevent generic .fx-bg--hero::after left-blackening from erasing custom ::before art or WebGL scenes on these routes */
+:is(
+  .refundPolicy-module-scss-module__O8hwZq__heroSection,
+  .termsOfService-module-scss-module__CGLqeq__heroSection,
+  .blogDetails-module-scss-module__08ZTaW__detailsHero
+) > .fx-bg--hero::after {
+  background: linear-gradient(180deg, transparent 66%, rgba(8, 8, 8, 0.72) 90%, #080808 100%) !important;
+}
+html[data-fx-route] :is(
+  .refundPolicy-module-scss-module__O8hwZq__heroSection,
+  .termsOfService-module-scss-module__CGLqeq__heroSection,
+  .riskDisclosure-module-scss-module__z9xwrq__riskDisclosure,
+  .privacyPolicy-module-scss-module__344_pq__privacyPolicy,
+  .clientAgreement-module-scss-module__iGJMRq__clientAgreement,
+  .kycPolicy-module-scss-module__hxNbZq__kycPolicy,
+  .restrictedCountries-module-scss-module__gaRSlG__restrictedCountries,
+  .blogDetails-module-scss-module__08ZTaW__detailsHero,
+  .blogDetails-module-scss-module__08ZTaW__detailsBody
+) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+html[data-fx-route] :is(
+  .refundPolicy-module-scss-module__O8hwZq__heroSection,
+  .termsOfService-module-scss-module__CGLqeq__heroSection,
+  .riskDisclosure-module-scss-module__z9xwrq__riskDisclosure,
+  .privacyPolicy-module-scss-module__344_pq__privacyPolicy,
+  .clientAgreement-module-scss-module__iGJMRq__clientAgreement,
+  .kycPolicy-module-scss-module__hxNbZq__kycPolicy,
+  .restrictedCountries-module-scss-module__gaRSlG__restrictedCountries,
+  .blogDetails-module-scss-module__08ZTaW__detailsHero,
+  .blogDetails-module-scss-module__08ZTaW__detailsBody
+)::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  z-index: -2 !important;
+}
+
+/* 1. /refund-policy — Brand-new bespoke emerald custody vault 3D artwork */
+html[data-fx-route="/refund-policy"] .refundPolicy-module-scss-module__O8hwZq__heroSection::before {
+  background-color: #060f0d !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    linear-gradient(90deg, rgba(5, 10, 9, 0.56) 0%, rgba(5, 10, 9, 0.16) 46%, transparent 72%),
+    url(/fx-bg/custom/refund-policy.webp) !important;
+  background-size: auto, auto, cover !important;
+  background-position: center, center, 50% 45% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 2. /terms — Brand-new bespoke titanium & sapphire legal framework 3D artwork */
+html[data-fx-route="/terms"] .termsOfService-module-scss-module__CGLqeq__heroSection::before {
+  background-color: #070b14 !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    linear-gradient(90deg, rgba(6, 9, 16, 0.52) 0%, rgba(6, 9, 16, 0.15) 48%, transparent 74%),
+    url(/fx-bg/custom/terms.webp) !important;
+  background-size: auto, auto, cover !important;
+  background-position: center, center, 50% 48% !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 3. /risk-disclosure — Brand-new bespoke obsidian glass amber/crimson waves 3D artwork */
+html[data-fx-route="/risk-disclosure"] .riskDisclosure-module-scss-module__z9xwrq__riskDisclosure::before {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.94) 900px, #080808 100%),
+    radial-gradient(56% 360px at 50% 210px, rgba(8, 8, 8, 0.36), transparent 72%),
+    url(/fx-bg/custom/risk-disclosure.webp) !important;
+  background-size: 100% 940px, 100% 940px, 100% 820px !important;
+  background-position: top center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 4. /privacy-policy — Brand-new bespoke frosted cipher hex-glass 3D artwork */
+html[data-fx-route="/privacy-policy"] .privacyPolicy-module-scss-module__344_pq__privacyPolicy::before {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.94) 900px, #080808 100%),
+    radial-gradient(58% 380px at 50% 220px, rgba(5, 12, 16, 0.42), transparent 74%),
+    url(/fx-bg/custom/privacy-policy.webp) !important;
+  background-size: 100% 940px, 100% 940px, 100% 820px !important;
+  background-position: top center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 5. /client-agreement — Brand-new bespoke brushed carbon/steel navy clasp 3D artwork */
+html[data-fx-route="/client-agreement"] .clientAgreement-module-scss-module__iGJMRq__clientAgreement::before {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.94) 900px, #080808 100%),
+    radial-gradient(56% 360px at 50% 210px, rgba(6, 10, 18, 0.34), transparent 72%),
+    url(/fx-bg/custom/client-agreement.webp) !important;
+  background-size: 100% 940px, 100% 940px, 100% 820px !important;
+  background-position: top center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 6. /kyc-policy — Brand-new bespoke emerald biometric optical lenses 3D artwork */
+html[data-fx-route="/kyc-policy"] .kycPolicy-module-scss-module__hxNbZq__kycPolicy::before {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.94) 900px, #080808 100%),
+    radial-gradient(56% 360px at 50% 210px, rgba(5, 14, 10, 0.34), transparent 72%),
+    url(/fx-bg/custom/kyc-policy.webp) !important;
+  background-size: 100% 940px, 100% 940px, 100% 820px !important;
+  background-position: top center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 7. /restricted-countries — Custom geoFencePerimeter GLSL shader + crimson/amber obsidian atmospheric base */
+html[data-fx-route="/restricted-countries"] .restrictedCountries-module-scss-module__gaRSlG__restrictedCountries::before {
+  background-color: #080808 !important;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(8, 8, 8, 0.96) 900px, #080808 100%),
+    radial-gradient(66% 480px at 78% 120px, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.08) 48%, transparent 78%),
+    radial-gradient(54% 380px at 16% 240px, rgba(245, 158, 11, 0.10), transparent 74%) !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 8. Blog: Institutional Trading Strategies in Volatile Forex Markets — causticStream GLSL */
+html[data-fx-route="/blog/institutional-trading-strategies-volatile-forex-markets"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #060f1d !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(6, 15, 29, 0.45), transparent 74%),
+    radial-gradient(52% 62% at 14% 28%, rgba(56, 189, 248, 0.24), transparent 72%),
+    radial-gradient(52% 62% at 86% 28%, rgba(167, 255, 79, 0.16), transparent 72%) !important;
+}
+html[data-fx-route="/blog/institutional-trading-strategies-volatile-forex-markets"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(56, 189, 248, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 9. Blog: Understanding Multi-Asset Liquidity & Zero-Pip Spreads — photonicSpread GLSL */
+html[data-fx-route="/blog/understanding-multi-asset-liquidity-zero-pip-spreads"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #051316 !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(5, 19, 22, 0.45), transparent 74%),
+    radial-gradient(50% 60% at 15% 30%, rgba(20, 184, 166, 0.24), transparent 72%),
+    radial-gradient(50% 60% at 85% 30%, rgba(167, 255, 79, 0.18), transparent 72%) !important;
+}
+html[data-fx-route="/blog/understanding-multi-asset-liquidity-zero-pip-spreads"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(20, 184, 166, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 10. Blog: Risk Management, Position Sizing & Drawdown Control — gyroEquilibrium GLSL */
+html[data-fx-route="/blog/risk-management-position-sizing-drawdown-control"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #0a100a !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(10, 16, 10, 0.45), transparent 74%),
+    radial-gradient(50% 60% at 18% 30%, rgba(16, 185, 129, 0.22), transparent 72%),
+    radial-gradient(50% 60% at 84% 32%, rgba(245, 158, 11, 0.20), transparent 72%) !important;
+}
+html[data-fx-route="/blog/risk-management-position-sizing-drawdown-control"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(245, 158, 11, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 11. Blog: MT5 vs cTrader Terminal — dualPrismTerminal GLSL */
+html[data-fx-route="/blog/mt5-vs-ctrader-choosing-trading-terminal"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #060b16 !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(6, 11, 22, 0.45), transparent 74%),
+    radial-gradient(50% 66% at 16% 32%, rgba(56, 189, 248, 0.24), transparent 72%),
+    radial-gradient(50% 66% at 84% 32%, rgba(167, 255, 79, 0.20), transparent 72%) !important;
+}
+html[data-fx-route="/blog/mt5-vs-ctrader-choosing-trading-terminal"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(56, 189, 248, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 12. Blog: Gold & Silver Central Bank Accumulation Trends — bullionFoilCaustics GLSL */
+html[data-fx-route="/blog/gold-silver-central-bank-accumulation-trends"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #120e06 !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(18, 14, 6, 0.45), transparent 74%),
+    radial-gradient(56% 64% at 20% 28%, rgba(234, 179, 8, 0.24), transparent 72%),
+    radial-gradient(52% 62% at 82% 30%, rgba(226, 232, 240, 0.14), transparent 72%) !important;
+}
+html[data-fx-route="/blog/gold-silver-central-bank-accumulation-trends"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(234, 179, 8, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 13. Blog: Algorithmic Execution & API Webhooks — webhookNeuralBus GLSL */
+html[data-fx-route="/blog/algorithmic-execution-api-webhooks-retail-traders"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #04130d !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(4, 19, 13, 0.45), transparent 74%),
+    radial-gradient(54% 62% at 16% 30%, rgba(167, 255, 79, 0.20), transparent 72%),
+    radial-gradient(54% 62% at 84% 30%, rgba(16, 185, 129, 0.22), transparent 72%) !important;
+}
+html[data-fx-route="/blog/algorithmic-execution-api-webhooks-retail-traders"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(167, 255, 79, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 14. Blog: Mastering Candlestick Confirmation & Order Flow — orderflowDepthRibbons GLSL */
+html[data-fx-route="/blog/mastering-candlestick-confirmation-order-flow"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #090b0e !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(46% 52% at 50% 30%, rgba(9, 11, 14, 0.45), transparent 74%),
+    radial-gradient(50% 62% at 16% 32%, rgba(34, 197, 94, 0.22), transparent 72%),
+    radial-gradient(50% 62% at 84% 32%, rgba(244, 63, 94, 0.20), transparent 72%) !important;
+}
+html[data-fx-route="/blog/mastering-candlestick-confirmation-order-flow"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(34, 197, 94, 0.08), transparent 75%), #080808 !important;
+}
+
+/* 15. Blog: Macroeconomic Catalysts (NFP & CPI) — macroShockwave GLSL */
+html[data-fx-route="/blog/macroeconomic-catalysts-nfp-cpi-currency-pairs"] .blogDetails-module-scss-module__08ZTaW__detailsHero::before {
+  background-color: #060f22 !important;
+  background-image:
+    linear-gradient(180deg, transparent 74%, #080808 100%),
+    radial-gradient(48% 54% at 50% 30%, rgba(6, 15, 34, 0.50), transparent 74%),
+    radial-gradient(54% 64% at 18% 30%, rgba(59, 130, 246, 0.24), transparent 72%),
+    radial-gradient(52% 62% at 84% 30%, rgba(20, 184, 166, 0.20), transparent 72%) !important;
+}
+html[data-fx-route="/blog/macroeconomic-catalysts-nfp-cpi-currency-pairs"] .blogDetails-module-scss-module__08ZTaW__detailsBody::before {
+  background: radial-gradient(65% 240px at 50% 0%, rgba(59, 130, 246, 0.08), transparent 75%), #080808 !important;
+}

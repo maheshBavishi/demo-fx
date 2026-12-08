@@ -1,0 +1,122 @@
+{
+  "brandColor": "#C5ED51",
+  "sourceFile": "assets/brand/logo-source.png",
+  "sourceSha256": "b55f8d1e26f9dd2411fb4f59839f2430b2de8a2fb94853a9a8f5118fef90e96f",
+  "sourceDimensions": {
+    "width": 946,
+    "height": 1080
+  },
+  "polygons": [
+    [
+      [
+        266,
+        0
+      ],
+      [
+        946,
+        0
+      ],
+      [
+        740,
+        266
+      ],
+      [
+        266,
+        266
+      ]
+    ],
+    [
+      [
+        0,
+        266
+      ],
+      [
+        266,
+        266
+      ],
+      [
+        266,
+        1080
+      ],
+      [
+        0,
+        874
+      ]
+    ],
+    [
+      [
+        266,
+        630
+      ],
+      [
+        477,
+        359
+      ],
+      [
+        694,
+        359
+      ],
+      [
+        748,
+        569
+      ],
+      [
+        537,
+        841
+      ],
+      [
+        484,
+        630
+      ]
+    ]
+  ],
+  "geometry": {
+    "height": 6.27077317237854,
+    "depth": 0.9,
+    "center": {
+      "x": 0.4248800277709961,
+      "y": -0.3516937494277954
+    },
+    "bounds": {
+      "min": [
+        -2.321486473083496,
+        -3.4870803356170654,
+        -0.44999998807907104
+      ],
+      "max": [
+        3.1712465286254883,
+        2.7836928367614746,
+        0.44999998807907104
+      ]
+    },
+    "vertexCount": 82,
+    "indexCount": 132,
+    "components": [
+      {
+        "triangleCount": 12,
+        "signedVolume": 4.656875408566707,
+        "closed": true
+      },
+      {
+        "triangleCount": 12,
+        "signedVolume": 5.738368518218168,
+        "closed": true
+      },
+      {
+        "triangleCount": 20,
+        "signedVolume": 3.5735623169393094,
+        "closed": true
+      }
+    ]
+  },
+  "outputs": {
+    "svgSha256": "aa30a1d81a8faf45dce89488c034e330cd74a6537515cf299b7d28701837a316",
+    "glbSha256": "676abe4f54787d48ce3e92d30c273f0df2216ac80249705cfe46ccf01e436e7a",
+    "originalGlbSha256": "f85bc669f617c6b3b0fcdeb42fa8cc4938f5bfcc512c2517af89ec27b62198da"
+  },
+  "settingsChanged": [
+    "sectionOutro / HumanSim / Logo / Color",
+    "sectionOutro / HumanSim / Logo / Fallback Particles / Color",
+    "OutroScene.setupHumanSimLogo color defaults"
+  ]
+}

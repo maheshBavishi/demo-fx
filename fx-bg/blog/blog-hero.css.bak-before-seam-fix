@@ -1,0 +1,263 @@
+/* ===== Blog (Fxlyf Insights) hero: the same design as the market, Account Types, Partners and Company heroes =====
+   Owner (2026-11-26): "Blog page make like Forex, Metals, Indices, Commodities, Stock, Account Types, Partners, Company
+   ... it is not looking perfect". Those heroes fill the first screen: badge, large headline, text, two buttons on the
+   left, the 3D picture with glass tags on the right, and a stats row under both behind a thin line. The Blog hero had
+   only badge, headline, text and picture, and ended halfway down the screen.
+   - Layout and sizes: measured on the Account Types hero (badge pill, 75 px headline, 18 px text 580 px wide, 49 px
+     pill buttons, stats row 54 px under the buttons behind a 12 % white line, 36 px white values with a lime unit,
+     grey upper-case labels, glass tags with a white hairline border). Phones: as Account Types on a phone.
+   - The buttons, stats and tags are added by blog-hero.js (from the page's own content: article count, topics,
+     reading times, latest date), in the same frame as the hero (fxlyf-bg-ready holds the page until they are in).
+   - Background: unchanged (the page's own animated scene).
+   Linked in blog/index.html; bundled into fx-bg/all-heroes.css for in-app navigation. "html" outranks module rules. */
+html .blogHero-module-scss-module__TTXdiG__blogBanner { min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+
+/* the badge as on the other heroes at every width: white text in a faint glass pill, glowing lime dot */
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge {
+  display: inline-flex; padding: 7px 16px 7px 12px; gap: 10px; background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14); color: #fff; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+
+/* ---- the added parts (all screens) ---- */
+.fx-blog-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; }
+.fx-blog-btn { display: inline-block; padding: 13px 28px; border-radius: 99px; border: 1px solid #c5ed51; background: #c5ed51; color: #111307;
+  font: 15px/1.2 GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif; letter-spacing: .3px; text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease; white-space: nowrap; }
+.fx-blog-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(197, 237, 81, .28); }
+.fx-blog-btn:focus-visible { outline: 2px solid #c5ed51; outline-offset: 3px; }
+.fx-blog-btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .85); }
+.fx-blog-btn--ghost:hover { background: rgba(255, 255, 255, .08); box-shadow: none; }
+
+.fx-blog-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 54px 0 0; padding: 50px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .12); list-style: none; }
+.fx-blog-stat { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.fx-blog-stat__value { display: flex; align-items: baseline; color: #fff; font: 36px/1 GeneralSans-Bold, GeneralSans-Regular, system-ui, sans-serif; letter-spacing: -.5px; }
+.fx-blog-stat__unit { margin-left: 4px; color: #c5ed51; font: 21.6px/1 GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif; letter-spacing: -.5px; }
+.fx-blog-stat__label { color: rgba(255, 255, 255, .55); font: 13px/1.5 GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+
+/* glass tags around the picture (desktop only, as on the other heroes) */
+/* 2026-11-27, owner's spec (fxlyfinsightsheroemblem.tsx): dark glass badge, coloured icon tile, 13/11 px text, lift on
+   hover; slots top-left / mid-right / bottom-left. Each badge is a button that opens that topic in the article list. */
+.fx-blog-tag { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .09); background: rgba(14, 19, 25, .84);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .72), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; white-space: nowrap; text-align: left; font: inherit; margin: 0; cursor: pointer;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1), border-color 220ms ease; }
+.fx-blog-tag:hover, .fx-blog-tag:focus-visible { transform: translate3d(0, -4px, 0) scale(1.025); border-color: rgba(197, 237, 81, .48); }
+.fx-blog-tag:focus { outline: none; }
+.fx-blog-tag:focus-visible { outline: 2px solid #c5ed51; outline-offset: 3px; }  /* own keyboard cue, as the hero buttons (also in high-contrast mode) */
+.fx-blog-tag__icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px;
+  background: rgba(197, 237, 81, .15); }
+.fx-blog-tag__icon svg { width: 16px; height: 16px; display: block; }
+.fx-blog-tag__text { display: flex; flex-direction: column; }
+.fx-blog-tag__title { color: #f8fafc; font: 600 13px/1.25 GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif; letter-spacing: -.01em; }
+.fx-blog-tag__sub { margin-top: 2px; color: #7b889a; font: 500 11px/1.25 GeneralSans-Medium, GeneralSans-Regular, system-ui, sans-serif; }
+.fx-blog-tag--a { top: 10%; left: 0; }
+.fx-blog-tag--b { top: 48%; right: -2%; }
+.fx-blog-tag--c { bottom: 9%; left: 5%; }
+
+/* ---- the F emblem picture (owner's art, 1600 x 1600) with the TSX stage: soft round edge, pre-feathered lime aura
+   that follows the pointer (no blur filter), slow float, pointer tilt (blog-hero.js sets the variables; it sleeps
+   when settled) ---- */
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageWrapper {
+  --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --gx: 50%; --gy: 50%; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__floatingGraphic {
+  perspective: 1400px; animation: fx-blog-emblem-float 7.5s ease-in-out infinite; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__heroImg {
+  display: block; aspect-ratio: 1 / 1; height: auto; margin: 0 auto; object-fit: contain; filter: none !important; /* the module's 40px drop-shadow blur outranks a plain rule */
+  -webkit-mask-image: radial-gradient(circle at center, #000 62%, rgba(0, 0, 0, .92) 76%, transparent 96%);
+  mask-image: radial-gradient(circle at center, #000 62%, rgba(0, 0, 0, .92) 76%, transparent 96%);
+  transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry)); }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__ambientGlow {
+  width: 96%; height: 96%; border-radius: 50%; filter: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(197, 237, 81, .2) 0%, rgba(197, 237, 81, .09) 28%, rgba(197, 237, 81, .02) 52%, transparent 70%); }
+@keyframes fx-blog-emblem-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -8px, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__floatingGraphic { animation: none; }
+  .fx-blog-tag { transition: none; }
+}
+/* (the badges no longer bob on their own: they ride on the floating picture, as in the TSX) */
+
+/* ---- desktop: text left, picture right, stats under both (as Account Types) ---- */
+@media (min-width: 1025px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { padding: 160px 0 90px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__grid { align-items: center; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__contentCol { align-self: start; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge {
+    display: inline-flex; padding: 7px 16px 7px 12px; gap: 10px; margin: 0 0 24px; background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-size: 13px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillDot { box-shadow: 0 0 10px rgba(197, 237, 81, .9); }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__title {
+    font-size: clamp(48px, 5.2vw, 75px); line-height: 1.02; letter-spacing: -2px; margin: 0 0 24px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__description {
+    max-width: 580px; font-size: 18px; line-height: 1.6; color: rgba(255, 255, 255, .72); margin: 0 0 36px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageWrapper { position: relative; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__floatingGraphic { position: relative; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__heroImg { width: 100%; max-width: 540px; height: auto; }
+}
+/* short laptop screens: a little less air so the stats row stays in the first screen (as Partners) */
+@media (min-width: 1025px) and (max-height: 820px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { padding-top: 130px; }
+  .fx-blog-stats { margin-top: 32px; padding-top: 30px; }
+}
+/* up to 1440 px wide the picture reaches the screen edge: the right-hand tag stays inside it */
+@media (min-width: 1025px) and (max-width: 1440px) { .fx-blog-tag--b { right: 0; } }
+
+/* ---- tablets and phones: one column, buttons under the text, stats in two columns, no tags (as Account Types) ---- */
+@media (max-width: 1024px) {
+  .fx-blog-tag { display: none; }
+  .fx-blog-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; padding-top: 24px; }
+  .fx-blog-stat__value { font-size: 26px; }
+  .fx-blog-stat__unit { font-size: 15.6px; }
+  .fx-blog-stat__label { font-size: 11px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__description { margin-bottom: 24px; }
+}
+@media (max-width: 768px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { padding: 95px 0 50px; }
+  .fx-blog-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .fx-blog-btn { padding: 9px 16px; font-size: 13px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__title { font-size: 32px; letter-spacing: -.5px; margin-bottom: 16px; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__description { font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .72); }
+}
+@media print { .fx-blog-tag { display: none; } }
+
+/* ===== Blog page sections below the hero: headings and the count badge as on the other pages (2026-11-26, owner:
+   "details part coming like other page type"). Measured on Partners / Account Types: section titles in Stardos Stencil
+   56 px, the last word in the lime-to-green gradient; the glowing-dot badge. Text unchanged (blog-hero.js only wraps
+   the last word of "Quick links" / "Latest Articles" for the gradient). ===== */
+.fx-accent { background: linear-gradient(135deg, #c5ed51 0%, #d8f76f 45%, #3ddb82 100%); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #c5ed51; }
+html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__titleWrap h2 {
+  font-size: 56px !important; line-height: 1.05 !important; letter-spacing: -1.2px !important; }
+html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__latestHeader { align-items: center !important; }
+html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__latestHeader h3 {
+  font-family: "Stardos Stencil", "Stardos Stencil Fallback", serif !important; font-weight: 700 !important; font-size: 42px !important; line-height: 1.1 !important; letter-spacing: -.8px !important; }
+/* "8 Insights": the glowing-dot badge of the other pages' sections */
+html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__latestHeader > :last-child {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important; padding: 6px 18px 6px 14px !important; border-radius: 99px !important;
+  background: rgba(197, 237, 81, .08) !important; border: 1px solid rgba(197, 237, 81, .28) !important; box-shadow: 0 0 20px rgba(197, 237, 81, .12) !important;
+  color: #c5ed51 !important; font-size: 12px !important; letter-spacing: 1.2px !important; text-transform: uppercase !important; }
+html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__latestHeader > :last-child::before {
+  content: "" !important; width: 6px !important; height: 6px !important; border-radius: 50% !important; background: #c5ed51 !important; box-shadow: 0 0 8px #c5ed51 !important; flex: none !important; }
+@media (max-width: 768px) {
+  /* a topic label stays on one line (the date moves under it when there is no room) */
+  html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__cardHeaderRow { flex-wrap: wrap !important; row-gap: 10px !important; }
+  html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__categoryBadge { white-space: nowrap !important; }
+  html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__titleWrap h2 { font-size: 36px !important; letter-spacing: -.6px !important; }
+  html .blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__latestHeader h3 { font-size: 30px !important; }
+}
+
+/* No animated background on the Blog hero (owner, 2026-11-26: "partner and blog coming background you are properly
+   remove"): the WebGL aurora layer is not shown (fx-bg.js does not even start it for a hidden layer). */
+html .blogHero-module-scss-module__TTXdiG__blogBanner > .fx-bg { display: none !important; }
+
+
+/* ===== Blog hero parts exactly as on Stock (2026-11-27, owner: badge, headline, subtext, CTA buttons and stats row
+   "like that type"). Values measured on the Stock hero (the same on every market page):
+   desktop - hero from 130 px, content 48 px in; badge text 13 px at 85 % white, 11 px dot, 26 px under it; headline
+   76 px / 0.96; subtext 520 px wide, 70 % white, 40 px under it; buttons 49 px; stats row in the text column under the
+   buttons (48 px gap, thin line, 32 px air), figures 30 px with a lime unit, grey 13 px labels, thin dividers between.
+   phone - hero from 70 px; badge 12 px; headline 34 px; subtext 15 px; stats right under the buttons in two columns
+   (22 px figures, 11 px labels, no dividers), before the picture. These rules come last and win. ===== */
+@media (min-width: 1025px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { padding-top: 130px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__grid { align-items: start !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageCol { align-self: center !important; }
+}
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge { margin-bottom: 26px !important; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge > span:not(.blogHero-module-scss-module__TTXdiG__pillDot) {
+  font-size: 13px !important; letter-spacing: .6px !important; color: rgba(255, 255, 255, .85) !important; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillDot { width: 11px !important; height: 11px !important; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__title {
+  font-size: clamp(48px, 5.28vw, 76px) !important; line-height: .96 !important; letter-spacing: -2px !important; margin: 0 0 24px !important; }
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__description {
+  max-width: 520px !important; color: rgba(255, 255, 255, .7) !important; letter-spacing: .2px !important; font-size: 18px !important; line-height: 1.6 !important; margin: 0 0 40px !important; }
+.fx-blog-btn { line-height: normal !important; }
+.fx-blog-stats { display: flex !important; flex-wrap: wrap !important; gap: 24px !important; margin: 48px 0 0 !important; padding: 32px 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, .12) !important; max-width: 660px !important; grid-template-columns: none !important; }
+.fx-blog-stat { gap: 4px !important; }
+.fx-blog-stat + .fx-blog-stat { border-left: 1px solid rgba(255, 255, 255, .14) !important; padding-left: 24px !important; }
+.fx-blog-stat__value { font: 30px/30px GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: -.5px !important; }
+.fx-blog-stat__unit { font: 15px/15px GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: -.5px !important; }
+.fx-blog-stat__label { font: 13px/normal GeneralSans-Medium, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: .4px !important; color: rgba(255, 255, 255, .5) !important; }
+@media (max-width: 1024px) {
+  .fx-blog-stats { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; max-width: none !important; margin-top: 30px !important; padding-top: 22px !important; }
+  .fx-blog-stat + .fx-blog-stat { border-left: 0 !important; padding-left: 0 !important; }
+}
+@media (max-width: 768px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { padding-top: 70px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge { padding: 6px 14px 6px 10px !important; margin-bottom: 20px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillBadge > span:not(.blogHero-module-scss-module__TTXdiG__pillDot) { font-size: 12px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__title { font-size: 34px !important; line-height: 1.05 !important; letter-spacing: -1px !important; margin-bottom: 16px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__description { font-size: 15px !important; line-height: 1.5 !important; margin-bottom: 24px !important; max-width: 100% !important; }
+  .fx-blog-stat__value { font-size: 22px !important; line-height: 22px !important; }
+  .fx-blog-stat__unit { font-size: 13px !important; line-height: 13px !important; }
+  .fx-blog-stat__label { font-size: 11px !important; }
+}
+
+/* the badge dot exactly as on Stock (10-11 px, nothing around it) */
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__pillDot { width: 10px !important; height: 10px !important; min-width: 0 !important; flex: 0 0 10px !important; padding: 0 !important; border: 0 !important; box-sizing: border-box !important; }
+@media (max-width: 1024px) { .fx-blog-stats { align-self: stretch !important; width: 100% !important; box-sizing: border-box !important; } }
+
+
+/* ===== Blog stats row exactly as on Account Types (2026-11-27, owner: the Blog stats row like the Partners one, i.e.
+   "Account types page type"). Measured on the Account Types hero: desktop - full width under the text and the picture,
+   four equal columns (24 px gap), no dividers, 54 px under the hero content, thin 12 % line with 50 px air, figures 36 px
+   bold white with a 21.6 px lime unit, labels 13 px grey upper-case; phone - after the picture, two columns (16 px gap),
+   28 px margin, 24 px air, figures 26 px, unit 15.6 px, labels 11.5 px. blog-hero.js places the row after the hero grid.
+   Overrides the Stock-style stats row above (badge, headline, subtext and buttons stay as on Stock). ===== */
+.fx-blog-stats { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 24px !important; flex-wrap: initial !important;
+  width: 100% !important; max-width: none !important; margin: 54px 0 0 !important; padding: 50px 0 0 !important; box-sizing: border-box !important;
+  border-top: 1px solid rgba(255, 255, 255, .12) !important; list-style: none !important; }
+.fx-blog-stat { gap: 4px !important; }
+.fx-blog-stat + .fx-blog-stat { border-left: 0 !important; padding-left: 0 !important; }
+.fx-blog-stat__value { font: 36px/36px GeneralSans-Bold, GeneralSans-Semibold, system-ui, sans-serif !important; letter-spacing: -.5px !important; color: #fff !important; }
+.fx-blog-stat__unit { font: 21.6px/21.6px GeneralSans-Semibold, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: -.5px !important; color: #c5ed51 !important; margin-left: 4px !important; }
+.fx-blog-stat__label { font: 13px/normal GeneralSans-Medium, GeneralSans-Regular, system-ui, sans-serif !important; letter-spacing: .6px !important; text-transform: uppercase !important; color: rgba(255, 255, 255, .55) !important; }
+@media (min-width: 1025px) {
+  /* the hero is first-screen tall: the stats row sits at the same height as on Account Types, under both columns */
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__grid { align-items: center !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__contentCol { align-self: center !important; }
+}
+@media (max-width: 1024px) {
+  .fx-blog-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; margin: 28px 0 0 !important; padding: 24px 0 0 !important; }
+  .fx-blog-stat__value { font-size: 26px !important; line-height: 26px !important; }
+  .fx-blog-stat__unit { font-size: 15.6px !important; line-height: 15.6px !important; }
+  .fx-blog-stat__label { font-size: 11.5px !important; }
+}
+
+/* the text starts at the top as on Stock / Partners (130 px); the picture is centred against it */
+@media (min-width: 1025px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__grid { align-items: start !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__contentCol { align-self: start !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageCol { align-self: center !important; }
+}
+
+
+/* ===== Blog hero polish (2026-11-27, owner: "not looking good make more better"). The text block is short (one-line
+   headline), so the hero looked empty: a gap under the buttons and a bare strip at the bottom, with a small picture.
+   - the picture gets the larger share of the width (about 640 px, like the other heroes' 3D pictures) and the text is
+     centred against it;
+   - the whole block (text, picture, stats row) is centred in the first screen, so the space is even above and below;
+   - the picture's own soft glow (its "ambientGlow" element, switched off by the site-wide flatten rule) is back, faint,
+     so the globe sits in light like the Partners pyramid. No background is added. ===== */
+@media (min-width: 1025px) {
+  html .blogHero-module-scss-module__TTXdiG__blogBanner { display: flex !important; flex-direction: column !important; justify-content: center !important; padding-bottom: 70px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner > .container-xl { width: 100% !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 640px) !important; column-gap: 48px !important; align-items: center !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__contentCol { align-self: center !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageCol { align-self: center !important; justify-content: flex-end !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__imageWrapper { width: 100% !important; max-width: 540px !important; }
+  html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__heroImg { width: 100% !important; max-width: 540px !important; height: auto !important; }  /* square F emblem (2026-11-27): the size in the owner's mockup */
+  .fx-blog-stats { margin-top: 48px !important; }
+}
+/* the picture's soft glow (all screens). 2026-11-27: the owner's TSX aura - pre-feathered lime radial that follows the
+   pointer (--gx/--gy from blog-hero.js), no blur filter */
+html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__ambientGlow {
+  /* larger than the picture (TSX: picture 90 %, aura 96 % of the stage), so the glow shows around its faded edge */
+  width: 112% !important; height: 112% !important; border-radius: 50% !important;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(197, 237, 81, .2) 0%, rgba(197, 237, 81, .09) 28%, rgba(197, 237, 81, .02) 52%, transparent 70%) !important;
+  filter: none !important; opacity: 1 !important; z-index: -1 !important; pointer-events: none !important; }
+@media print { html .blogHero-module-scss-module__TTXdiG__blogBanner .blogHero-module-scss-module__TTXdiG__ambientGlow { display: none !important; } }

@@ -1,0 +1,117 @@
+/* ===== Commodities page hero background: the owner's copper-contour artwork (fxlyf-commodities-background-8k.zip) =====
+   Images (fxlyf-next-source/scripts/build-commodities-background.mjs): com-bg.webp 3344x1882 (2x) / com-bg-1x.webp,
+   com-lines.webp (the copper contour lines only, as a light mask), com-haze.webp (the blue smoke, cut out).
+   1) the hero's ::before paints the still picture at once (no script needed, no blank first frame);
+   2) commodities-hero.js adds the animated layer after React has hydrated: the same picture on a "stage" with the
+      artwork's exact proportions (so every effect stays on its line / point at any screen shape), and on it
+      - light flowing through the copper contours: a sweep across the field and a light orbiting the oval rings,
+        both visible only on the real lines (masked by com-lines.webp)
+      - the 8 copper glow points pulsing, with an anamorphic flare streak now and then
+      - the blue smoke drifting and swirling (two moving copies of the cut-out over the still sky)
+      - copper embers rising from the field, a breathing glow on the copper plain, a slow camera drift and pointer
+        parallax (the sky moves more than the ground: depth)
+   Animates transform / opacity only (plus the SVG flares); paused off screen and while scrolling by the animation
+   saver in fx-bg.js; nothing moves under prefers-reduced-motion. "html" + !important: outranks fxlyf-perf.css. */
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/commodities-img"]) {
+  isolation: isolate; background-color: #07090c;
+  /* the artwork reaches the bottom of the screen on tall windows (no black band under the hero) */
+  min-height: 100vh; min-height: 100svh;
+}
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/commodities-img"])::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: image-set(url(/fx-bg/commodities/com-bg-1x.webp) 1x, url(/fx-bg/commodities/com-bg.webp) 2x) 100% 100% / cover no-repeat, #07090c !important;
+}
+/* the artwork has its own landscape: no shared floor chart on this hero */
+html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/commodities-img"]) > .fx-bg { display: none !important; }
+
+.cmf { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; container-type: size; }
+.cmf__par, .cmf__sky { position: absolute; inset: 0; will-change: transform; }
+/* the artwork's own box (1672 x 941), covering the hero from the bottom-right corner like the ::before picture */
+.cmf__stage { position: absolute; right: 0; bottom: 0; width: max(100cqw, 100cqh * 1.77683); height: max(100cqh, 100cqw * 0.56280);
+  transform-origin: 70% 72%; will-change: transform; }
+.cmf__img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cmf__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* blue smoke: two moving copies of the cut-out (top right of the artwork) */
+.cmf__haze { position: absolute; left: 52%; top: 0; width: 48%; height: 62%; background: url(/fx-bg/commodities/com-haze.webp) 0 0 / 100% 100% no-repeat;
+  transform-origin: 70% 40%; opacity: .5; will-change: transform, opacity; }
+.cmf__haze--b { opacity: .3; }
+
+/* light through the copper lines: everything inside .cmf__flow shows only on the lines */
+.cmf__flow { position: absolute; inset: 0; mix-blend-mode: screen;
+  -webkit-mask: url(/fx-bg/commodities/com-lines.webp) 0 0 / 100% 100% no-repeat; mask: url(/fx-bg/commodities/com-lines.webp) 0 0 / 100% 100% no-repeat; }
+.cmf__flow-base { position: absolute; inset: 0; background: #ffb067; opacity: .16; }
+.cmf__band { position: absolute; top: -10%; bottom: -10%; left: 0; width: 22%; will-change: transform;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 150, 70, .35) 30%, rgba(255, 228, 170, 1) 50%, rgba(255, 150, 70, .35) 70%, transparent 100%);
+  transform: translate3d(-130%, 0, 0) skewX(-22deg); }
+.cmf__band--2 { width: 12%; opacity: .8; }
+/* the oval rings around the copper plain (centre ~69 % / 69 % of the artwork, about 3.4 : 1) */
+.cmf__orbit { position: absolute; left: 69%; top: 69%; width: 0; height: 0; transform: scale(1, .3); }
+.cmf__orbit-arm { position: absolute; left: -60cqw; top: -60cqw; width: 120cqw; height: 120cqw; border-radius: 50%; will-change: transform;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 196, 120, 0) 300deg, rgba(255, 196, 120, .55) 340deg, rgba(255, 240, 200, 1) 356deg, transparent 360deg); }
+
+/* breathing glow on the copper plain */
+.cmf__glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .6;
+  background: radial-gradient(22% 16% at 67% 70%, rgba(255, 140, 60, .30), rgba(255, 110, 40, .08) 55%, transparent 75%); }
+
+/* copper glow points */
+.cmf__pt-glow, .cmf__pt-flare, .cmf__pt-core { transform-box: fill-box; transform-origin: center; }
+.cmf__pt-glow { fill: url(#cmf-pt); opacity: .55; }
+.cmf__pt-flare { fill: url(#cmf-flare); opacity: 0; }
+.cmf__pt-core { fill: #fff3dc; }
+
+/* embers rising from the field */
+.cmf__ember { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 230, 180, 1) 0%, rgba(255, 150, 60, .8) 35%, rgba(255, 120, 40, 0) 70%); will-change: transform, opacity; }
+
+.cmf__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%); }
+@media (max-width: 1024px) {
+  .cmf__shade { background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), linear-gradient(90deg, rgba(4, 5, 7, .74), rgba(4, 5, 7, .2)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cmf__stage { animation: cmf-drift 46s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .cmf__haze--a { animation: cmf-haze-a 26s ease-in-out infinite alternate; }
+  .cmf__haze--b { animation: cmf-haze-b 37s ease-in-out -12s infinite alternate; }
+  .cmf__flow-base { animation: cmf-base 8s ease-in-out infinite alternate; }
+  .cmf__band { animation: cmf-band 9s cubic-bezier(.4, 0, .25, 1) 1.2s infinite; }
+  .cmf__band--2 { animation-duration: 13s; animation-delay: 5.5s; }
+  .cmf__orbit-arm { animation: cmf-orbit 16s linear infinite; }
+  .cmf__glow { animation: cmf-breathe 7s ease-in-out infinite alternate; }
+  .cmf__pt-glow { animation: cmf-pt var(--pd) ease-in-out var(--pl) infinite; }
+  .cmf__pt-flare { animation: cmf-flare var(--fd) ease-in-out var(--fl) infinite; }
+  .cmf__ember { animation: cmf-ember var(--ed) cubic-bezier(.3, .1, .6, 1) var(--el) infinite; }
+}
+@keyframes cmf-drift { from { transform: scale(1); } to { transform: scale(1.045) translate3d(-.6%, -.4%, 0); } }
+@keyframes cmf-haze-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: .35; }
+  50% { opacity: .7; }
+  100% { transform: translate3d(-3.5%, 1.8%, 0) scale(1.07) rotate(-1.2deg); opacity: .45; }
+}
+@keyframes cmf-haze-b {
+  0% { transform: translate3d(2.5%, -1.5%, 0) scale(1.1) rotate(1deg); opacity: .15; }
+  60% { opacity: .42; }
+  100% { transform: translate3d(-1.5%, .8%, 0) scale(1.02); opacity: .22; }
+}
+@keyframes cmf-base { from { opacity: .08; } to { opacity: .22; } }
+@keyframes cmf-band {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-22deg); opacity: 0; }
+  8% { opacity: 1; }
+  62% { opacity: 1; }
+  72%, 100% { transform: translate3d(560%, 0, 0) skewX(-22deg); opacity: 0; }
+}
+@keyframes cmf-orbit { to { transform: rotate(360deg); } }
+@keyframes cmf-breathe { from { opacity: .4; } to { opacity: .95; } }
+@keyframes cmf-pt { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: .95; transform: scale(1.25); } }
+@keyframes cmf-flare {
+  0%, 70% { opacity: 0; transform: scale(.2, 1); }
+  80% { opacity: 1; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1.6, .6); }
+}
+@keyframes cmf-ember {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  12% { opacity: var(--eo); }
+  70% { opacity: calc(var(--eo) * .8); }
+  100% { transform: translate3d(var(--ex), var(--ey), 0) scale(1); opacity: 0; }
+}
+@media print { .cmf, html .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:has(img[src*="/commodities-img"])::before { display: none !important; } }

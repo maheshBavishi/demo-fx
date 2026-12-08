@@ -1,0 +1,104 @@
+/* ===== Company page hero background (2026-11-26): the owner's faceted-graphite artwork (fxlyf-company-background-8k.zip) =====
+   Pictures: company-bg-1920 / -3840 / -7680 (.avif + .webp) and company-bg-portrait.avif, cut from a real 8K master by
+   fxlyf-next-source/scripts/build-company-background.mjs. Each screen gets one of them by the same media queries as
+   company-hero.js and the rebuild (COMPANY_TIERS in fxlyf-next-source/lib/fx-bg/company-canvas.ts).
+   1) section::before paints the still picture at once (no blank first frame);
+   2) company-hero.js adds the animated layer after React has hydrated: the same picture + ONE canvas drawn by
+      company-canvas.js (GENERATED from the rebuild): light runners on the lit edges, corner flare, breathing edges,
+      emerald haze, glints, motes, the shimmering wet floor, slow drift.
+   "html" + !important: outranks the "flatten page surfaces" rule in fxlyf-perf.css. The WebGL globe that this hero had
+   is gone (rule removed from FX_BACKGROUND_RULES; fx-bg.js regenerated). */
+html .companyHero-module-scss-module__I514Ca__companyHero { position: relative; isolation: isolate; background-color: #060807 !important; }
+html .companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__glowCenter,
+html .companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__glowRight,
+html .companyHero-module-scss-module__I514Ca__companyHero > .companyHero-module-scss-module__I514Ca__gridOverlay,
+html .companyHero-module-scss-module__I514Ca__companyHero > .fx-bg { display: none !important; }
+html .companyHero-module-scss-module__I514Ca__companyHero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(/fx-bg/company/company-bg-1920.webp) 70% 85% / cover no-repeat, #060807 !important;
+  background: image-set(url(/fx-bg/company/company-bg-1920.avif) type("image/avif"), url(/fx-bg/company/company-bg-1920.webp) type("image/webp")) 70% 85% / cover no-repeat, #060807 !important;
+}
+@media (min-width: 2001px), (min-resolution: 1.5dppx) {
+  html .companyHero-module-scss-module__I514Ca__companyHero::before { background: image-set(url(/fx-bg/company/company-bg-3840.avif) type("image/avif"), url(/fx-bg/company/company-bg-3840.webp) type("image/webp")) 70% 85% / cover no-repeat, #060807 !important; }
+}
+@media (min-width: 3600px), (min-width: 1800px) and (min-resolution: 2dppx), (min-width: 2400px) and (min-resolution: 1.5dppx) {
+  html .companyHero-module-scss-module__I514Ca__companyHero::before { background: image-set(url(/fx-bg/company/company-bg-7680.avif) type("image/avif"), url(/fx-bg/company/company-bg-7680.webp) type("image/webp")) 70% 85% / cover no-repeat, #060807 !important; }
+}
+@media (max-width: 540px) {
+  html .companyHero-module-scss-module__I514Ca__companyHero::before { background: image-set(url(/fx-bg/company/company-bg-portrait.avif) type("image/avif"), url(/fx-bg/company/company-bg-1920.webp) type("image/webp")) 100% 50% / cover no-repeat, #060807 !important; }
+}
+
+html .companyHero-module-scss-module__I514Ca__companyHero { min-height: 100vh; min-height: 100svh; } /* the artwork reaches the bottom of the window, as in the owner's design (no black band); content stays put */
+/* z-index -1 inside the isolated section: below all hero content */
+.fxc { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.fxc__media { position: absolute; inset: 0; transform-origin: 70% 55%; will-change: transform; }
+.fxc__img, .fxc__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* COMPANY_POS in lib/fx-bg/company-canvas.ts: the emerald plane and the floor stay in view */
+.fxc__img { object-fit: cover; object-position: 70% 85%; }
+@media (max-width: 540px) { .fxc__img { object-position: 100% 50%; } }
+/* breathing emerald light over the lit plane (one composited layer, opacity only) */
+.fxc__glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .5; will-change: opacity;
+  background: radial-gradient(30% 38% at 78% 46%, rgba(60, 200, 110, .2), rgba(30, 120, 60, .07) 55%, transparent 75%),
+              radial-gradient(22% 14% at 82% 90%, rgba(70, 220, 120, .14), transparent 70%); }
+/* keeps the text side calm and the hero's bottom edge soft */
+/* The readability veil is painted by the hero's own ::after from the first frame (2026-11-26). It was in the
+   ::before AND in the script layer's .fxc__shade, with different shapes, so the look changed when the layer faded in.
+   Same place in the stack as before: above the picture and the canvas, under the text. */
+.fxc__shade { display: none; }
+html .companyHero-module-scss-module__I514Ca__companyHero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 6, 5, .55), rgba(4, 6, 5, .12) 42%, transparent 60%),
+              linear-gradient(180deg, transparent 94%, rgba(0, 0, 0, .55) 100%) !important; }
+@media (max-width: 1024px) {
+  html .companyHero-module-scss-module__I514Ca__companyHero::after { background: linear-gradient(180deg, rgba(4, 6, 5, .35), rgba(4, 6, 5, .62) 45%, rgba(4, 6, 5, .3) 75%, rgba(0, 0, 0, .55) 100%) !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fxc__glow { animation: fxc-breathe 8s ease-in-out infinite alternate; }
+}
+@keyframes fxc-breathe { from { opacity: .3; } to { opacity: .75; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* the added light fades in over the identical still picture instead of appearing at once */
+  .fxc { animation: fxc-in 1.2s ease-out both; }
+}
+@keyframes fxc-in { from { opacity: 0; } to { opacity: 1; } }
+@media print { .fxc, html .companyHero-module-scss-module__I514Ca__companyHero::before, html .companyHero-module-scss-module__I514Ca__companyHero::after { display: none !important; } }
+
+/* synchronized-first-frame */
+.fxc{animation:none!important}
+
+/* ===== Stats strip in the Account Types look (2026-11-30, owner: "that type of part ... and that type of animation").
+   company-hero.js builds .fxc-stats (non-React) at the end of the hero's .container-xl: a full-width strip under the text
+   AND the picture, like Account Types' statsStrip (same sizes, line, colours, breakpoints; numbers count in there).
+   The React stats row inside the text column is hidden (not removed). Until the strip is added (after hydration) its
+   place is kept by an empty block of the same height, so nothing moves when it arrives. */
+html .companyHero-module-scss-module__I514Ca__companyHero .companyHero-module-scss-module__I514Ca__statsRow { display: none !important; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats {
+  border-top: 1px solid #ffffff1f; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 54px; padding-top: 50px;
+  position: relative; opacity: 1; transform: none;
+  transition: opacity .45s cubic-bezier(.16,1,.3,1) 0ms, transform .7s cubic-bezier(.25,.46,.45,.94) 300ms; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats.fxc-stats--pre,
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats,
+html.fx-hero-hold .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { opacity: 0; transform: translateY(30px); transition: none; }
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { transition: none; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__item { display: flex; flex-direction: column; gap: 4px; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__value { color: #fff; letter-spacing: -.5px; align-items: baseline; font-family: GeneralSans-Bold; font-size: clamp(26px, 2.5vw, 36px); line-height: 1; display: flex; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__accent { color: #c5ed51; margin-left: 4px; font-family: GeneralSans-Semibold; font-size: .6em; }
+html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__label { color: #ffffff8c; text-transform: uppercase; letter-spacing: .6px; font-family: GeneralSans-Medium; font-size: 13px; }
+/* the strip's place before it is added: margin-top + 1 px line + padding-top + value (line-height 1) + 4 px + label */
+html .companyHero-module-scss-module__I514Ca__companyHero .container-xl:not(:has(> .fxc-stats))::after { content: ""; display: block; height: calc(54px + 1px + 50px + clamp(26px, 2.5vw, 36px) + 4px + 17px); }
+@media (max-width: 1024px) {
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { gap: 18px; margin-top: 42px; padding-top: 40px; }
+  html .companyHero-module-scss-module__I514Ca__companyHero .container-xl:not(:has(> .fxc-stats))::after { height: calc(42px + 1px + 40px + clamp(26px, 2.5vw, 36px) + 4px + 17px); }
+}
+@media (max-width: 768px) {
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 36px; padding-top: 36px; }
+  html .companyHero-module-scss-module__I514Ca__companyHero .container-xl:not(:has(> .fxc-stats))::after { height: calc(36px + 1px + 36px + 2 * (26px + 4px + 17px) + 24px); }
+}
+@media (max-width: 568px) {
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; padding-top: 24px; }
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__value { font-size: 26px; }
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats__label { font-size: 11.5px; }
+  html .companyHero-module-scss-module__I514Ca__companyHero .container-xl:not(:has(> .fxc-stats))::after { height: calc(28px + 1px + 24px + 2 * (26px + 4px + 16px) + 16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .companyHero-module-scss-module__I514Ca__companyHero .fxc-stats { transition: none; }
+}

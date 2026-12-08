@@ -1,0 +1,71 @@
+/* ===== Blog hero background motion (2026-11-28, owner: "add more animation in background") =====
+   Light over the owner's emerald page-fold artwork (painted by the hero's ::before, blog-hero.css). blog-motion.js adds
+   one layer once React has hydrated the hero. Its "stage" has the artwork's own 16:9 cover box and position (50% 50%,
+   72% 50% at <= 1024 px, as the ::before picture), so every light sits on the fold at any screen size. Masks:
+   blog-rim.webp (the lit rim + curl), blog-paper.webp (the lit paper faces), made by
+   fxlyf-next-source/scripts/build-blog-motion.mjs. What moves (transform / opacity only):
+   - a light running along the paper's lit rim, from the lower left up to the curl, now and then
+   - the rim and the bright curl breathing softly
+   - a broad soft light drifting slowly across the green paper faces
+   - a few light motes floating up in front of the fold
+   Paused off screen and while scrolling (AnimationSaver, per section); nothing moves under reduced motion; nothing
+   follows the mouse. */
+.fxbm { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; container-type: size; }
+.fxbm__stage { position: absolute; --sw: max(100cqw, 177.78cqh); --sh: max(100cqh, 56.25cqw);
+  width: var(--sw); height: var(--sh); left: calc((100cqw - var(--sw)) * .5); top: calc((100cqh - var(--sh)) * .5); }
+@media (max-width: 1024px) { .fxbm__stage { left: calc((100cqw - var(--sw)) * .72); } }
+
+.fxbm__rim, .fxbm__paper { position: absolute; inset: 0; overflow: hidden; }
+.fxbm__rim { -webkit-mask: url(/fx-bg/blog/blog-rim.webp) 0 0 / 100% 100% no-repeat; mask: url(/fx-bg/blog/blog-rim.webp) 0 0 / 100% 100% no-repeat; }
+.fxbm__paper { -webkit-mask: url(/fx-bg/blog/blog-paper.webp) 0 0 / 100% 100% no-repeat; mask: url(/fx-bg/blog/blog-paper.webp) 0 0 / 100% 100% no-repeat; }
+/* the rim's own soft glow (breathes) */
+.fxbm__rim-glow { position: absolute; inset: 0; background: rgba(225, 255, 205, .16); opacity: .5; will-change: opacity; }
+/* the running light: a strip 3x the stage wide with the light in its middle, so the moving element always overlaps
+   its box (an animation saver that judges visibility per element would otherwise freeze it once it slid out) */
+.fxbm__run { position: absolute; top: -15%; bottom: -15%; left: -100%; width: 300%; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(90deg, transparent 47.2%, rgba(200, 255, 170, .35) 48.8%, rgba(250, 255, 235, 1) 50%, rgba(200, 255, 170, .35) 51.2%, transparent 52.8%);
+  transform: translate3d(-24%, 0, 0) skewX(-28deg); }
+/* the broad light on the paper */
+.fxbm__shine { position: absolute; top: -10%; left: 30%; width: 46%; height: 120%; opacity: .5; will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(215, 255, 195, .26), rgba(160, 230, 140, .08) 55%, transparent); }
+/* the bright curl at the top right of the artwork */
+.fxbm__curl { position: absolute; left: 86.5%; top: 1%; width: 16%; height: 22%; opacity: .3; will-change: opacity, transform;
+  background: radial-gradient(closest-side, rgba(255, 255, 238, .45), rgba(205, 245, 170, .14) 55%, transparent); }
+.fxbm__mote { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(circle, rgba(245, 255, 230, 1) 0, rgba(190, 245, 150, .6) 40%, rgba(160, 230, 120, 0) 72%); }
+
+/* tablets and phones: the fold (and its rim) runs behind the text there - the rim lights stay quieter */
+@media (max-width: 1024px) { .fxbm__rim { opacity: .45; } .fxbm__curl { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fxbm { animation: fxbm-in 1.6s ease-out backwards; }
+  .fxbm__rim-glow { animation: fxbm-breathe 7s ease-in-out infinite alternate; }
+  .fxbm__run { animation: fxbm-run 9s cubic-bezier(.45, .05, .35, 1) 1.2s infinite; }
+  .fxbm__shine { animation: fxbm-shine 19s ease-in-out infinite alternate; }
+  .fxbm__curl { animation: fxbm-curl 6.5s ease-in-out infinite alternate; }
+  .fxbm__mote { animation: fxbm-mote var(--md) cubic-bezier(.3, .1, .6, 1) var(--ml) infinite; }
+}
+@keyframes fxbm-in { from { opacity: 0; } }
+@keyframes fxbm-breathe { from { opacity: .25; } to { opacity: .8; } }
+@keyframes fxbm-run {
+  0% { transform: translate3d(-24%, 0, 0) skewX(-28deg); opacity: 0; }
+  8% { opacity: 1; }
+  64% { opacity: 1; }
+  74%, 100% { transform: translate3d(22%, 0, 0) skewX(-28deg); opacity: 0; }
+}
+@keyframes fxbm-shine {
+  0% { transform: translate3d(-18%, 4%, 0) scale(1); opacity: .35; }
+  50% { opacity: .75; }
+  100% { transform: translate3d(42%, -6%, 0) scale(1.12); opacity: .45; }
+}
+@keyframes fxbm-curl { from { opacity: .18; transform: scale(.92); } to { opacity: .62; transform: scale(1.06); } }
+@keyframes fxbm-mote {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  15% { opacity: var(--mo); }
+  75% { opacity: calc(var(--mo) * .7); }
+  100% { transform: translate3d(var(--mx), var(--my), 0) scale(1); opacity: 0; }
+}
+@media print { .fxbm { display: none !important; } }
+/* loading-mobile-start */
+@media(max-width:540px){.fxbm__rim{-webkit-mask-image:url(/fx-bg/blog/blog-rim.mobile.webp);mask-image:url(/fx-bg/blog/blog-rim.mobile.webp)}.fxbm__paper{-webkit-mask-image:url(/fx-bg/blog/blog-paper.mobile.webp);mask-image:url(/fx-bg/blog/blog-paper.mobile.webp)}}
+/* loading-mobile-end */

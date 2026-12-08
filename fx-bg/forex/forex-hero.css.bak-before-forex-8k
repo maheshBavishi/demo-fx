@@ -1,0 +1,132 @@
+/* ===== Forex page hero background: the owner's world-map artwork (fxlyf-forex-background.zip, 2026-11-24) =====
+   Image: fx-bg/forex/forex-bg.webp, 3308x1902 (2x the source, fxlyf-next-source/scripts/build-forex-background.mjs).
+   1) section::before paints the still image at once (no script needed, no blank first frame);
+   2) forex-hero.js adds the animated layer on top after React has hydrated (same image + SVG, so the hand-over
+      is invisible): slow camera drift, light pulses travelling the trade routes, beacons that
+      flash when a pulse lands, twinkling map dots, a breathing glow, a light sweep and drifting dust.
+   Everything animates transform / opacity / stroke-dashoffset only; paused off screen and while scrolling by the
+   animation saver in fx-bg.js; nothing moves under prefers-reduced-motion.
+   "html" + !important: outranks the "flatten page surfaces" rule in fxlyf-perf.css. */
+html .forexBanner-module-scss-module__IBHMtW__forexsection { isolation: isolate; background-color: #050706; }
+/* the artwork reaches the bottom of the screen on tall windows (owner: no black band under the hero); content stays put */
+html .forexBanner-module-scss-module__IBHMtW__forexsection { min-height: 100vh; min-height: 100svh; }
+html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), url(/fx-bg/forex/forex-bg.webp) 100% 50% / cover no-repeat, #050706 !important;
+}
+/* the artwork carries its own candle chart: the live floor chart would draw a second one over it */
+html .forexBanner-module-scss-module__IBHMtW__forexsection > .fx-bg { display: none !important; }
+
+/* z-index -1 inside the isolated section: above the still ::before (earlier in order), below all hero content */
+.fxf { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.fxf__parallax, .fxf__media { position: absolute; inset: 0; will-change: transform; }
+/* exactly the hero's box, like the still ::before picture: inset -2% made the map jump ~20 px and grow 4% when this
+   layer took over (no pointer parallax any more: the background does not follow the mouse) */
+.fxf__media { inset: 0; transform-origin: 72% 46%; }
+.fxf__img, .fxf__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fxf__img { object-fit: cover; object-position: 100% 50%; }
+
+/* --- trade-route pulses: a comet (soft halo + glow + white-gold core) running each arc --- */
+.fxf__route { fill: none; stroke-linecap: round; opacity: 0; stroke-dasharray: var(--len) 300; stroke-dashoffset: var(--len); }
+.fxf__route--halo { stroke: #d8f35c; stroke-width: 7; --len: 16; --peak: .16; }
+.fxf__route--glow { stroke: #f2e27a; stroke-width: 3; --len: 10; --peak: .5; }
+.fxf__route--core { stroke: #fffbe3; stroke-width: 1.3; --len: 5; --peak: 1; }
+
+/* --- city beacons: steady core, two rings breathing out, a flash when a pulse lands --- */
+.fxf__beacon-core { fill: #fff6c4; }
+.fxf__ring, .fxf__flash, .fxf__spark, .fxf__beacon-core { transform-box: fill-box; transform-origin: center; }
+.fxf__ring { fill: none; stroke: #e9ef7a; stroke-width: 1; opacity: 0; }
+.fxf__flash { fill: url(#fxf-flare); opacity: 0; }
+.fxf__spark { fill: #e6ff9a; opacity: .15; }
+
+/* --- light: breathing glow where the map is brightest, a slow diagonal sweep, film-like dust --- */
+.fxf__glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .55;
+  background: radial-gradient(32% 40% at 77% 60%, rgba(170, 230, 60, .28), rgba(60, 150, 60, .1) 50%, transparent 72%),
+              radial-gradient(24% 30% at 96% 12%, rgba(40, 200, 150, .16), transparent 70%); }
+.fxf__sweep { position: absolute; top: -20%; bottom: -20%; left: 0; width: 38%; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(100deg, transparent 0%, rgba(210, 255, 140, .07) 40%, rgba(240, 255, 200, .12) 50%, rgba(210, 255, 140, .07) 60%, transparent 100%);
+  transform: translate3d(-120%, 0, 0) skewX(-12deg); }
+.fxf__dust { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 255, 160, .75), rgba(180, 240, 90, 0) 70%); opacity: 0; }
+/* keeps the left text column calm where narrow screens push the map behind the copy */
+/* ...and a thin soft bottom edge (the artwork is already dark there) */
+.fxf__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%); }
+@media (max-width: 1024px) { .fxf__shade { background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), linear-gradient(90deg, rgba(2, 5, 4, .72), rgba(2, 5, 4, .18)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the added light fades in over the identical still picture instead of appearing at once */
+  .fxf { animation: fxf-in 1.2s ease-out both; }
+  .fxf__media { animation: fxf-drift 44s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .fxf__route { animation: fxf-route var(--dur) cubic-bezier(.42, 0, .3, 1) var(--delay) infinite; }
+  .fxf__route--halo { animation-name: fxf-route-16; }
+  .fxf__route--glow { animation-name: fxf-route-10; }
+  .fxf__route--core { animation-name: fxf-route-5; }
+  .fxf__flash { animation: fxf-flash var(--dur) linear var(--delay) infinite; }
+  .fxf__ring { animation: fxf-ring 3.6s cubic-bezier(.2, .6, .35, 1) var(--rd, 0s) infinite; }
+  .fxf__beacon-core { animation: fxf-core 3.6s ease-in-out var(--rd, 0s) infinite; }
+  .fxf__spark { animation: fxf-twinkle var(--tw) ease-in-out var(--td) infinite; }
+  .fxf__glow { animation: fxf-breathe 9s ease-in-out infinite alternate; }
+  .fxf__sweep { animation: fxf-sweep 15s cubic-bezier(.5, 0, .5, 1) 2.5s infinite; }
+  .fxf__dust { animation: fxf-dust var(--dd) linear var(--dl) infinite; }
+}
+
+@keyframes fxf-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fxf-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.055) translate3d(-.8%, -.6%, 0); }
+}
+/* one set per comet part, plain numbers: the earlier shared keyframes used calc(var(--len) - 100), which Chrome
+   cannot interpolate, so every pulse sat at the route start for half the trip and then jumped to the end */
+@keyframes fxf-route-16 {
+  0% { stroke-dashoffset: 16; opacity: 0; }
+  8% { opacity: 0.16; }
+  66% { opacity: 0.16; }
+  72% { stroke-dashoffset: -84; opacity: 0; }
+  100% { stroke-dashoffset: -84; opacity: 0; }
+}
+@keyframes fxf-route-10 {
+  0% { stroke-dashoffset: 10; opacity: 0; }
+  8% { opacity: 0.5; }
+  66% { opacity: 0.5; }
+  72% { stroke-dashoffset: -90; opacity: 0; }
+  100% { stroke-dashoffset: -90; opacity: 0; }
+}
+@keyframes fxf-route-5 {
+  0% { stroke-dashoffset: 5; opacity: 0; }
+  8% { opacity: 1; }
+  66% { opacity: 1; }
+  72% { stroke-dashoffset: -95; opacity: 0; }
+  100% { stroke-dashoffset: -95; opacity: 0; }
+}
+@keyframes fxf-flash {
+  0%, 68% { opacity: 0; transform: scale(.3); }
+  73% { opacity: .95; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(1.9); }
+}
+@keyframes fxf-ring {
+  0% { opacity: .75; transform: scale(.35); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+@keyframes fxf-core { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.35); opacity: 1; } }
+@keyframes fxf-twinkle {
+  0%, 100% { opacity: .08; transform: scale(.6); }
+  45% { opacity: .95; transform: scale(1.25); }
+  60% { opacity: .5; transform: scale(1); }
+}
+@keyframes fxf-breathe { from { opacity: .35; } to { opacity: .8; } }
+@keyframes fxf-sweep {
+  0% { transform: translate3d(-120%, 0, 0) skewX(-12deg); opacity: 0; }
+  10% { opacity: 1; }
+  55% { opacity: 1; }
+  70%, 100% { transform: translate3d(300%, 0, 0) skewX(-12deg); opacity: 0; }
+}
+@keyframes fxf-dust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: var(--do); }
+  85% { opacity: var(--do); }
+  100% { transform: translate3d(var(--dx), -140px, 0); opacity: 0; }
+}
+@media print { .fxf, html .forexBanner-module-scss-module__IBHMtW__forexsection::before { display: none !important; } }
+
+/* the moving white light sweep across the Forex hero: removed (owner, 2026-11-24) */
+.fxf__sweep { display: none !important; animation: none !important; }

@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en" class="stardos_stencil_6749052a-module__3_c_ka__variable"><head><script data-fx-bg-ready="">(function () {
+  'use strict';
+  if (window.__fxBg) return;
+  var W = window, D = document, H = D.documentElement, STALL = 12000;
+  var M = 'marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection';
+  var ROUTES = {
+    '/': { cls: 'herobanner-module-scss-module__Xvyr4a__herobanner' },
+    '/metals': { cls: M, img: '/assets/images/metals-img.png' },
+    '/stock': { cls: M, img: '/assets/images/stock_3d_transparent.png' },
+    '/commodities': { cls: M, img: '/assets/images/commodities-img.png' },
+    '/indices': { cls: M, img: '/assets/images/indices_3d_transparent.png' },
+    '/forex': { cls: 'forexBanner-module-scss-module__IBHMtW__forexsection' },
+    '/company': { cls: 'companyHero-module-scss-module__I514Ca__companyHero' },
+    '/contact': { cls: 'contactHero-module-scss-module__kCjsEG__contactHero' },
+    '/account-type': { cls: 'accountTypeBanner-module-scss-module__C_a4yW__accountTypeBanner' },
+    '/introducing-broker': { cls: 'introducingHero-module-scss-module__DQ8N8G__introducingHero' },
+    '/blog': { cls: 'blogHero-module-scss-module__TTXdiG__blogBanner', pic: '/assets/images/blog-f-emblem-cut2.png' }   // emerald artwork + F emblem (2026-11-27)
+  };
+  var GL_PAGES = /^\/(crypto|blog\/[^/]+|terms|privacy(-policy)?|kyc(-policy)?|risk-disclosure|restricted(-countries)?|client-agreement)$/;
+  var GL_BLOCKS = ['marketHeroSection', 'accountTypeBanner', 'contactHero', 'introducingHero', 'blogBanner', 'detailsHero', 'heroSection',
+    'privacyPolicy', 'kycPolicy', 'riskDisclosure', 'restrictedCountries', 'clientAgreement'];
+  var GLR = {};
+  function norm(p) { p = (p || '/').replace(/\/index\.html$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/+$/, '') : '/'; }
+  function routeOf(path) {
+    var p = norm(path), r = ROUTES[p] || null;
+    if (GL_PAGES.test(p)) { if (!r) r = GLR[p] || (GLR[p] = {}); r.gl = true; }
+    if (!r && EXTRA[p]) r = GLR[p] || (GLR[p] = {});
+    return r;
+  }
+
+  var seen = {}, waiters = [];
+  try { performance.setResourceTimingBufferSize(1500); } catch (e) {}
+  function note(list) {
+    var hit = false;
+    for (var i = 0; i < list.length; i++) { var n = list[i].name; if (n.indexOf('/fx-bg/') > -1) { seen[n] = list[i].startTime || 0; hit = true; } }
+    if (hit) { var w = waiters.slice(); for (var j = 0; j < w.length; j++) w[j](); }
+  }
+  try { new PerformanceObserver(function (l) { note(l.getEntries()); }).observe({ type: 'resource', buffered: true }); }
+  catch (e) { try { note(performance.getEntriesByType('resource')); } catch (e2) {} }
+
+  function groups(el) {
+    var bg = '';
+    try { bg = getComputedStyle(el, '::before').backgroundImage || ''; } catch (e) {}
+    if (!bg || bg === 'none') return [];
+    var parts = [], depth = 0, cur = '';
+    for (var i = 0; i < bg.length; i++) {
+      var c = bg.charAt(i);
+      if (c === '(') depth++; else if (c === ')') depth--;
+      if (c === ',' && depth === 0) { parts.push(cur); cur = ''; } else cur += c;
+    }
+    parts.push(cur);
+    var out = [];
+    for (var k = 0; k < parts.length; k++) {
+      var u = [], re = /url\("?([^")]+)"?\)([^,]*)/g, m;
+      while ((m = re.exec(parts[k]))) {
+        var x = /([\d.]+)(dppx|x)\b/.exec(m[2]), t = /type\("([^"]+)"\)/.exec(m[2]);
+        u.push({ u: new URL(m[1], location.href).href, x: x ? +x[1] : 1, t: t ? t[1] : '' });
+      }
+      if (u.length) out.push(u);
+    }
+    return out;
+  }
+  var TYPES = { 'image/avif': true, 'image/webp': true, 'image/png': true, 'image/jpeg': true };
+  function pick(g, since) {
+    if (g.length === 1) return g[0].u;
+    var best = null, t = -1, i;
+    for (i = 0; i < g.length; i++) { var s = seen[g[i].u]; if (s != null && s >= since && s > t) { t = s; best = g[i].u; } }
+    if (best) return best;
+    var ok = g.filter(function (c) { return !c.t || TYPES[c.t]; }).map(function (c, k) { c.k = k; return c; })
+      .sort(function (a, b) { return a.x - b.x || a.k - b.k; });
+    if (!ok.length) return null;
+    var dpr = W.devicePixelRatio || 1;
+    for (i = 0; i < ok.length; i++) if (ok[i].x >= dpr - 0.001) return ok[i].u;
+    var top = ok[ok.length - 1].x;   // none dense enough: the densest, first of those in the stylesheet's order
+    for (i = 0; i < ok.length; i++) if (ok[i].x === top) return ok[i].u;
+    return null;
+  }
+  function sig() { return innerWidth + '@' + (W.devicePixelRatio || 1); }
+  function isOk(r) { return !!r.ok && r.okSig === sig(); }   // ready for THIS width and pixel ratio
+  function setOk(r) { r.ok = true; r.okSig = sig(); }
+  var sigNow = sig(), sigAt = 0;
+  W.addEventListener('resize', function () { var s = sig(); if (s !== sigNow) { sigNow = s; sigAt = performance.now(); } });
+
+  var decoded = {}, keep = [];
+  function decode(url) {
+    if (decoded[url]) return decoded[url];
+    var img = new Image();
+    keep.push(img);   // held, so the decoded picture stays in memory until it is painted
+    if (keep.length > 40) keep.shift();
+    decoded[url] = new Promise(function (res) {
+      img.onerror = function () { res(false); };
+      img.src = url;
+      (img.decode ? img.decode() : new Promise(function (r, j) { img.onload = r; img.onerror = j; }))
+        .then(function () { res(true); }, function () { res(img.complete && img.naturalWidth > 0); });
+    });
+    decoded[url].then(function (ok) { if (!ok) delete decoded[url]; });
+    return decoded[url];
+  }
+
+  function ready(el, since) {
+    since = Math.max(since || 0, sigAt);
+    return new Promise(function (resolve) {
+      var done = false, timer = 0, w;
+      function end(ok) {
+        if (done) return; done = true; clearTimeout(timer);
+        var i = waiters.indexOf(w); if (i > -1) waiters.splice(i, 1);
+        resolve(ok);
+      }
+      function chosen() {
+        var gs = groups(el), urls = [];
+        for (var i = 0; i < gs.length; i++) { var u = pick(gs[i], since); if (!u) return null; urls.push(u); }
+        return urls;
+      }
+      w = function () {
+        if (done) return;
+        if (!el.isConnected) return end(false);   // the page changed meanwhile: nothing to vouch for
+        var urls = chosen(); if (!urls) return;
+        Promise.all(urls.map(decode)).then(function (r) {
+          requestAnimationFrame(function () {
+            if (!el.isConnected) return end(false);
+            var now = chosen();
+            if (now && now.join() !== urls.join()) { w(); return; }
+            end(r.indexOf(false) < 0);
+          });
+        });
+      };
+      waiters.push(w);
+      timer = setTimeout(function () { end(false); }, STALL);   // no answer at all: never leave the page hidden
+      w();
+    });
+  }
+
+  function heroOf(r) {
+    var list = D.getElementsByClassName(r.cls);
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      if (s.closest('[data-fx-bg-probe]')) continue;
+      if (!r.img || s.querySelector('img[src*="' + r.img.split('/').pop().split('.')[0] + '"]')) return s;
+    }
+    return null;
+  }
+
+  function sheetsReady(all) {
+    var links = D.querySelectorAll('link[rel="stylesheet"]'), wait = [];
+    for (var i = 0; i < links.length; i++) {
+      var l = links[i], h = l.getAttribute('href') || '';
+      if (!/\/fx-bg\//.test(h)) continue;
+      if (!all && l.media === 'print') continue;   // the bundle of other pages' rules (fx-bg/all-heroes.css), loaded async
+      if (l.sheet && l.media !== 'print') continue;
+      try { if (!l.sheet && performance.getEntriesByName(l.href).length) continue; } catch (x) {}
+      wait.push(new Promise(function (res) {
+        var t = setTimeout(res, STALL);
+        function go() { clearTimeout(t); setTimeout(res, 0); }   // after its onload switched media to "all"
+        l.addEventListener('load', go, { once: true }); l.addEventListener('error', go, { once: true });
+      }));
+    }
+    return Promise.all(wait);
+  }
+
+  var st = D.createElement('style');
+  st.textContent = 'html.fx-bg-wait body{visibility:hidden!important}html.fx-bg-hold,html.fx-bg-hold *{cursor:progress!important}' +
+    'html.fx-bg-hold::before{content:"";position:fixed;top:0;left:0;right:0;z-index:2147483647;height:3px;pointer-events:none;opacity:0;' +
+    'background:linear-gradient(90deg,rgba(197,237,81,0),#c5ed51,rgba(197,237,81,0)) -70% 0/40% 100% no-repeat,rgba(197,237,81,.32);' +
+    'animation:fx-bg-hold-in .2s ease-out .15s forwards,fx-bg-hold-run 1.2s linear .15s infinite}' +
+    '@keyframes fx-bg-hold-in{to{opacity:1}}@keyframes fx-bg-hold-run{from{background-position:-70% 0,0 0}to{background-position:170% 0,0 0}}' +
+    '@media (prefers-reduced-motion:reduce){html.fx-bg-hold::before{animation:fx-bg-hold-in .2s ease-out .15s forwards;background:rgba(197,237,81,.7)}}' +
+    'html .fx-bg.fx-bg--fallback{background:none!important}' +
+    'html .fx-bg.fx-bg--now{transition:none!important}';
+  (D.head || H).appendChild(st);
+  function mark(n) { try { performance.mark(n); } catch (e) {} }
+  function hide() { H.classList.add('fx-bg-wait'); mark('fx-bg-hide'); }
+  function show() { if (H.classList.contains('fx-bg-wait')) mark('fx-bg-show'); H.classList.remove('fx-bg-wait'); }
+
+  function loadPic(r) {
+    if (r.picP) return r.picP;
+    return (r.picP = new Promise(function (res) {
+      var im = new Image(), t = setTimeout(done, STALL); r.picImg = im;
+      function done() { clearTimeout(t); r.picDone = true; res(true); }
+      im.onload = function () { (im.decode ? im.decode() : Promise.resolve()).then(done, done); };
+      im.onerror = done; im.src = r.pic;
+    }));
+  }
+  function prepare(r) {
+    var pic = r.pic && !r.picDone ? loadPic(r) : null;
+    if (isOk(r)) return pic || Promise.resolve(true);
+    if (r.p) return pic ? Promise.all([r.p, pic]).then(function (a) { return a[0]; }) : r.p;
+    r.p = sheetsReady(true).then(function () {
+      if (!D.body) return false;
+      var box = D.createElement('div');
+      box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-fx-bg-probe', '');
+      box.style.cssText = 'position:fixed;left:-300vw;top:0;width:100vw;height:100vh;overflow:hidden;visibility:hidden;pointer-events:none;contain:strict;z-index:-1';
+      var s = D.createElement('section'); s.className = r.cls; s.style.cssText = 'position:absolute;left:0;top:0;width:100vw;height:100vh';
+      if (r.img) { var im = D.createElement('img'); im.alt = ''; im.src = 'data:,' + r.img; s.appendChild(im); }
+      var since = performance.now();
+      box.appendChild(s); D.body.appendChild(box);
+      return ready(s, since).then(function (ok) {
+        if (!groups(s).length) ok = false;
+        if (box.parentNode) box.parentNode.removeChild(box);
+        if (ok) setOk(r);
+        r.p = null;
+        if (r.img && !r.imgReq) { r.imgReq = new Image(); r.imgReq.fetchPriority = 'low'; r.imgReq.src = r.img; }
+        return ok;
+      });
+    });
+    return pic ? Promise.all([r.p, pic]).then(function (a) { return a[0]; }) : r.p;
+  }
+
+  function glHost() {
+    for (var i = 0; i < GL_BLOCKS.length; i++) {
+      var suf = '__' + GL_BLOCKS[i], list = D.querySelectorAll('[class*="' + suf + '"]');
+      for (var k = 0; k < list.length; k++) {
+        var el = list[k], c = el.className;
+        if (typeof c !== 'string' || !(' ' + c + ' ').match(new RegExp(suf + '\\s')) || el.closest('header, footer, [data-fx-bg-probe]')) continue;
+        if (el.getBoundingClientRect().top < innerHeight) return el;
+      }
+    }
+    return null;
+  }
+  function glReady(host) {
+    return new Promise(function (resolve) {
+      if (!D.querySelector('script[src*="/fx-bg/fx-bg.js"]')) return resolve(true);
+      var mo, t;
+      function check() {
+        if (!host.isConnected) { var h = glHost(); if (!h) return false; host = h; }   // React replaced the section
+        var w = host.querySelector(':scope > .fx-bg');
+        if (!w || !(w.classList.contains('is-live') || w.classList.contains('fx-bg--fallback') || getComputedStyle(w).display === 'none')) return false;
+        if (mo) mo.disconnect(); clearTimeout(t); resolve(true); return true;
+      }
+      if (check()) return;
+      mo = new MutationObserver(check); mo.observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+      t = setTimeout(function () { mo.disconnect(); resolve(false); }, STALL);   // the scene never came: never stay hidden
+    });
+  }
+
+  var EXTRA = { '/blog': '.fx-blog-actions' };   // fx-bg/blog/blog-hero.js
+  function appears(sel) {
+    return new Promise(function (resolve) {
+      if (D.querySelector(sel)) return resolve(true);
+      var mo = new MutationObserver(function () { if (D.querySelector(sel)) { mo.disconnect(); clearTimeout(t); resolve(true); } });
+      mo.observe(D.documentElement, { childList: true, subtree: true });
+      var t = setTimeout(function () { mo.disconnect(); resolve(false); }, STALL);
+    });
+  }
+
+  var here = routeOf(location.pathname), seq = 0, lastPath = norm(location.pathname);
+  if (here) hide();
+  function guard(r) {   // r: the route now shown; shown once its background is ready (if the page is still that route)
+    var hero = r.cls ? heroOf(r) : null, path = norm(location.pathname), wait = [];
+    if (hero) wait.push(ready(hero).then(function (ok) { if (ok) setOk(r); }));
+    if (r.gl) { var g = glHost(); if (g) wait.push(glReady(g)); }
+    if (EXTRA[path]) wait.push(appears(EXTRA[path]));
+    Promise.all(wait).then(function () { if (norm(location.pathname) === path) show(); });
+  }
+  function first() {
+    if (!here) return;
+    var started = false, mo = null;
+    function go() {
+      if (started || ((!here.cls || !heroOf(here)) && D.readyState === 'loading')) return;
+      started = true; if (mo) mo.disconnect();
+      sheetsReady(false).then(function () { guard(here); });
+    }
+    if (D.readyState === 'loading') {
+      mo = new MutationObserver(go); mo.observe(H, { childList: true, subtree: true });
+      D.addEventListener('DOMContentLoaded', go, { once: true });
+    }
+    go();
+  }
+  first();
+
+  function isRouterLink(a) {
+    for (var k in a) if (k.indexOf('__reactProps$') === 0) return !!(a[k] && typeof a[k].onClick === 'function');
+    return false;
+  }
+  function linkOf(e, routerOnly) {
+    var t = e.target; if (!t || !t.closest) return null;
+    var a = t.closest('a[href]'); if (!a) return null;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+    if (routerOnly && !isRouterLink(a)) return null;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return null; }
+    if (u.origin !== location.origin) return null;
+    return u;
+  }
+  function intent(e) {
+    var u = linkOf(e); if (!u) return;
+    if (norm(u.pathname) === lastPath) return;
+    var r = routeOf(u.pathname); if (r && r.cls) prepare(r);
+    var router = W.next && W.next.router;
+    if (r && router && typeof router.prefetch === 'function') { try { router.prefetch(u.pathname); } catch (x) {} }
+  }
+  W.addEventListener('pointerover', intent, { capture: true, passive: true });
+  W.addEventListener('pointerdown', intent, { capture: true, passive: true });
+  W.addEventListener('touchstart', intent, { capture: true, passive: true });
+  W.addEventListener('focusin', intent, true);
+
+  var holdT = 0;
+  function hold(on) { clearTimeout(holdT); H.classList.toggle('fx-bg-hold', on); if (on) holdT = setTimeout(function () { hold(false); }, 20000); }
+  W.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var u = linkOf(e); if (!u) return;
+    if (pendingPop) replay(pendingPop);
+    var my = ++seq;   // any newer click (even on the page already shown) cancels an older navigation still waiting
+    hold(false);
+    var p = norm(u.pathname);
+    if (p === lastPath || !linkOf(e, true)) return;   // same page (e.g. a #section link), or not a router link
+    hold(true);   // the loading line, until the new page is on screen (also while the router fetches the page itself)
+    var r = routeOf(u.pathname), router = W.next && W.next.router;
+    if (!r || !r.cls || isOk(r) || !router || typeof router.push !== 'function') return;
+    e.preventDefault(); mark('fx-bg-hold');
+    prepare(r).then(function (ok) {
+      if (my !== seq) return;
+      if (!ok) r.skip = p;   // it waited and gave up: the page opens on its plain colour, not hidden a second time
+      mark('fx-bg-push');
+      try { router.push(u.pathname + u.search + u.hash); } catch (x) { location.assign(u.href); }
+    });
+  }, true);
+
+  var lastY = W.scrollY || 0, pendingPop = null;
+  W.addEventListener('scroll', function () { if (!pendingPop) lastY = W.scrollY; }, { passive: true });
+  function replay(pp) {   // hand a held Back/Forward to the router, at the destination's own scroll position
+    if (pendingPop === pp) pendingPop = null;
+    var ev; try { ev = new PopStateEvent('popstate', { state: pp.state }); } catch (x) { location.reload(); return; }
+    ev.fxReplay = true;
+    W.dispatchEvent(ev);
+    requestAnimationFrame(function () { W.scrollTo(0, pp.y); lastY = pp.y; });
+  }
+  W.addEventListener('popstate', function (e) {
+    if (e.fxReplay) return;
+    var my = ++seq;
+    hold(false);
+    if (pendingPop) { pendingPop = null; }   // a newer Back/Forward replaces the held one
+    var r = routeOf(location.pathname);
+    if (!r || !r.cls || isOk(r) || !(W.next && W.next.router)) return;
+    e.stopImmediatePropagation();
+    hold(true);
+    var pp = pendingPop = { state: e.state, y: W.scrollY, my: my };
+    W.scrollTo(0, lastY);
+    var p = norm(location.pathname);
+    prepare(r).then(function (ok) {
+      if (my !== seq || pendingPop !== pp) return;
+      if (!ok) r.skip = p;
+      replay(pp);
+    });
+  });
+
+  function watch() {
+    new MutationObserver(function () {
+      var p = norm(location.pathname);
+      if (p === lastPath) return;
+      var r = ROUTES[p];
+      if (!r || !r.cls || isOk(r) || r.skip === p) { if (r) r.skip = null; lastPath = p; hold(false); show(); return; }
+      if (!heroOf(r)) return;   // not rendered yet (or a held Back/Forward): look again at the next change
+      lastPath = p; hold(false); hide(); guard(r);
+    }).observe(D.body, { childList: true, subtree: true });
+  }
+  if (D.body) watch(); else D.addEventListener('DOMContentLoaded', watch, { once: true });
+
+  W.addEventListener('pagehide', function () { ++seq; hold(false); });
+  W.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    hold(false); show();
+    if (pendingPop) { pendingPop = null; if (norm(location.pathname) !== lastPath) location.reload(); }
+  });
+
+  window.__fxBg = {
+    art: function (el, re) {
+      var gs = groups(el);
+      for (var i = 0; i < gs.length; i++) if (!re || re.test(gs[i][0].u)) { var u = pick(gs[i], sigAt); if (u) return u; }
+      return null;
+    },
+    ready: ready, prepare: function (path) { var r = routeOf(path); return r ? prepare(r) : Promise.resolve(true); }
+  };
+})();
+</script><script data-fx-inview-script="">(function () {
+  if (window.__fxInview) return; window.__fxInview = 1;
+  var st = document.createElement('style');
+  st.textContent = '[data-fx-inview]{opacity:1!important;transform:none!important;filter:none!important;' +
+    'transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.25,.46,.45,.94),filter .45s cubic-bezier(.16,1,.3,1)!important}' +
+    '@media (prefers-reduced-motion:reduce){[data-fx-inview]{transition:none!important}}';
+  document.head.appendChild(st);
+  var SKIP = 'header, nav, dialog, [role="dialog"], [data-fx-early-menu], [aria-hidden="true"], [class*="tooltip" i], [class*="dropdown" i], [class*="hover" i], [class*="glow" i],' +
+    ' [class*="screenContent"], [class*="tableContainer"], [class*="featuredGrid"], [class*="fullComparison"], [class*="tabContent" i], [class*="panel" i]';
+  var START = /opacity:\s*0(?![.\d])/;
+  function hidden(el) { var s = el.getAttribute('style') || ''; return START.test(s) && /(transform|filter):/.test(s) && !el.hasAttribute('data-fx-inview') && !el.closest(SKIP); }
+  var io = null, waiting = new Set(), marked = new Set(), reached = 0;
+  // read everything first, then write (no layout per element)
+  function check(list) {
+    var bottom = scrollY + innerHeight * 1.15, show = [], later = [];
+    for (var i = 0; i < list.length; i++) { var el = list[i]; if (!el.isConnected || !hidden(el)) { waiting.delete(el); continue; }
+      var r = el.getBoundingClientRect(); if ((r.width || r.height) && r.top + scrollY < bottom) show.push(el); else later.push(el); }
+    for (var j = 0; j < show.length; j++) mark(show[j]);
+    for (var k = 0; k < later.length; k++) if (!waiting.has(later[k])) { waiting.add(later[k]); if (io) io.observe(later[k]); }
+    if (show.length) release();
+  }
+  function mark(el) { el.setAttribute('data-fx-inview', ''); marked.add(el); waiting.delete(el); if (io) io.unobserve(el); }
+  // give the element back to the page's own animation once it has reached its end state
+  var rt = 0;
+  function release() { if (rt) return; rt = setTimeout(function step() { rt = 0;
+    marked.forEach(function (el) { if (!el.isConnected) { marked.delete(el); return; } if (!START.test(el.getAttribute('style') || '')) { el.removeAttribute('data-fx-inview'); marked.delete(el); } });
+    if (marked.size) rt = setTimeout(step, 600); }, 900); }
+  function scan(root) { check(root.querySelectorAll ? root.querySelectorAll('[style*="opacity"]') : []); }
+  function start() {
+    io = new IntersectionObserver(function (es) { var s = []; for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) s.push(es[i].target); if (s.length) { for (var j = 0; j < s.length; j++) mark(s[j]); release(); } }, { rootMargin: '0px 0px 15% 0px' });
+    waiting.forEach(function (el) { io.observe(el); });
+    scan(document);
+    // content that arrives later (a link click inside the site): checked once per batch, per distinct parent
+    new MutationObserver(function (recs) { var roots = new Set(); for (var i = 0; i < recs.length; i++) for (var j = 0; j < recs[i].addedNodes.length; j++) { var n = recs[i].addedNodes[j]; if (n.nodeType === 1) roots.add(n.parentNode || n); }
+      roots.forEach(function (r) { if (r.isConnected) scan(r); }); }).observe(document.body, { childList: true, subtree: true });
+    // a fast fling can carry a block past the viewport between two frames: only the blocks still waiting are checked
+    var t = 0;
+    addEventListener('scroll', function () { if (t || !waiting.size) return; t = setTimeout(function () { t = 0; if (scrollY + innerHeight > reached) { reached = scrollY + innerHeight; check(Array.from(waiting)); } }, 120); }, { passive: true });
+    function nav() { reached = 0; setTimeout(function () { scan(document); }, 50); }
+    addEventListener('popstate', nav);
+    ['pushState', 'replaceState'].forEach(function (k) { var o = history[k]; history[k] = function () { var r = o.apply(this, arguments); nav(); return r; }; });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  // the browser's own jump to a #section happens after parsing: check again once it is laid out
+  addEventListener('load', function () { scan(document); });
+})();
+</script><script data-fx-early-menu-script="">(function () {
+  var BTN = 'button[aria-label="Toggle navigation menu"]';
+  var TPL = "<div class=\"header-module-scss-module__ME5lHG__mobileDrawer\"><div class=\"header-module-scss-module__ME5lHG__mobileNavList\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketsBox\"><button type=\"button\" class=\"header-module-scss-module__ME5lHG__mobileMarketsBtn header-module-scss-module__ME5lHG__active\"><span>Markets</span><svg class=\"header-module-scss-module__ME5lHG__chevron header-module-scss-module__ME5lHG__open\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg></button><div style=\"opacity: 1; height: auto;\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketsGrid\"><a class=\"header-module-scss-module__ME5lHG__mobileMarketItem\" href=\"/forex\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketIcon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"12\" y1=\"2\" x2=\"12\" y2=\"22\"></line><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"></path></svg></div><div class=\"header-module-scss-module__ME5lHG__mobileMarketMeta\"><span class=\"header-module-scss-module__ME5lHG__mobileMarketTitle\">Forex</span><span class=\"header-module-scss-module__ME5lHG__mobileMarketDesc\">Trade 60+ Major, Minor &amp; Exotic Currency Pairs</span></div></a><a class=\"header-module-scss-module__ME5lHG__mobileMarketItem\" href=\"/metals\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketIcon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h12l4 6-10 12L2 9l4-6z\"></path><path d=\"M2 9h20\"></path><path d=\"M10 3l-2 6 4 12 4-12-2-6\"></path></svg></div><div class=\"header-module-scss-module__ME5lHG__mobileMarketMeta\"><span class=\"header-module-scss-module__ME5lHG__mobileMarketTitle\">Metals</span><span class=\"header-module-scss-module__ME5lHG__mobileMarketDesc\">Gold, Silver &amp; Platinum with Competitive Spreads</span></div></a><a class=\"header-module-scss-module__ME5lHG__mobileMarketItem\" href=\"/indices\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketIcon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline></svg></div><div class=\"header-module-scss-module__ME5lHG__mobileMarketMeta\"><span class=\"header-module-scss-module__ME5lHG__mobileMarketTitle\">Indices</span><span class=\"header-module-scss-module__ME5lHG__mobileMarketDesc\">US500, NASDAQ, GER40 &amp; Global Benchmarks</span></div></a><a class=\"header-module-scss-module__ME5lHG__mobileMarketItem\" href=\"/commodities\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketIcon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z\"></path></svg></div><div class=\"header-module-scss-module__ME5lHG__mobileMarketMeta\"><span class=\"header-module-scss-module__ME5lHG__mobileMarketTitle\">Commodities</span><span class=\"header-module-scss-module__ME5lHG__mobileMarketDesc\">Crude Oil, Brent, Natural Gas &amp; Energy</span></div></a><a class=\"header-module-scss-module__ME5lHG__mobileMarketItem\" href=\"/stock\"><div class=\"header-module-scss-module__ME5lHG__mobileMarketIcon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"3\" y1=\"21\" x2=\"21\" y2=\"21\"></line><line x1=\"3\" y1=\"3\" x2=\"3\" y2=\"21\"></line><polyline points=\"6 15 11 10 15 14 20 8\"></polyline></svg></div><div class=\"header-module-scss-module__ME5lHG__mobileMarketMeta\"><span class=\"header-module-scss-module__ME5lHG__mobileMarketTitle\">Stock</span><span class=\"header-module-scss-module__ME5lHG__mobileMarketDesc\">CFDs on Top Global US, EU &amp; Asian Shares</span></div></a></div></div></div><a class=\"header-module-scss-module__ME5lHG__mobileNavLink\" href=\"/account-type\"><span>Account Types</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg></a><a class=\"header-module-scss-module__ME5lHG__mobileNavLink\" href=\"/introducing-broker\"><span>Partners</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg></a><a class=\"header-module-scss-module__ME5lHG__mobileNavLink\" href=\"/blog\"><span>Blog</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg></a><a class=\"header-module-scss-module__ME5lHG__mobileNavLink\" href=\"/company\"><span>Company</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg></a><a class=\"header-module-scss-module__ME5lHG__mobileNavLink\" href=\"/contact\"><span>Contact</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"9 18 15 12 9 6\"></polyline></svg></a></div><div class=\"header-module-scss-module__ME5lHG__mobileCtaBox\"><div class=\"button-module-scss-module__Z2k9va__button\"><button aria-label=\"Open Live Account\">Open Live Account</button></div></div></div>";
+  var CLS = {"header":"header-module-scss-module__ME5lHG__header","drawer":"header-module-scss-module__ME5lHG__mobileDrawer","backdrop":"header-module-scss-module__ME5lHG__mobileBackdrop","marketsBox":"header-module-scss-module__ME5lHG__mobileMarketsBox","marketsBtn":"header-module-scss-module__ME5lHG__mobileMarketsBtn","active":"header-module-scss-module__ME5lHG__active","open":"header-module-scss-module__ME5lHG__open"};
+  var wrap = null, copy = null, back = null, open = false, markets = false, cta = false, done = false, timer = 0;
+  function reactReady(el) { if (!el) return false; var k = Object.keys(el); for (var i = 0; i < k.length; i++) if (k[i].indexOf('__reactProps$') === 0) return true; return false; }
+  function build() {
+    var tmp = document.createElement('div'); tmp.innerHTML = TPL; copy = tmp.firstElementChild;
+    // the site's drawer styles are scoped under the header class: the copy sits in an invisible wrapper with that class
+    // (no height, no transform, taps pass through it to the real header)
+    wrap = document.createElement('div'); wrap.className = CLS.header; wrap.setAttribute('data-fx-early-menu', '');
+    wrap.style.cssText = 'pointer-events:none;background:none;border:0;box-shadow:none;height:0;min-height:0;padding:0;margin:0;overflow:visible';
+    wrap.style.setProperty('transform', 'none', 'important');
+    copy.setAttribute('data-fx-early-menu', '');   // shown at once, no CSS animation: the site's animation saver pauses CSS animations, which left a fade-in stuck at opacity 0
+    back = document.createElement('div'); back.className = CLS.backdrop; back.setAttribute('data-fx-early-menu', ''); back.style.pointerEvents = 'auto'; copy.style.pointerEvents = 'auto';
+    wrap.appendChild(back); wrap.appendChild(copy);
+    setMarkets(false);
+  }
+  function grid() { var box = copy && copy.querySelector('.' + CLS.marketsBox); return box && box.children[1]; }
+  function setMarkets(on) {
+    markets = on; var b = copy.querySelector('.' + CLS.marketsBtn), g = grid(), c = b && b.querySelector('svg');
+    if (g) g.style.display = on ? '' : 'none';
+    if (b) b.classList.toggle(CLS.active, on);
+    if (c) c.classList.toggle(CLS.open, on);
+  }
+  function show(on) {
+    open = on;
+    if (on) {
+      if (!copy) build(); wrap.style.display = '';
+      // the real button shows a close icon while the menu is open: draw one over it (React's button itself stays untouched)
+      var rb = document.querySelector(BTN), old = wrap.querySelector('[data-fx-early-x]'); if (old) old.remove();
+      if (rb) { var r = rb.getBoundingClientRect(), x = document.createElement('span'); x.setAttribute('data-fx-early-x', '');
+        x.className = rb.className + ' ' + CLS.active; x.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        x.style.cssText = 'display:flex;align-items:center;justify-content:center;padding:1px 6px;border-radius:99px;border:1px solid rgba(197,237,81,.4);color:#c5ed51;background:linear-gradient(rgba(197,237,81,.16),rgba(197,237,81,.16)),#0b0e0a;position:fixed;margin:0;box-sizing:border-box;pointer-events:none;z-index:1000;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+        wrap.appendChild(x); }
+      document.body.appendChild(wrap);
+    }
+    else {
+      // removing the copy while it holds the focus made Chrome jump to the end of the page (and the header then closes
+      // the menu on that 'scroll down'): drop the focus first and keep the scroll position
+      var y = window.scrollY, a = document.activeElement;
+      if (a && copy && copy.contains(a) && a.blur) a.blur();
+      var w = wrap;
+      if (w && done) { w.style.display = 'none'; setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1500); }
+      else if (w && w.parentNode) w.parentNode.removeChild(w);
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    }
+  }
+  function onEvent(e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var btn = t.closest(BTN), inCopy = t.closest('[data-fx-early-menu]');
+    if (done && !inCopy) return;                              // after the handover only the copy (while it is still shown) is ours
+    if (!btn && !inCopy) return;
+    if (btn && reactReady(btn)) return;                       // React owns the button: nothing to do here
+    // the copy never takes the focus (a focused copy, once removed, made Chrome jump to the end of the page)
+    if (inCopy && (e.type === 'mousedown' || e.type === 'pointerdown') && e.cancelable) e.preventDefault();
+    if (inCopy && t.closest('a[href]')) return;               // a plain link: let the browser follow it
+    e.stopPropagation();
+    if (e.type !== 'click') return;
+    e.preventDefault();
+    if (btn) { show(!open); return; }
+    if (t.closest('.' + CLS.backdrop)) { show(false); return; }
+    if (t.closest('.' + CLS.marketsBtn)) { setMarkets(!markets); return; }
+    if (t.closest('button[aria-label="Open Live Account"]')) { if (window.__fxActions) show(false); else cta = true; }   // fxlyf-actions.js shows the notice at once
+  }
+  function onKey(e) { if (!done && open && e.key === 'Escape') show(false); }
+  var types = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click'];
+  // touch listeners are passive: they never block scrolling (only click / mousedown / pointerdown call preventDefault)
+  function listen(on) { for (var i = 0; i < types.length; i++) (on ? addEventListener : removeEventListener)(types[i], onEvent, { capture: true, passive: !/^(click|mousedown|pointerdown)$/.test(types[i]) }); (on ? addEventListener : removeEventListener)('keydown', onKey, true); }
+  listen(true);
+  function handOver() {
+    var btn = document.querySelector(BTN);
+    if (!reactReady(btn)) return;
+    clearInterval(timer); done = true;
+    if (!open && !cta) { show(false); listen(false); return; }
+    if (open) {
+      btn.click();                                             // React opens the real drawer
+      var n = 0, wait = setInterval(function () {
+        var real = document.querySelector('.' + CLS.drawer + ':not([data-fx-early-menu])');
+        if (real || ++n > 40) {
+          clearInterval(wait); show(false); listen(false);
+          // (the Markets list is not re-opened: on this site a scripted click on the real Markets button closes the menu)
+          if (cta) clickCta();
+        }
+      }, 25);
+    } else { show(false); listen(false); clickCta(); }
+  }
+  function clickCta() { var c = document.querySelectorAll('button[aria-label="Open Live Account"]'); for (var i = 0; i < c.length; i++) if (reactReady(c[i]) && c[i].offsetParent) { c[i].click(); return; } if (c[0] && reactReady(c[0])) c[0].click(); }
+  timer = setInterval(handOver, 50);
+  // a very slow page: keep checking, just less often
+  setTimeout(function () { if (!done) { clearInterval(timer); timer = setInterval(handOver, 500); } }, 30000);
+})();
+</script><script>(function(){var d=document,q=null,t=0,w=0;function react(n,p){var k=Object.keys(n);for(var i=0;i<k.length;i++)if(k[i].indexOf(p)===0)return true;return false}d.addEventListener("click",function(e){if(react(d,"__reactContainer$"))return;var b=e.target&&e.target.closest&&e.target.closest("button:not([type=submit]):not([disabled])");if(!b)return;q=b;t=Date.now();if(!w)w=setInterval(function(){if(!q||Date.now()-t>8000){clearInterval(w);w=0;q=null;return}if(react(q,"__reactProps$")){var x=q;q=null;clearInterval(w);w=0;x.click()}},100)},true)})();</script><!--fx-instant--><script id="fx-hero-guard">/* FXLYF: the hero is shown from the first paint by CSS; a script fade-in on the same hero elements would blink them in Safari/WebKit, so it is made instant (duration 0). Nothing else is changed. */(function(){var A=Element.prototype.animate;if(!A)return;var H=".accountTypeBanner-module-scss-module__C_a4yW__badge,.accountTypeBanner-module-scss-module__C_a4yW__btnRow,.accountTypeBanner-module-scss-module__C_a4yW__imgCol,.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1,.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p,.blogDetails-module-scss-module__08ZTaW__backLinkWrap,.blogDetails-module-scss-module__08ZTaW__bannerWrapper,.blogDetails-module-scss-module__08ZTaW__metaInfo,.blogDetails-module-scss-module__08ZTaW__title,.blogHero-module-scss-module__TTXdiG__description,.blogHero-module-scss-module__TTXdiG__imageWrapper,.blogHero-module-scss-module__TTXdiG__pillBadge,.blogHero-module-scss-module__TTXdiG__title,.clientAgreement-module-scss-module__iGJMRq__header,.clientAgreement-module-scss-module__iGJMRq__noticeBox,.companyHero-module-scss-module__I514Ca__badge,.companyHero-module-scss-module__I514Ca__buttonAlignment,.companyHero-module-scss-module__I514Ca__imgCol,.companyHero-module-scss-module__I514Ca__statsRow,.companyHero-module-scss-module__I514Ca__textContent > h1,.companyHero-module-scss-module__I514Ca__textContent > p,.contactHero-module-scss-module__kCjsEG__badge,.contactHero-module-scss-module__kCjsEG__form,.contactHero-module-scss-module__kCjsEG__statsStrip,.contactHero-module-scss-module__kCjsEG__text > h2,.contactHero-module-scss-module__kCjsEG__text > p,.forexBanner-module-scss-module__IBHMtW__badge,.forexBanner-module-scss-module__IBHMtW__buttonAlignment,.forexBanner-module-scss-module__IBHMtW__imgCol,.forexBanner-module-scss-module__IBHMtW__statsRow,.forexBanner-module-scss-module__IBHMtW__textContent > h1,.forexBanner-module-scss-module__IBHMtW__textContent > p,.herobanner-module-scss-module__Xvyr4a__animationWrapper,.herobanner-module-scss-module__Xvyr4a__btnAlignment,.herobanner-module-scss-module__Xvyr4a__headline,.herobanner-module-scss-module__Xvyr4a__overlay,.herobanner-module-scss-module__Xvyr4a__statsRow,.herobanner-module-scss-module__Xvyr4a__subtext,.introducingHero-module-scss-module__DQ8N8G__badge,.introducingHero-module-scss-module__DQ8N8G__buttonCenter,.introducingHero-module-scss-module__DQ8N8G__heroInner > h1,.introducingHero-module-scss-module__DQ8N8G__heroInner > p,.introducingHero-module-scss-module__DQ8N8G__visualStage,.kycPolicy-module-scss-module__hxNbZq__header,.kycPolicy-module-scss-module__hxNbZq__noticeBox,.marketHeroBanner-module-scss-module__3M-mGG__badge,.marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment,.marketHeroBanner-module-scss-module__3M-mGG__imgCol,.marketHeroBanner-module-scss-module__3M-mGG__statsRow,.marketHeroBanner-module-scss-module__3M-mGG__textContent > h1,.marketHeroBanner-module-scss-module__3M-mGG__textContent > p,.privacyPolicy-module-scss-module__344_pq__header,.privacyPolicy-module-scss-module__344_pq__noticeBox,.restrictedCountries-module-scss-module__gaRSlG__header,.restrictedCountries-module-scss-module__gaRSlG__noticeBox,.riskDisclosure-module-scss-module__z9xwrq__header,.riskDisclosure-module-scss-module__z9xwrq__noticeBox,.termsOfService-module-scss-module__CGLqeq__badge,.termsOfService-module-scss-module__CGLqeq__description,.termsOfService-module-scss-module__CGLqeq__heroVisual,.termsOfService-module-scss-module__CGLqeq__metaToolbar,.termsOfService-module-scss-module__CGLqeq__title";Element.prototype.animate=function(k,o){try{var op=k&&(Array.isArray(k)?k.some(function(f){return f&&"opacity"in f}):"opacity"in k);if(op&&this.matches&&this.matches(H)){o=typeof o==="number"||!o?{duration:0}:Object.assign({},o,{duration:0,delay:0})}}catch(e){}return A.call(this,k,o)}})();</script><link rel="preload" href="/assets/font/GeneralSans-Regular.otf" as="font" type="font/otf" crossorigin=""/><link rel="preload" href="/assets/font/GeneralSans-Medium.otf" as="font" type="font/otf" crossorigin=""/><link rel="preload" href="/assets/font/GeneralSans-Semibold.otf" as="font" type="font/otf" crossorigin=""/><link rel="preload" href="/assets/font/GeneralSans-Bold.otf" as="font" type="font/otf" crossorigin=""/><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/fx-scene/*"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}]}</script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"/><link rel="preload" href="/_next/static/immutable/media/2accfd223eb11211-s.p.221lx_bummhmn.woff2" as="font" crossorigin="" type="font/woff2"/><link rel="preload" as="image" href="/assets/logo/logo.svg" fetchPriority="high"/><link rel="stylesheet" href="/_next/static/immutable/chunks/3ohle1ivxpn23.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/immutable/chunks/09c671tochn35.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/immutable/chunks/0ics4zgp0w-ti.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/immutable/chunks/17tuxysuvqwd2.js"/><script src="/_next/static/immutable/chunks/32_9u2lef27ri.js" async=""></script><script src="/_next/static/immutable/chunks/2a0zqtqgl4of1.js" async=""></script><script src="/_next/static/immutable/chunks/43s_0ha44y_tj.js" async=""></script><script src="/_next/static/immutable/chunks/turbopack-3a2i7i_7zfh7r.js" async=""></script><script src="/_next/static/immutable/chunks/1tf2pn9278k7y.js" async=""></script><script src="/_next/static/immutable/chunks/3tw-olohn1e4x.js" async=""></script><script src="/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js" async=""></script><script src="/_next/static/immutable/chunks/3xha0qt8ka4tb.js" async=""></script><title>Risk Disclosure | Margin FX &amp; CFD Trading Warning | Fxlyf</title><meta name="description" content="Review the comprehensive Risk Disclosure Policy for Margin FX and CFD trading with Fxlyf. Learn about leverage risks, market volatility, and OTC derivative protections."/><link rel="shortcut icon" href="/favicon.svg"/><link rel="icon" href="/favicon.ico?favicon.3fpu2ql9ns1a0.ico" sizes="256x256" type="image/x-icon"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/favicon.svg"/><meta name="next-size-adjust" content=""/><script src="/_next/static/immutable/chunks/0c0hxoamwjsbw.js" noModule=""></script><link rel="stylesheet" href="/fxlyf-perf.css"/><script src="/fxlyf-old-f-logo.js" defer=""></script><script src="/fxlyf-site.js" defer=""></script><link rel="stylesheet" href="/fx-bg/fx-bg.css"/><link rel="stylesheet" href="/fx-bg/all-heroes.css" media="print" onload="this.media='all'"/><script src="/fx-bg/blog/blog-hero.js" defer=""></script><script type="module" src="/fx-bg/fx-bg.js"></script><link rel="stylesheet" href="/fxlyf-actions.css"/><script src="/fxlyf-actions.js" defer=""></script></head><body><div hidden=""><!--$--><!--/$--></div><canvas aria-hidden="true" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:999999"></canvas><header class="header-module-scss-module__ME5lHG__header  header-module-scss-module__ME5lHG__darkCapsule" style="transform:none"><div class="container"><div class="header-module-scss-module__ME5lHG__headerAlignment"><div class="header-module-scss-module__ME5lHG__logo"><a href="/"><img src="/assets/logo/logo.svg" alt="Fxlyf Logo" fetchPriority="high" decoding="async"/></a></div><nav class="header-module-scss-module__ME5lHG__nav" aria-label="Main navigation"><div class="header-module-scss-module__ME5lHG__navItem"><button type="button" class="header-module-scss-module__ME5lHG__navLink " aria-expanded="false"><span>Markets</span><svg class="header-module-scss-module__ME5lHG__chevron " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></button></div><div class="header-module-scss-module__ME5lHG__navItem"><a class="header-module-scss-module__ME5lHG__navLink" href="/account-type">Account Types</a></div><div class="header-module-scss-module__ME5lHG__navItem"><a class="header-module-scss-module__ME5lHG__navLink" href="/introducing-broker">Partners</a></div><div class="header-module-scss-module__ME5lHG__navItem"><a class="header-module-scss-module__ME5lHG__navLink" href="/blog">Blog</a></div><div class="header-module-scss-module__ME5lHG__navItem"><a class="header-module-scss-module__ME5lHG__navLink" href="/company">Company</a></div><div class="header-module-scss-module__ME5lHG__navItem"><a class="header-module-scss-module__ME5lHG__navLink" href="/contact">Contact</a></div></nav><div class="header-module-scss-module__ME5lHG__headerActions"><div class="header-module-scss-module__ME5lHG__desktopCta"><div class="button-module-scss-module__Z2k9va__button"><button aria-label="Open Live Account">Open Live Account</button></div></div><button type="button" class="header-module-scss-module__ME5lHG__hamburgerBtn " aria-label="Toggle navigation menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg></button></div></div></div></header><div><div class="riskDisclosure-module-scss-module__z9xwrq__riskDisclosure"><div class="riskDisclosure-module-scss-module__z9xwrq__topDivider"></div><div class="riskDisclosure-module-scss-module__z9xwrq__glowAmbient"></div><div class="container-sm"><div class="riskDisclosure-module-scss-module__z9xwrq__header" style="opacity:0;transform:translateY(30px)"><div class="riskDisclosure-module-scss-module__z9xwrq__badge"><span class="riskDisclosure-module-scss-module__z9xwrq__badgeDot"></span>Legal &amp; Compliance</div><h1>Risk <span class="riskDisclosure-module-scss-module__z9xwrq__highlight">Disclosure</span></h1><p class="riskDisclosure-module-scss-module__z9xwrq__headerDesc">Please carefully read and review our comprehensive Risk Disclosure Policy regarding Foreign Exchange Contracts, CFDs, and Derivatives trading before participating.</p><div class="riskDisclosure-module-scss-module__z9xwrq__metaInfo"><div class="riskDisclosure-module-scss-module__z9xwrq__lastUpdated"><span class="riskDisclosure-module-scss-module__z9xwrq__dot"></span>Last Updated: October 2025</div></div></div><div class="riskDisclosure-module-scss-module__z9xwrq__noticeBox" style="opacity:0;transform:translateY(30px)"><div class="riskDisclosure-module-scss-module__z9xwrq__noticeHeader"><svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"></path></svg>Important Notice &amp; Risk Warning</div><p style="margin-bottom:14px">This notice is provided to you because you are considering dealing with Fxlyf (hereinafter “the Company”) in Foreign Exchange Contracts, Contracts for Difference, deposits and payments products and other Derivatives Contracts (“Transactions”) either on a margin basis or otherwise.</p><p style="margin-bottom:14px">This notice cannot and does not disclose or explain all of the risks and other significant aspects involved in dealing in these Transactions and was designed to explain in general terms the nature of the risks particular to dealing in these Transactions and to help the Client to take investment decisions on an informed basis.</p><p>Prior to applying for an account you should consider carefully whether trading in these Transactions is suitable for you in the light of your circumstances and financial situation. Margin FX and CFDs involve different levels of exposure to risk and, in deciding whether to trade in such instruments, you should be aware of the following points:</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__contentList"><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>General Disclosure &amp; Key Derivative Risks</h3><p>Trading in Margin FX and CFDs (“OTC Derivatives”) carries a high degree of risk. The “gearing” or “leverage” involved in trading OTC derivatives means that a small initial margin payment can potentially lead to large losses in excess of your initial investment. The geared nature of derivatives also means that Margin FX and CFDs trading can carry greater risks than conventional share trading, which is generally not geared.</p><p>A relatively small market movement can lead to a proportionately much larger movement in the value of your investment, and this can work against you as well as for you.</p><p>Most OTC derivatives are off-exchange derivatives. This might be considered to involve greater risk than an on-exchange derivative as there is no exchange market on which to close out an open position – you are only able to open and close your positions with us. Accordingly, you are exposed to the unlikely event that we may not be able to fulfill our obligations to you as a counterparty.</p><p>Foreign markets will involve different risks to markets. The potential for profit or loss from OTC derivatives relating to a foreign market or denominated in a foreign currency will be affected by fluctuations in foreign exchange rates. It is possible to incur a loss if exchange rates change to your detriment, even if the price of the instrument to which the OTC derivatives relates remains unchanged.</p><p>Margin FX and CFDs are contingent liability transactions which are margined and require you to make a series of payments against the purchase price, instead of paying the whole purchase price immediately, and they may only be settled in cash.</p><p>You may sustain a total loss of the margin that you deposit with us to establish or maintain a position. If the market moves against you, you may be called upon to pay substantial additional margin at short notice. If you fail to do so within the required time, your position may be liquidated at a loss and you will be liable for any resulting deficit.</p><p>You will be deemed to have received a notice requiring the payment of such funds, even if you are not at home or do not receive the messages we leave for you, if the notices are delivered to your nominated contact points.</p><p>Even if a Margin FX and CFD is not margined, it may still carry an obligation to make further payments in certain circumstances over and above any amount paid when you entered into the contract.</p><p>Under certain trading conditions it may be difficult or impossible to liquidate a position. This may occur, for example, at times of rapid price movement if the price rises or falls in one trading session to such an extent that trading in the underlying market is suspended or restricted.</p><p>Placing a Stop Order will not necessarily limit your losses to the intended amounts, because market conditions may make it impossible to execute such an Order if the underlying market moves straight through the stipulated price.</p><p>We will not provide you with personal financial product advice relating to Margin FX and CFDs and we will not make Margin FX and CFD recommendations of any kind. The only advice we will give you will be as to how Margin FX and CFDs work.</p><p>There is no clearing house for Margin FX and CFDs, and the performance of a Margin FX and CFD by Fxlyf is not ‘guaranteed’ by an exchange or clearing house.</p><p>Our insolvency or default may lead to your positions being liquidated or closed out without your consent. As all deposits lodged with us are held in a segregated client account or accounts, in such circumstances those deposits would attract all legal protections afforded under the applicable laws. Net unrealized running profits are also held in trust by us (in excess of our contractual and regulatory requirements) and would normally be similarly protected for your benefit as beneficial owner, unless a Court were not to uphold the trust in relation to the net unrealized profits, in which event you would rank as an unsecured creditor of ours in relation to such net unrealized profits. It should also be noted that keeping your funds in a segregated client account does not offer or guarantee absolute protection of your funds in the event of our insolvency or default where there is a deficit in the segregated client account.</p><p>Although by dealing with us you will not be dealing in securities; you need to be aware that you may still be subject to the applicable laws.</p><p>The obligations to you under the Client Agreement and the margin FX and CFDs are unsecured obligations, meaning that you are an unsecured creditor of ours.</p><p>EA POLICY: In order to make EA trading available clients have to submit a request and acknowledge that they will confirm in advance that they wish to use an EA during account opening or before starting to implement such a strategy. There is no additional charge for this mode of trading. Fxlyf reserves the right to reverse orders that are executed using EA methods on accounts that are not labelled as EA accounts or where the necessary advance confirmation has not been given.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>1. Electronic Trading Terms</h3><p>Scope: These clauses apply to your use of any Electronic Services.</p><p>Access: Once you have gone through the security procedures associated with an Electronic Service provided by us, you will get access to such service, unless agreed otherwise or stated on our website. Please consult our website for more details on operating times. We may change our security procedures at any time and we will tell you of any new procedures that apply to you as soon as possible.</p><p>1.1 Restrictions on services provided: There may be restrictions on the number of transactions that you can enter into on any one day and also in terms of the total value of those transactions when using an Electronic Service. You acknowledge that some marketplace restrictions on the types of orders that can be directly transmitted to their electronic trading systems. These types of orders are sometimes described on synthetic orders. The transmission of synthetic orders to the market is dependent upon the accurate and timely receipt of prices or quotes from the relevant market or market data provider. You acknowledge that a market may cancel a synthetic order when upgrading its systems, trading screens may drop the record of such an order, and you enter such orders at your own risk.</p><p>1.2 Right Of Access: In respect of any market to which we allow you to submit orders or receive information or data using Electronic Services, we may at any time or times, on reasonable notice (which, in certain circumstances, may be immediate) enter (or instruct our or the Market’s subcontractors to enter) your premises and inspect your System to ensure that it complies with the requirements notified by us to you from time to time and that you are using Electronic Services in accordance with this Agreement and any requirements of any relevant Market or Applicable Regulations.</p><p>1.3 Access requirements: You will be responsible for providing the System to enable you to use an Electronic Service.</p><p>1.4 Virus detection: You will be responsible for the installation and proper use of any virus detection/scanning program we require from time to time. Use of information, data and software: In the event that you receive any data, information or software via an Electronic Service other than that which you are entitled to receive pursuant to this Agreement, you will immediately notify us and will not use, in any way whatsoever, such data, information or software.</p><p>1.5 Maintaining standards: When using an Electronic Service, you must: Ensure that the System is maintained in good order and is suitable for use with such Electronic Service; Run such tests and provide such information to us as we shall reasonably consider necessary to establish that the System satisfies the requirements notified by us to you from time to time; Carry out virus checks on a regular basis Inform us immediately of any unauthorized access to an Electronic Service or any unauthorized Transaction or instruction which you know of or suspect and, if within your control, cause such unauthorized use to cease; and Not at any time leave the terminal from which you have accessed such Electronic Service or let anyone else use the terminal until you have logged off such Electronic Service.</p><p>1.6 System defects: In the event you become aware of a material defect, malfunction virus in the System or in an Electronic Service, you will immediately notify us of such defect, malfunction or virus and cease all use of such Electronic Service until you have received permission from us to resume use.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>2. Intellectual Property </h3><p>Intellectual Property: All rights in patents, copyrights, design rights, trademarks and any other intellectual property rights (whether registered or unregistered) relating to the Electronic Services remain vested in us or our licensors. You will not copy, interfere with, tamper with, alter, amend or modify the Electronic Services or any part or parts thereof unless expressly permitted by us in writing, reverse compile or disassemble the Electronic Services, nor purport to do any of the same or permit any of the same to be done, except in so far as such acts are expressly permitted by law. Any copies of the Electronic Services made in accordance with law are subject to the terms and conditions of this Agreement. You shall ensure that all the licensors trademarks and copyright and restricted rights notices are reproduced on these copies. You shall maintain an up-to-date written record of the number of copies of the Electronic Services made by you. If we so request, you shall as soon as reasonably practical, provide to us a statement of the number and whereabouts of copies of the Electronic Services.</p><p>2.1 Liability and Indemnity: Without prejudice to any other terms of this Agreement, relating to the limitation of liability and provision of indemnities, the following clauses shall apply to our Electronic Services.</p><p>2.2 System errors: We shall have no liability to you for damage which you may suffer as a result of transmission errors, technical faults, malfunctions, illegal intervention in network equipment, network overloads, malicious blocking of access by third parties, internet malfunctions, interruptions or other deficiencies on the part of internet service providers. You acknowledge that access to Electronic Services may be limited or unavailable due to such system errors, and that we reserve the right upon notice to suspend access to Electronic Services for this reason.</p><p>2.2.1 Delays: Neither we nor any third party software provider accepts any liability in respect of any delays, inaccuracies, errors or omissions in any data provided to you in connection with an Electronic Service.</p><p>2.3 Viruses from an Electronic Service: We shall have no liability to you (whether in contract or in tort, including negligence) in the event that any viruses, worms, software bombs or similar items are introduced into the system via an Electronic Service or any software provided by us to you in order to enable you to use the Electronic Service, provided that we have taken reasonable steps to prevent any such introduction.</p><p>2.4 Viruses from your System: You will ensure that no computer viruses, worms, software bombs or similar items are introduced into our computer system or network and will indemnify us on demand for any loss that we suffer arising as a result of any such introduction.</p><p>2.5 Unauthorized use: We shall not be liable for any loss, liability or cost whatsoever arising from any unauthorized use of the Electronic Service. You shall on demand indemnify, protect and hold us harmless from and against all losses, liabilities, judgments, suits, actions, proceedings, claims, damages and costs resulting from or arising out of any act or omission by any person using an Electronic Service by using your designated passwords, whether or not you authorized such use.</p><p>2.6 Markets: We shall not be liable for any act taken by or on the instruction of a Market, clearing house or regulatory body.</p><p>2.7 Suspension or permanent withdrawal with notice: We may suspend or permanently withdraw an Electronic Service, by giving you 10 days’ written notice. We will notify you of this action by the medium specified in your account application. The following process would apply in relation to suspension and subsequent closure of your account:</p><p>2.8 During the notice period (if any): - We will not close your open trades or limit / stop loss orders already placed (unless we are otherwise entitled to do so i.e. you request that we do so via telephone); You will not be able to place any new trades or orders nor to give any other instruction, except insofar as necessary to close a trade or to cancel an order in place before the start of the notice period. In particular, you will not be entitled to place a closing trade or any order in such a size that would result in a new trade being opened; All trades will be closed and all orders cancelled on the same day that your Account is closed (or as soon as reasonably practicable thereafter); All trades will be closed at the Fxlyf price; We can effect closures at any time, but closure will generally be effected approximately one hour before the close of the underlying or our trading hours for the market in question; Once your account has been closed you will no longer be entitled to place any trades or orders or to otherwise deal on your account.</p><p>2.9 Immediate suspension or permanent withdrawal: We have the right, unilaterally and with immediate effect, to suspend or withdraw permanently your ability to use any Electronic Service, or any part thereof, without notice, where we consider it necessary or advisable to do so, for example due to your non-compliance with the applicable regulations, breach of any provisions of this Agreement, on the occurrence of an Event of Default, network problems, failure of power supply, for maintenance, or to protect you when there has been a breach of security. In addition, the use of an Electronic Service may be terminated automatically, upon the termination (for whatever reason) of (i) any Licence granted to us which relates to the Electronic Service; or (ii) this Agreement. The use of an Electronic Service may be terminated immediately if an Electronic Service is withdrawn by any market or we are required to withdraw the facility to comply with applicable regulations.</p><p>2.10 Effects of termination: In the event of a termination of the use of an Electronic Service for any reason, upon request by us, you shall, at our option, return to us or destroy all hardware, software and documentation we have provided you in connection with such Electronic Service and any copies thereof.</p><p>2.11 Idle Prices: We have an agency execution model and automatically cover all client positions with executing brokers and liquidity providers. On rare occasions the aggregated price feed which we provide to clients can become “idle”. We reserve the right to reverse market or instant orders are executed where idle prices have been struck. These cases will be investigated by us and the client advised via e-mail or telephone where possible to notify the client of the trades being cancelled. We will use our best endeavors to ensure that the reversal does not result in an unintended position being generated however this cannot be guaranteed. I.e. if the order is executed and subsequently reversed to open a position, any subsequent order(s) closing this position would also be reversed leaving the net P&amp;L at zero so the client is not disadvantaged by this reversal due to our onward transmission of invalid prices.</p><p>2.12 Misquotes: We have an agency execution model and automatically cover all client positions with executing brokers and liquidity providers. Although we mitigate the risk of invalid prices feeds reaching clients through utilizing a price aggregation system which generates a price from multiple liquidity providers (typically in excess of 10 liquidity providers), there are rare occasions where the prices can become “skewed”. In such rare instances if orders are filled at these prices, we reserve the right to reverse orders where misquoted prices have been struck. These cases will be investigated by us and the client advised via e-mail or telephone where possible to notify the client of the trades being cancelled. We will use our best endeavors to ensure that the reversal does not result in an unintended position being generated however this cannot be guaranteed. I.e. if the order is executed and subsequently reversed to open a position, any subsequent order(s) closing this position would also be reversed leaving the net P&amp;L at zero so the client is not disadvantaged by this reversal due to our onward transmission of invalid prices.</p><p>2.13 Stale quotes and misquotes policy: Fxlyf quoted prices may on rare occasions become “stale” or “skewed”. Fxlyf reserves the right to cancel orders executed on idle or skewed prices. Fxlyf will actively monitor/report and investigate such trading activity and in the event that trades are being cancelled will notify the client accordingly. Fxlyf will pursue the fair treatment of its Customers and will use its best endeavors to make sure cancellations are performed fairly and that the client is not disadvantaged by the cancellation however this cannot be guaranteed i.e. no inadvertent positions are left open and the client’s net position is in line with the client’s positions at the time of correction.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>3. Abusive Trading Practices</h3><p>3.1 Scalping &amp; High-Frequency Trading (HFT) Clause: Fxlyf defines trades with a duration of less than 120 seconds as Scalping. Engaging in High-Frequency Trading (HFT) using high-speed Ultra Execution Virtual Private Server (VPS) based algorithmic trading constitutes HFT trading practice. Such practices are deemed abusive trading practices..</p><p>3.2 Manipulative Trading: Any attempt to manipulate market prices, including but not limited to spoofing, layering, or any other deceptive trading practices, will be considered abusive trading practices. Fxlyf reserves the right to reverse or cancel trades suspected of manipulative trading and may take further disciplinary action as deemed necessary.</p><p>3.3 Black Listed VPS : Clients are strictly prohibited from using blacklisted or unauthorized VPS services for trading activities. Violation of this rule grants the broker full authority to freeze or withhold any funds associated with the account until compliance is ensured and the issue is resolved to the broker’s satisfaction. Repeated violations may lead to account suspension or permanent termination.</p><p>3.4 Insider Trading: Engaging in insider trading, which involves the use of material non-public information to gain an unfair advantage in trading, is strictly prohibited. Any accounts found to be involved in insider trading will be subject to immediate closure and may face legal action as per relevant regulations.</p><p>3.5 Front Running: Front running, the unethical practice of placing orders on behalf of a broker or financial institution based on advanced knowledge of their client&#x27;s pending orders, is considered abusive trading. Accounts found to be engaged in front running will be subject to disciplinary action, including the reversal or cancellation of trades and possible account closure.</p><p>3.6 Wash Trading: Participating in wash trading, where a trader simultaneously sells and buys the same financial instruments to create artificial trading volume or manipulate prices, is prohibited. Accounts found to be involved in wash trading will be subject to disciplinary action, including trade reversal, account suspension, or closure.</p><p>3.7 Churning: Churning refers to excessive trading conducted by a broker for the purpose of generating commissions without regard for the client&#x27;s investment objectives. Fxlyf prohibits churning and reserves the right to investigate and take appropriate action against accounts suspected of engaging in this practice, including trade reversal and account closure.</p><p>3.8 Price Manipulation: Any attempt to artificially manipulate the price of financial instruments, including spreading false rumors or engaging in coordinated trading activities to influence prices, will be considered abusive trading. Fxlyf reserves the right to reverse or cancel trades suspected of price manipulation and may take further disciplinary action as necessary.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>4. Swap Free Terms and Conditions</h3><p>The Swap-free trading account Terms &amp; Conditions (“Terms”) is a supplement to the standard Terms &amp; Conditions of Business (“Client Agreement”) between the client and Fxlyf. and it governs the terms of the (Swap-free) Trading Account (“Swap Free”).</p><p>The Client hereby expressly acknowledges and agrees that by completing and/or submitting to Fxlyf. the swap-free trading account request, email and/or documentation/forms and/or clicking in the appropriate space, or similar buttons or links as may be designated by Fxlyf. to show the client’s approval and acceptance of these terms and conditions.</p><p>Swap-free trading accounts are available only to those clients who cannot use ‘swaps’ owing to their beliefs and choice. Accordingly, in all instances where a request for a Swap-free account is submitted to Fxlyf., the company reserves the right to require an adequate justification for and/or proof of the necessity or need of any such conversion.</p><p>Fxlyf. reserves the right to refuse the processing of any such request, at its sole discretion, for any reason whatsoever, without being obliged to provide any explanation or justification.</p><p>Fxlyf. also reserves the right to revoke the Swap-free status granted to any standard trading account at any time, at its sole discretion, without being obliged to provide any explanation or justification.</p><p>Clients are not allowed to use Swap-free trading accounts to make profits from ‘Swaps’ and may not request the payment of any ‘Swap’ amounts that have been lost as a result of converting their standard trading account(s) into one or more Swap-free account(s) for any such period prior to converting the account to a Swap Free account(s).</p><p>In the event that Fxlyf. detects any form of abuse, fraud, manipulation, cash-back arbitrage, or other forms of deceitful or fraudulent activity in regard to any Swap-free account of any client, Fxlyf. reserves the right, at any time:</p><p>a) with immediate effect, to revoke the Swap-free status from any and all standard trading accounts of such client that have been converted to a Swap-free trading account; and/or</p><p>b) to correct and recover any un-accrued Swaps and any related un-accrued interest expenses and or costs pertaining to any and all of such client’s Swap-free trading accounts during the period for which such accounts were converted into Swap-free trading accounts; and / or</p><p>c) with immediate effect, to close all trading accounts of such Client with Fxlyf., void all trades carried out in such Client’s trading accounts with Fxlyf and cancel all profits or losses incurred in such Client’s trading accounts. In the event that Customer, due to its observance of Islamic religious beliefs cannot receive or pay interest, Customer may elect to designate, in the manner provided by Fxlyf, its trading account to be an Islamic Account, which is not charged with, or entitled to, overnight interest and/or rollovers.</p><p>d) In the event that Customer designates its account as an Islamic account, Customer may not keep transactions in such account open for more than 5 days and may not otherwise abuse such benefit.</p><p>e) Fxlyf reserves the right to cancel the aforesaid benefit at any time and take any action necessary in Fxlyf’s absolute discretion due to abuse of this benefit.</p><p>f) Such actions may include, without limitation, the designation of the Islamic Account as a regular account and retroactively effecting required adjustments (e.g., setting off amounts from the account equal to amounts paid by Fxlyf as interest), cancellation of transactions, and adjustment of account balances.</p><p>The client expressly acknowledges and understands that all the positions on the instruments listed in FX Majors, FX Minors, Metals XAU &amp; Metals XAG security groups specified in the “Symbols” section on the MT5 platform, which remain open from 23:59:45 to 00:00 (trading platform time zone) in swap free accounts will NOT be subject to rollover, interest accruements or storage charges.</p><p>The client expressly agrees that Fxlyf. will review all swap-free accounts on a regular basis and that all swap-free accounts will be subject to regular checks and monitoring.</p><p>The client expressly acknowledges and agrees that the CFDs offered by Fxlyf. might be charged a fee upon the rollover of a position from one contract to another, and that this fee will be charged and appear on my MT5 platform under the ‘swap’ field.</p><p>These terms as per the Client Agreement are governed by and shall be construed in accordance with the Financial Services Commission - Saint Vincent and the Grenadines. If any of the terms set forth herein were to be translated into a language other than English, then the English version shall prevail where there is an inconsistency or conflict.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>5. Refund of Negative Balance</h3><p>Risk Disclosure: Trading in Contracts for Difference (CFDs) involves substantial risk and may result in the loss of more than your initial investment due to the leveraged nature of these products.</p><p>Margin Policy: Fxlyf adheres to a Margin Policy where the Margin Call Level is set at 100% and the Stop Out Level is set at 50% to safeguard client capital. However, as a Straight-Through Processing (STP) broker, Fxlyf does not guarantee that accounts will stop out exactly at these levels. Market movements may cause account balances to become negative.</p><p>Refund Requirement: Clients are hereby notified that in the event of a negative balance in their account, they are required to promptly refund the negative amount to Fxlyf.</p><p>Client Responsibility: It is the responsibility of each client to monitor their account balance and ensure sufficient funds are maintained to cover potential losses.</p><p>Notification: This notification serves as formal notice to clients regarding the management of negative balances and the refund requirement thereof.</p><p>Contact Information: For further information or clarification on these terms, clients may contact Fxlyf.</p><p>Nothing in this document restricts Fxlyf. ability to enforce its rights under the Client Agreement.</p></div><div class="riskDisclosure-module-scss-module__z9xwrq__item" style="opacity:0;transform:translateY(25px)"><h3>6. Declaration &amp; Acknowledgement</h3><p>I declare that, I have read and understood the client information, including the Customer Agreement, the Terms of Business and the risk warning notice and understand and agree to the before mentioned terms and conditions of Swap-Free Trading accounts:</p><p class="riskDisclosure-module-scss-module__z9xwrq__declarationField">Name: ____________________________________</p><p class="riskDisclosure-module-scss-module__z9xwrq__declarationField">Signature: _______________________________</p><p class="riskDisclosure-module-scss-module__z9xwrq__declarationField">Email address: ___________________________</p><p class="riskDisclosure-module-scss-module__z9xwrq__declarationField">Date: ____________________________________</p></div></div></div></div><section class="visionSection-module-scss-module__MokoFa__visionSection"><div class="visionSection-module-scss-module__MokoFa__topDivider"></div><div class="visionSection-module-scss-module__MokoFa__glowAmbient"></div><div class="visionSection-module-scss-module__MokoFa__container"><h2 style="opacity:0;filter:blur(8px);transform:translateY(35px)">Your vision. <br/><span class="visionSection-module-scss-module__MokoFa__highlight">Our execution.</span></h2><p style="opacity:0;filter:blur(4px);transform:translateY(25px)">Your vision sets the course. We handle the rest with precision and care.</p><div class="visionSection-module-scss-module__MokoFa__btnAlignment" style="opacity:0;transform:translateY(20px)"><div class="button-module-scss-module__Z2k9va__button"><button aria-label="Open Live account">Open Live account</button></div><div class="button-module-scss-module__Z2k9va__button button-module-scss-module__Z2k9va__white"><button aria-label="Register Now">Register Now</button></div></div></div></section></div><!--$--><!--/$--><footer class="footer-module-scss-module__BKh3Zq__footer"><div class="footer-module-scss-module__BKh3Zq__footerContainer"><div class="footer-module-scss-module__BKh3Zq__topGrid"><div class="footer-module-scss-module__BKh3Zq__brandCol"><div class="footer-module-scss-module__BKh3Zq__logoWrap"><img src="/assets/logo/logo.svg" alt="Fxlyf" class="footer-module-scss-module__BKh3Zq__logo" loading="lazy" decoding="async"/></div><p class="footer-module-scss-module__BKh3Zq__brandDesc">Fxlyf – Delivering advanced trading solutions across Forex, Commodities, Indices, and Digital Assets, supported by secure infrastructure and transparent trading conditions.</p><div class="footer-module-scss-module__BKh3Zq__socialIcons"><a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="footer-module-scss-module__BKh3Zq__socialBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg></a><a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="footer-module-scss-module__BKh3Zq__socialBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon></svg></a><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="footer-module-scss-module__BKh3Zq__socialBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="footer-module-scss-module__BKh3Zq__socialBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="footer-module-scss-module__BKh3Zq__socialBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a></div></div><div class="footer-module-scss-module__BKh3Zq__col"><h4 class="footer-module-scss-module__BKh3Zq__colTitle">Company Information</h4><div class="footer-module-scss-module__BKh3Zq__companyInfo"><div class="footer-module-scss-module__BKh3Zq__infoBlock"><span class="footer-module-scss-module__BKh3Zq__infoLabel">Registered Address:</span><span class="footer-module-scss-module__BKh3Zq__infoValue">[Insert Registered Address],<br/>[City, Country]</span></div><div class="footer-module-scss-module__BKh3Zq__infoBlock"><span class="footer-module-scss-module__BKh3Zq__infoLabel">Physical Address:</span><span class="footer-module-scss-module__BKh3Zq__infoValue">[Insert Office Address],<br/>[City, Country]</span></div><div class="footer-module-scss-module__BKh3Zq__infoBlock"><span class="footer-module-scss-module__BKh3Zq__infoLabel">Registration Number:</span><span class="footer-module-scss-module__BKh3Zq__infoValue">[Insert Registration Number]</span></div><div class="footer-module-scss-module__BKh3Zq__infoBlock"><span class="footer-module-scss-module__BKh3Zq__infoLabel">Email:</span><a href="mailto:support@fxlyf.com" class="footer-module-scss-module__BKh3Zq__infoLink">support@fxlyf.com</a></div><div class="footer-module-scss-module__BKh3Zq__infoBlock"><span class="footer-module-scss-module__BKh3Zq__infoLabel">Phone:</span><span class="footer-module-scss-module__BKh3Zq__infoValue">[Insert Contact Number]</span></div></div></div><div class="footer-module-scss-module__BKh3Zq__col"><div class="footer-module-scss-module__BKh3Zq__titleWrap"><h4 class="footer-module-scss-module__BKh3Zq__colTitle">Quick Links</h4><span class="footer-module-scss-module__BKh3Zq__accentBar"></span></div><ul class="footer-module-scss-module__BKh3Zq__linkList"><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/forex">Markets</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/account-type">Account Types</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/introducing-broker">Partners</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/blog">Blog</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/company">Company</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/contact">Contact Us</a></li></ul></div><div class="footer-module-scss-module__BKh3Zq__col"><div class="footer-module-scss-module__BKh3Zq__titleWrap"><h4 class="footer-module-scss-module__BKh3Zq__colTitle">Support</h4><span class="footer-module-scss-module__BKh3Zq__accentBar"></span></div><ul class="footer-module-scss-module__BKh3Zq__linkList"><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/risk-disclosure">Risk Disclosure</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/privacy-policy">Privacy Policy</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/client-agreement">Client Agreement</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/kyc-policy">AML/KYC Policy</a></li><li><a class="footer-module-scss-module__BKh3Zq__linkItem" href="/restricted-countries">Restricted Countries</a></li></ul></div><div class="footer-module-scss-module__BKh3Zq__subscribeCol"><h4 class="footer-module-scss-module__BKh3Zq__colTitle">Subscribe to Newsletter</h4><p class="footer-module-scss-module__BKh3Zq__subscribeDesc">Get Monthly insights from founders around the globe. No spam promise.</p><form class="footer-module-scss-module__BKh3Zq__subscribeForm"><div class="footer-module-scss-module__BKh3Zq__inputWrap"><input type="email" placeholder="Enter your Email" class="footer-module-scss-module__BKh3Zq__emailInput" required="" value=""/><button type="submit" class="footer-module-scss-module__BKh3Zq__submitBtn">Submit</button></div><label class="footer-module-scss-module__BKh3Zq__checkboxLabel"><input type="checkbox" class="footer-module-scss-module__BKh3Zq__checkbox"/><span></span><span class="footer-module-scss-module__BKh3Zq__checkboxText">I agree to the <a style="color:#C5ED51;text-decoration:underline" href="/privacy-policy">Privacy Policy</a></span></label></form></div></div><div class="footer-module-scss-module__BKh3Zq__divider"></div><div class="footer-module-scss-module__BKh3Zq__legalSection"><div class="footer-module-scss-module__BKh3Zq__legalBlock"><span class="footer-module-scss-module__BKh3Zq__legalHeading">Legal Notice:</span><p class="footer-module-scss-module__BKh3Zq__legalText">Fxlyf is incorporated under the laws of [Jurisdiction] with the registration number listed above. Company details and legal documentation are available upon request.</p></div><div class="footer-module-scss-module__BKh3Zq__legalBlock"><span class="footer-module-scss-module__BKh3Zq__legalHeading">Risk Warning:</span><p class="footer-module-scss-module__BKh3Zq__legalText">Trading Forex, CFDs, and other leveraged financial instruments involves a high level of risk and may not be suitable for all investors. You may lose more than your initial investment. Before engaging in trading activities, ensure you fully understand the risks involved and consider your financial situation and risk tolerance.</p></div><div class="footer-module-scss-module__BKh3Zq__legalBlock"><span class="footer-module-scss-module__BKh3Zq__legalHeading">Legal Disclaimer:</span><p class="footer-module-scss-module__BKh3Zq__legalText">The information provided on this website is for general informational purposes only and does not constitute financial, investment, or legal advice. Fxlyf does not guarantee the accuracy, completeness, or timeliness of the information provided and shall not be held liable for any losses arising from reliance on this content. Please review our Terms &amp; Conditions and Risk Disclosure before using our services.</p></div><div class="footer-module-scss-module__BKh3Zq__legalBlock"><span class="footer-module-scss-module__BKh3Zq__legalHeading">Restricted Jurisdictions:</span><p class="footer-module-scss-module__BKh3Zq__legalText">Fxlyf does not offer services to residents or citizens of certain jurisdictions due to local laws and regulatory restrictions. These may include, but are not limited to, the United States, sanctioned countries, and other restricted regions. Users are responsible for ensuring compliance with local regulations before opening an account.</p></div></div><div class="footer-module-scss-module__BKh3Zq__bottomBar"><p>© <!-- -->2026<!-- --> Fxlyf. All rights reserved.</p></div></div></footer><script src="/_next/static/immutable/chunks/17tuxysuvqwd2.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[17487,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\"]\n3:I[97355,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\"]\n4:I[39756,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\"]\n5:I[37457,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\"]\n6:I[29549,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\"]\n7:I[39454,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\",\"/_next/static/immutable/chunks/3xha0qt8ka4tb.js\"],\"default\"]\n8:I[97367,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"OutletBoundary\"]\n9:\"$Sreact.suspense\"\nc:I[97367,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"ViewportBoundary\"]\ne:I[97367,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"MetadataBoundary\"]\n10:I[68027,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"default\",1]\n:HL[\"/_next/static/immutable/chunks/3ohle1ivxpn23.css\",\"style\"]\n:HL[\"/_next/static/immutable/chunks/09c671tochn35.css\",\"style\"]\n:HL[\"/_next/static/immutable/media/2accfd223eb11211-s.p.221lx_bummhmn.woff2\",\"font\",{\"crossOrigin\":\"\",\"type\":\"font/woff2\"}]\n:HL[\"/_next/static/immutable/chunks/0ics4zgp0w-ti.css\",\"style\"]\nb:X\n0:{\"P\":null,\"c\":[\"\",\"risk-disclosure\"],\"q\":\"\",\"i\":false,\"f\":[[[\"\",{\"children\":[\"risk-disclosure\",{\"children\":[\"__PAGE__\",{},\"$undefined\",\"$undefined\",4608]},\"$undefined\",\"$undefined\",4608]},\"$undefined\",\"$undefined\",4624],[[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/immutable/chunks/3ohle1ivxpn23.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"1\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/immutable/chunks/09c671tochn35.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-1\",{\"src\":\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"async\":true,\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-2\",{\"src\":\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"className\":\"stardos_stencil_6749052a-module__3_c_ka__variable\",\"children\":[\"$\",\"body\",null,{\"children\":[[\"$\",\"$L2\",null,{}],[\"$\",\"$L3\",null,{}],[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}],[\"$\",\"$L6\",null,{}]]}]}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$L4\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$L5\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}],{\"children\":[[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"$L7\",null,{}],[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/immutable/chunks/0ics4zgp0w-ti.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"script\",\"script-0\",{\"src\":\"/_next/static/immutable/chunks/3xha0qt8ka4tb.js\",\"async\":true,\"nonce\":\"$undefined\"}]],[\"$\",\"$L8\",null,{\"children\":[\"$\",\"$9\",null,{\"name\":\"Next.MetadataOutlet\",\"children\":\"$@a\"}]}]]}],{},null,false,null]},null,false,\"$b\"]},null,false,null],[\"$\",\"$1\",\"h\",{\"children\":[null,[\"$\",\"$Lc\",null,{\"children\":\"$Ld\"}],[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$Le\",null,{\"children\":[\"$\",\"$9\",null,{\"name\":\"Next.Metadata\",\"children\":\"$Lf\"}]}]}],[\"$\",\"meta\",null,{\"name\":\"next-size-adjust\",\"content\":\"\"}]]}],false]],\"m\":\"$undefined\",\"G\":[\"$10\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/immutable/chunks/3ohle1ivxpn23.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"1\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/immutable/chunks/09c671tochn35.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]]],\"S\":true,\"h\":null,\"r\":\"$undefined\",\"s\":\"$undefined\",\"a\":\"$undefined\",\"l\":\"$undefined\",\"p\":\"$undefined\",\"d\":\"$undefined\",\"b\":\"DBvd7_QweuSvIsumIUwMD\"}\nb:C\nd:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1, maximum-scale=5\"}]]\n11:I[27201,[\"/_next/static/immutable/chunks/1tf2pn9278k7y.js\",\"/_next/static/immutable/chunks/3tw-olohn1e4x.js\",\"/_next/static/immutable/chunks/0nkfclgm3tqj7-rc2.js\"],\"IconMark\"]\na:null\nf:[[\"$\",\"title\",\"0\",{\"children\":\"Risk Disclosure | Margin FX \u0026 CFD Trading Warning | Fxlyf\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Review the comprehensive Risk Disclosure Policy for Margin FX and CFD trading with Fxlyf. Learn about leverage risks, market volatility, and OTC derivative protections.\"}],[\"$\",\"link\",\"2\",{\"rel\":\"shortcut icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"link\",\"3\",{\"rel\":\"icon\",\"href\":\"/favicon.ico?favicon.3fpu2ql9ns1a0.ico\",\"sizes\":\"256x256\",\"type\":\"image/x-icon\"}],[\"$\",\"link\",\"4\",{\"rel\":\"icon\",\"href\":\"/favicon.svg\",\"type\":\"image/svg+xml\"}],[\"$\",\"link\",\"5\",{\"rel\":\"apple-touch-icon\",\"href\":\"/favicon.svg\"}],[\"$\",\"$L11\",\"6\",{}]]\n"])</script></body></html>

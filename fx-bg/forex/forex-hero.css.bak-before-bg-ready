@@ -1,0 +1,63 @@
+/* ===== Forex page hero background: the owner's world-map artwork (fxlyf-forex-background.zip, 2026-11-24) =====
+   Pictures (2026-11-25): cut from a real 8K master by fxlyf-next-source/scripts/build-forex-background.mjs:
+   forex-bg-1920 / -3840 / -7680 (.avif + .webp) and the phone slices forex-bg-portrait(-narrow).avif. Each screen
+   gets one of them by the same media queries as forex-hero.js and the rebuild (FOREX_TIERS in
+   fxlyf-next-source/lib/fx-bg/forex-canvas.ts): only screens over ~3600 device px wide load the 8K file.
+   1) section::before paints the still picture at once (no script needed, no blank first frame);
+   2) forex-hero.js adds the animated layer on top after React has hydrated: the same picture + ONE canvas drawn by
+      forex-canvas.js (GENERATED from the rebuild): route comets, beacons, twinkles, data streams, city links, the
+      candle light wave, a live candle with its price line, currency tags, floating currency symbols, dust and the
+      slow drift. The earlier SVG layer (~200 CSS animations) held Edge at ~30 fps and was replaced.
+   "html" + !important: outranks the "flatten page surfaces" rule in fxlyf-perf.css. */
+html .forexBanner-module-scss-module__IBHMtW__forexsection { isolation: isolate; background-color: #050706; }
+/* the artwork reaches the bottom of the screen on tall windows (owner: no black band under the hero); content stays put */
+html .forexBanner-module-scss-module__IBHMtW__forexsection { min-height: 100vh; min-height: 100svh; }
+html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), url(/fx-bg/forex/forex-bg-1920.webp) 100% 50% / cover no-repeat, #050706 !important;
+  background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), image-set(url(/fx-bg/forex/forex-bg-1920.avif) type("image/avif"), url(/fx-bg/forex/forex-bg-1920.webp) type("image/webp")) 100% 50% / cover no-repeat, #050706 !important;
+}
+@media (min-width: 2001px), (min-resolution: 1.5dppx) {
+  html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+    background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), image-set(url(/fx-bg/forex/forex-bg-3840.avif) type("image/avif"), url(/fx-bg/forex/forex-bg-3840.webp) type("image/webp")) 100% 50% / cover no-repeat, #050706 !important;
+  }
+}
+@media (min-width: 3600px), (min-width: 1800px) and (min-resolution: 2dppx), (min-width: 2400px) and (min-resolution: 1.5dppx) {
+  html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+    background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), image-set(url(/fx-bg/forex/forex-bg-7680.avif) type("image/avif"), url(/fx-bg/forex/forex-bg-7680.webp) type("image/webp")) 100% 50% / cover no-repeat, #050706 !important;
+  }
+}
+@media (max-width: 540px) {
+  html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+    background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), image-set(url(/fx-bg/forex/forex-bg-portrait.avif) type("image/avif"), url(/fx-bg/forex/forex-bg-1920.webp) type("image/webp")) 100% 50% / cover no-repeat, #050706 !important;
+  }
+}
+@media (max-width: 430px) {
+  html .forexBanner-module-scss-module__IBHMtW__forexsection::before {
+    background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), image-set(url(/fx-bg/forex/forex-bg-portrait-narrow.avif) type("image/avif"), url(/fx-bg/forex/forex-bg-1920.webp) type("image/webp")) 100% 50% / cover no-repeat, #050706 !important;
+  }
+}
+/* the artwork carries its own candle chart: the live floor chart would draw a second one over it */
+html .forexBanner-module-scss-module__IBHMtW__forexsection > .fx-bg { display: none !important; }
+
+/* z-index -1 inside the isolated section: below all hero content */
+.fxf { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+/* exactly the hero's box; no pointer parallax: the background does not follow the mouse (owner, 2026-11-25) */
+.fxf__media { position: absolute; inset: 0; transform-origin: 72% 46%; will-change: transform; }
+.fxf__img, .fxf__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fxf__img { object-fit: cover; object-position: 100% 50%; }
+/* breathing glow where the map is brightest (one composited layer: opacity only) */
+.fxf__glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .55;
+  background: radial-gradient(32% 40% at 77% 60%, rgba(170, 230, 60, .28), rgba(60, 150, 60, .1) 50%, transparent 72%),
+              radial-gradient(24% 30% at 96% 12%, rgba(40, 200, 150, .16), transparent 70%); will-change: opacity; }
+/* a thin soft bottom edge; on narrow screens the map sits behind the text: keep the text column calm */
+.fxf__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%); }
+@media (max-width: 1024px) { .fxf__shade { background: linear-gradient(180deg, transparent 97%, rgba(0, 0, 0, .7) 100%), linear-gradient(90deg, rgba(2, 5, 4, .72), rgba(2, 5, 4, .18)); } }
+@media (prefers-reduced-motion: no-preference) {
+  /* the added glow fades in over the identical still picture instead of appearing at once */
+  .fxf { animation: fxf-in 1.2s ease-out both; }
+  .fxf__glow { animation: fxf-breathe 9s ease-in-out infinite alternate; }
+}
+@keyframes fxf-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fxf-breathe { from { opacity: .35; } to { opacity: .8; } }
+@media print { .fxf, html .forexBanner-module-scss-module__IBHMtW__forexsection::before { display: none !important; } }

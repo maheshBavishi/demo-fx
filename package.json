@@ -1,49 +1,18 @@
 {
-  "name": "fxlyf-next-source",
-  "version": "0.1.0",
+  "name": "hashgraphvc-local-mirror",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "import:capture": "node scripts/import-capture.mjs",
-    "extract:data": "node scripts/extract-data.mjs",
-    "visual:compare": "node scripts/visual-compare.mjs",
-    "build:original": "node scripts/build-mode.mjs original",
-    "build:review": "node scripts/build-mode.mjs review",
-    "start:review": "node scripts/build-mode.mjs review --start",
-    "scan:content": "node scripts/content-scan.mjs",
-    "check:links": "node scripts/check-links.mjs",
-    "check:staging": "node scripts/staging-check.mjs",
-    "claims:matrix": "node scripts/claims-matrix.mjs",
-    "check:staging-cli": "node scripts/staging-check-cli.mjs",
-    "check:public": "node scripts/check-public-output.mjs --build .next"
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "verify": "node verify-local.mjs",
+    "release": "node build-release.mjs --out ../fxlyf-public && node release-check.mjs ../fxlyf-public",
+    "release:scene": "node build-release.mjs --out ../fxlyf-public-scene --with-scene && node release-check.mjs ../fxlyf-public-scene --allow-scene",
+    "release:check": "node release-check.mjs ../fxlyf-public",
+    "preview": "node preview.mjs ../fxlyf-public"
   },
   "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@types/node": "^22.20.5",
-    "@types/pngjs": "^6.0.5",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "parse5": "^8.1.1",
-    "pixelmatch": "^8.0.0",
-    "pngjs": "^7.0.0",
-    "typescript": "^5",
-    "vitest": "^5.1.1"
-  },
-  "engines": {
-    "node": "22.x"
+    "three": "0.187.0"
   }
 }

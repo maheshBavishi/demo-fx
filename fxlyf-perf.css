@@ -1,0 +1,1087 @@
+/* FXLYF smoothness overrides (loaded after the site CSS).
+   The decorative glows are already soft, see-through radial gradients; the extra large
+   blur filter on top of them was barely visible but made scrolling stutter. */
+.companyHero-module-scss-module__I514Ca__companyHero .companyHero-module-scss-module__I514Ca__glowCenter,
+.companyHero-module-scss-module__I514Ca__companyHero .companyHero-module-scss-module__I514Ca__glowRight,
+.companyHero-module-scss-module__I514Ca__companyHero .companyHero-module-scss-module__I514Ca__contentAlignment .companyHero-module-scss-module__I514Ca__imgCol .companyHero-module-scss-module__I514Ca__ambientBackdrop,
+.contactHero-module-scss-module__kCjsEG__contactHero .contactHero-module-scss-module__kCjsEG__glowLeft,
+.contactHero-module-scss-module__kCjsEG__contactHero .contactHero-module-scss-module__kCjsEG__glowRight,
+.otherWays-module-scss-module__gE2xGG__otherWays .otherWays-module-scss-module__gE2xGG__glowAmbient,
+.visionSection-module-scss-module__lWQaNW__visionSection .visionSection-module-scss-module__lWQaNW__glowAmbient,
+.howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__glowAmbient,
+.howitWorks-module-scss-module__XH234a__howitWorks .howitWorks-module-scss-module__XH234a__rightCol .howitWorks-module-scss-module__XH234a__visualBackdrop,
+.accountTypeBanner-module-scss-module__C_a4yW__accountTypeBanner .accountTypeBanner-module-scss-module__C_a4yW__ambientGlowLeft,
+.accountTypeBanner-module-scss-module__C_a4yW__accountTypeBanner .accountTypeBanner-module-scss-module__C_a4yW__ambientGlowRight,
+.accountTypeBanner-module-scss-module__C_a4yW__accountTypeBanner .accountTypeBanner-module-scss-module__C_a4yW__imgCol .accountTypeBanner-module-scss-module__C_a4yW__ambientBackdrop,
+.visionSection-module-scss-module__aOUdmG__visionSection .visionSection-module-scss-module__aOUdmG__glowAmbient,
+.visionSection-module-scss-module__vdegZq__visionSection .visionSection-module-scss-module__vdegZq__glowAmbient,
+.flexibleFunding-module-scss-module__dnLEBq__flexibleFunding .flexibleFunding-module-scss-module__dnLEBq__glowAmbient,
+.herobanner-module-scss-module__Xvyr4a__herobanner .herobanner-module-scss-module__Xvyr4a__glowAura,
+.herobanner-module-scss-module__Xvyr4a__herobanner .herobanner-module-scss-module__Xvyr4a__contentAlignment .herobanner-module-scss-module__Xvyr4a__animationWrapper .herobanner-module-scss-module__Xvyr4a__canvasContainer:before,
+.faq-module-scss-module__1W_2uq__faqSection .faq-module-scss-module__1W_2uq__supportCard .faq-module-scss-module__1W_2uq__supportGlow,
+.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__glowCenter,
+.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__glowLeft,
+.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__glowRight,
+.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__stageBackdrop,
+.riskDisclosure-module-scss-module__z9xwrq__riskDisclosure .riskDisclosure-module-scss-module__z9xwrq__glowAmbient,
+.visionSection-module-scss-module__MokoFa__visionSection .visionSection-module-scss-module__MokoFa__glowAmbient,
+.accountTypePlan-module-scss-module__g6XTWq__accountTypePlan .accountTypePlan-module-scss-module__g6XTWq__glowAmbient,
+.visionSection-module-scss-module__oxTX0G__visionSection .visionSection-module-scss-module__oxTX0G__glowAmbient,
+.rebateStructure-module-scss-module__WC4MQa__rebateStructure .rebateStructure-module-scss-module__WC4MQa__glowAmbient,
+.restrictedCountries-module-scss-module__gaRSlG__restrictedCountries .restrictedCountries-module-scss-module__gaRSlG__glowAmbient,
+.visionSection-module-scss-module__q2bNRq__visionSection .visionSection-module-scss-module__q2bNRq__glowAmbient,
+.newsletter-module-scss-module__t-5HeG__newsletter .newsletter-module-scss-module__t-5HeG__glowAmbient,
+.stepsToAutomated-module-scss-module__RdRPFq__stepsSection .stepsToAutomated-module-scss-module__RdRPFq__glowRight,
+.stepsToAutomated-module-scss-module__RdRPFq__stepsSection .stepsToAutomated-module-scss-module__RdRPFq__glowLeft,
+.visionSection-module-scss-module__egikMW__visionSection .visionSection-module-scss-module__egikMW__glowAmbient,
+.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection .marketHeroBanner-module-scss-module__3M-mGG__glowCenter,
+.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection .marketHeroBanner-module-scss-module__3M-mGG__glowRight,
+.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection .marketHeroBanner-module-scss-module__3M-mGG__contentAlignment .marketHeroBanner-module-scss-module__3M-mGG__imgCol .marketHeroBanner-module-scss-module__3M-mGG__ambientBackdrop,
+.blogList-module-scss-module__SJJH5G__blogSection .blogList-module-scss-module__SJJH5G__glowAmbient,
+.marketOverview-module-scss-module__7Ui-Ha__marketOverview .marketOverview-module-scss-module__7Ui-Ha__marqueeContainer .marketOverview-module-scss-module__7Ui-Ha__card .marketOverview-module-scss-module__7Ui-Ha__cardImageWrapper .marketOverview-module-scss-module__7Ui-Ha__imageSpotlight,
+.clientAgreement-module-scss-module__iGJMRq__clientAgreement .clientAgreement-module-scss-module__iGJMRq__glowAmbient,
+.visionSection-module-scss-module__g3vb9W__visionSection .visionSection-module-scss-module__g3vb9W__glowAmbient,
+.regulatoryStatement-module-scss-module__jnvHYW__regulatoryStatement .regulatoryStatement-module-scss-module__jnvHYW__ambientGlow,
+.oneEcosystem-module-scss-module__syoePG__oneEcosystem .oneEcosystem-module-scss-module__syoePG__glowTop,
+.kycPolicy-module-scss-module__hxNbZq__kycPolicy .kycPolicy-module-scss-module__hxNbZq__glowAmbient,
+.visionSection-module-scss-module__jWnBfq__visionSection .visionSection-module-scss-module__jWnBfq__glowAmbient,
+.termsOfService-module-scss-module__CGLqeq__glowTop,
+.termsOfService-module-scss-module__CGLqeq__glowLeft,
+.termsOfService-module-scss-module__CGLqeq__glowRight,
+.refundPolicy-module-scss-module__O8hwZq__glowTop,
+.refundPolicy-module-scss-module__O8hwZq__glowLeft,
+.refundPolicy-module-scss-module__O8hwZq__glowRight,
+.threePillars-module-scss-module__UtQOfq__threePillars .threePillars-module-scss-module__UtQOfq__glowAmbient,
+.howToStart-module-scss-module__6WyHlq__cardSection .howToStart-module-scss-module__6WyHlq__glowAmbient,
+.howToStart-module-scss-module__6WyHlq__cardSection .howToStart-module-scss-module__6WyHlq__mainBox .howToStart-module-scss-module__6WyHlq__ambientBackdrop,
+.whyYumePrime-module-scss-module__MV_Sga__whyYumePrime .whyYumePrime-module-scss-module__MV_Sga__glowAmbient,
+.forexBanner-module-scss-module__IBHMtW__forexsection .forexBanner-module-scss-module__IBHMtW__glowCenter,
+.forexBanner-module-scss-module__IBHMtW__forexsection .forexBanner-module-scss-module__IBHMtW__glowRight,
+.forexBanner-module-scss-module__IBHMtW__forexsection .forexBanner-module-scss-module__IBHMtW__contentAlignment .forexBanner-module-scss-module__IBHMtW__imgCol .forexBanner-module-scss-module__IBHMtW__ambientBackdrop,
+.instrumentsPricing-module-scss-module__OqsPhW__instrumentsPricing .instrumentsPricing-module-scss-module__OqsPhW__glowAmbient,
+.poweredTrading-module-scss-module__WFhPBa__poweredTrading .poweredTrading-module-scss-module__WFhPBa__glowCenter,
+.ourStory-module-scss-module__k2z1ZW__ourStory .ourStory-module-scss-module__k2z1ZW__glowAmbient,
+.contentSection-module-scss-module__vHfrvG__contentSection .contentSection-module-scss-module__vHfrvG__glowAmbient,
+.ourValues-module-scss-module__mqaf1G__ourValues .ourValues-module-scss-module__mqaf1G__glowAmbient,
+.visionSection-module-scss-module__iPqSca__visionSection .visionSection-module-scss-module__iPqSca__glowAmbient,
+.bestPlatforms-module-scss-module__PC7Dfa__bestPlatforms .bestPlatforms-module-scss-module__PC7Dfa__glowAmbient,
+.eightPowerful-module-scss-module__GCXVia__eightPowerful .eightPowerful-module-scss-module__GCXVia__ambientGlowCenter,
+.eightPowerful-module-scss-module__GCXVia__eightPowerful .eightPowerful-module-scss-module__GCXVia__ambientGlowSideLeft,
+.eightPowerful-module-scss-module__GCXVia__eightPowerful .eightPowerful-module-scss-module__GCXVia__ambientGlowSideRight,
+.visionSection-module-scss-module__KAKqjq__visionSection .visionSection-module-scss-module__KAKqjq__glowAmbient,
+.whatIsTrading-module-scss-module__-mInea__whatIsTrading .whatIsTrading-module-scss-module__-mInea__glowLeft,
+.whyPartner-module-scss-module__r67JFW__whyPartner .whyPartner-module-scss-module__r67JFW__glowAmbient,
+.whyTradeForex-module-scss-module__1r9vZq__commonCardSection .whyTradeForex-module-scss-module__1r9vZq__glowAmbient,
+.blogDetails-module-scss-module__08ZTaW__detailsBody .blogDetails-module-scss-module__08ZTaW__glowAmbient,
+.blogDetails-module-scss-module__08ZTaW__insights .blogDetails-module-scss-module__08ZTaW__glowAmbient,
+.whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__glowLeft,
+.whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__glowRight,
+.fullComparison-module-scss-module__VgV4Tq__fullComparison .fullComparison-module-scss-module__VgV4Tq__ambientGlowTop,
+.privacyPolicy-module-scss-module__344_pq__privacyPolicy .privacyPolicy-module-scss-module__344_pq__glowAmbient,
+.visionSection-module-scss-module__DVYU1G__visionSection .visionSection-module-scss-module__DVYU1G__glowAmbient,
+.howToStart-module-scss-module__IKLvZW__cardSection .howToStart-module-scss-module__IKLvZW__glowAmbient,
+.howToStart-module-scss-module__IKLvZW__cardSection .howToStart-module-scss-module__IKLvZW__mainBox .howToStart-module-scss-module__IKLvZW__ambientBackdrop,
+.blogHero-module-scss-module__TTXdiG__imageWrapper .blogHero-module-scss-module__TTXdiG__ambientGlow,
+.blogDetails-module-scss-module__08ZTaW__detailsHero:before,
+.blogDetails-module-scss-module__08ZTaW__bannerWrapper .blogDetails-module-scss-module__08ZTaW__ambientGlow{filter:none!important}
+/* header after scrolling is 95% opaque, so the blur behind it cannot be seen: skip it */
+.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__scrolled .header-module-scss-module__ME5lHG__headerAlignment,.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__darkCapsule .header-module-scss-module__ME5lHG__headerAlignment,.whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__card,.howToStart-module-scss-module__IKLvZW__cardSection .howToStart-module-scss-module__IKLvZW__stepGrid .howToStart-module-scss-module__IKLvZW__stepItem,.howToStart-module-scss-module__6WyHlq__cardSection .howToStart-module-scss-module__6WyHlq__stepGrid .howToStart-module-scss-module__6WyHlq__stepItem,.whyTradeForex-module-scss-module__1r9vZq__commonCardSection .whyTradeForex-module-scss-module__1r9vZq__grid .whyTradeForex-module-scss-module__1r9vZq__cardItem,.bestPlatforms-module-scss-module__PC7Dfa__bestPlatforms .bestPlatforms-module-scss-module__PC7Dfa__checklistCol .bestPlatforms-module-scss-module__PC7Dfa__checkItem,.faq-module-scss-module__1W_2uq__faqSection .faq-module-scss-module__1W_2uq__accordionItem,.faq-module-scss-module__1W_2uq__faqSection .faq-module-scss-module__1W_2uq__supportCard,.contactHero-module-scss-module__kCjsEG__contactHero .contactHero-module-scss-module__kCjsEG__grid .contactHero-module-scss-module__kCjsEG__form,.header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__dropdownWrapper .header-module-scss-module__ME5lHG__dropdownCard{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:1024px){.header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__headerAlignment{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(5,8,14,.74)}.header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__mobileBackdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(0,0,0,.74)}.header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__mobileDrawer{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#080d17f7}}
+/* people who ask their system for less motion get a calm page */
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* home hero stats ($2.8T+ / 180+ / 15M+ / 0.0 pips): the space for the final number is reserved,
+   so the count-up never pushes the other items or dividers sideways */
+.fx-count{position:relative;display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-count-final{visibility:hidden}
+.fx-count-live{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* FXLYF home hero — the original F logo.
+   The live 3D F (/fx-scene/, trimmed to load only the F) loads into this 16:9 box as soon as
+   the page starts and fades in the moment it is ready.
+   mix-blend-mode:screen makes the scene's pure black see-through, so only the glowing F shows. */
+.fx-flayer {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  mix-blend-mode: screen; container-type: size;
+  /* F height, and the F centre = middle of the hero's empty right column (desktop) */
+  --fh: min(46cqh, 30cqw);
+  /* F size multiplier: 1 = original size, 1.45 = 45% bigger */
+  --f-scale: 1.14;
+  --cx: calc((100cqw - min(100cqw - 144px, 1600px)) / 2 + min(100cqw - 144px, 1600px) - (min(100cqw - 144px, 1600px) - 40px) * 0.2375);
+  --cy: calc(50cqh + 20px);
+  /* lift the F above its slot centre (the F script sets --cx/--cy/--fh inline, so nudge it here):
+     its tip floats just above the hero's lime wave instead of touching it */
+  --f-lift: 5.5cqh;
+}
+@media (max-width: 1024px) {
+  /* one-column hero: the F sits in the space under the stats */
+  .fx-flayer { --fh: min(300px, 62cqw); --cx: 50cqw; --cy: calc(100cqh - 250px); --f-lift: 0px; }
+}
+/* the captured frame is 16:9 with the F centred at 69.3% / 44.9% and 56% of the frame tall */
+.fx-fstage {
+  position: absolute; aspect-ratio: 16 / 9;
+  height: calc(var(--fh) * var(--f-scale) / 0.56);
+  left: calc(var(--cx) - var(--fh) * var(--f-scale) / 0.56 * 1.7778 * 0.693);
+  top: calc(var(--cy) - var(--f-lift, 0px) - var(--fh) * var(--f-scale) / 0.56 * 0.449);
+  -webkit-mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%);
+}
+/* the F's glow must not end in a hard line where its stage starts inside the hero (one-column layouts):
+   fade the top 14% of the stage; the F itself starts at ~15% of the stage, so it is not affected */
+.fx-fstage {
+  -webkit-mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%);
+  mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.fx-fstage > iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; display: block; background: transparent;
+}
+/* 2026-11-30: .001 not 0 - Edge throttles a cross-origin iframe at opacity 0 to ~1 fps, which held the F back ~3 s */
+.fx-fstage > iframe { opacity: .001; transition: opacity .3s ease; }
+.fx-flayer.is-live .fx-fstage > iframe { opacity: 1; }
+.fx-flayer.is-paused .fx-fstage > iframe { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-fstage > iframe {
+    visibility: hidden;
+  }
+}
+
+/* ===== FXLYF: hero content visible from the first paint (generated by herocss.py) =====
+   The page HTML hides the hero (opacity:0) until all JavaScript has loaded and the entrance
+   animation runs - ~1.4 s on a fast PC, 7-10 s on a slow phone. These rules show the same
+   entrance from the very first paint instead: !important outranks the script animation, and
+   @starting-style + transition plays the original fade/slide/scale/blur entrance. */
+.accountTypeBanner-module-scss-module__C_a4yW__badge{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms,filter .6s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.blogDetails-module-scss-module__08ZTaW__backLinkWrap{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.blogHero-module-scss-module__TTXdiG__pillBadge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.clientAgreement-module-scss-module__iGJMRq__header{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.companyHero-module-scss-module__I514Ca__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.contactHero-module-scss-module__kCjsEG__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.forexBanner-module-scss-module__IBHMtW__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.herobanner-module-scss-module__Xvyr4a__overlay{opacity:1!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+
+.introducingHero-module-scss-module__DQ8N8G__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.kycPolicy-module-scss-module__hxNbZq__header{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.privacyPolicy-module-scss-module__344_pq__header{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.restrictedCountries-module-scss-module__gaRSlG__header{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.riskDisclosure-module-scss-module__z9xwrq__header{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.termsOfService-module-scss-module__CGLqeq__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.refundPolicy-module-scss-module__O8hwZq__badge{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms,filter .6s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.blogDetails-module-scss-module__08ZTaW__metaInfo{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.blogHero-module-scss-module__TTXdiG__title{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.clientAgreement-module-scss-module__iGJMRq__noticeBox{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.companyHero-module-scss-module__I514Ca__textContent > h1{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.contactHero-module-scss-module__kCjsEG__text > h2{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.forexBanner-module-scss-module__IBHMtW__textContent > h1{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.herobanner-module-scss-module__Xvyr4a__headline{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.introducingHero-module-scss-module__DQ8N8G__heroInner > h1{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.kycPolicy-module-scss-module__hxNbZq__noticeBox{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__textContent > h1{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.privacyPolicy-module-scss-module__344_pq__noticeBox{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.restrictedCountries-module-scss-module__gaRSlG__noticeBox{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.riskDisclosure-module-scss-module__z9xwrq__noticeBox{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.termsOfService-module-scss-module__CGLqeq__title{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.refundPolicy-module-scss-module__O8hwZq__title{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 60ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms,filter .6s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.blogDetails-module-scss-module__08ZTaW__title{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.blogHero-module-scss-module__TTXdiG__description{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.companyHero-module-scss-module__I514Ca__textContent > p{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.contactHero-module-scss-module__kCjsEG__text > p{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.forexBanner-module-scss-module__IBHMtW__textContent > p{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.herobanner-module-scss-module__Xvyr4a__subtext{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.introducingHero-module-scss-module__DQ8N8G__heroInner > p{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__textContent > p{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.termsOfService-module-scss-module__CGLqeq__description{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.refundPolicy-module-scss-module__O8hwZq__description{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 120ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__btnRow{opacity:1!important;transform:none!important;filter:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms,filter .6s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.blogDetails-module-scss-module__08ZTaW__bannerWrapper{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+
+.blogHero-module-scss-module__TTXdiG__imageWrapper{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+
+.companyHero-module-scss-module__I514Ca__buttonAlignment{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.contactHero-module-scss-module__kCjsEG__statsStrip{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.forexBanner-module-scss-module__IBHMtW__buttonAlignment{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.herobanner-module-scss-module__Xvyr4a__btnAlignment{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.introducingHero-module-scss-module__DQ8N8G__buttonCenter{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.termsOfService-module-scss-module__CGLqeq__metaToolbar{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.refundPolicy-module-scss-module__O8hwZq__metaToolbar{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 180ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__imgCol{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+
+.companyHero-module-scss-module__I514Ca__statsRow{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.contactHero-module-scss-module__kCjsEG__form{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.forexBanner-module-scss-module__IBHMtW__statsRow{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.herobanner-module-scss-module__Xvyr4a__statsRow{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.introducingHero-module-scss-module__DQ8N8G__visualStage{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+
+.marketHeroBanner-module-scss-module__3M-mGG__statsRow{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.termsOfService-module-scss-module__CGLqeq__heroVisual{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.refundPolicy-module-scss-module__O8hwZq__heroVisual{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 240ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+
+.companyHero-module-scss-module__I514Ca__imgCol{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 300ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+
+.forexBanner-module-scss-module__IBHMtW__imgCol{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 300ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+
+.herobanner-module-scss-module__Xvyr4a__animationWrapper{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 300ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+
+.marketHeroBanner-module-scss-module__3M-mGG__imgCol{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.25,.46,.45,.94) 300ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+
+/* ===== end hero first-paint ===== */
+
+/* ===== FXLYF: reserve image space before the image arrives (no layout shift) =====
+   These images have no width/height in the page, so until each file arrives the browser gives it
+   no height and the content around it jumps when it loads. "aspect-ratio: auto W / H" is exactly what
+   width/height attributes would do: the box is reserved from the file's real proportions, and once
+   the image has loaded its own proportions are used again - the finished layout is unchanged. */
+img[src$="/logo/logo.svg"]{aspect-ratio:auto 1627/345}
+img[src$="/forex_3d_transparent.png"],img[src$="/crypto_3d_transparent.png"],img[src$="/stock_3d_transparent.png"],
+img[src$="/execution-coin.png"],img[src$="/hero-phoenix-3d-transparent.png"]{aspect-ratio:auto 1/1}
+img[src$="/commodities-img.png"]{aspect-ratio:auto 1254/1254}
+img[src$="/indices_3d_transparent.png"]{aspect-ratio:auto 1536/1024}
+img[src$="/metals-img.png"]{aspect-ratio:auto 1728/1026}
+img[src$="/company/story-vec.png"]{aspect-ratio:auto 1376/768}
+img[src$="/company/Longevity.png"],img[src$="/company/Precision.png"],img[src$="/company/Security.png"],img[src$="/company/Transparency.png"]{aspect-ratio:auto 1200/896}
+img[src$="/introducingBroker/Instant.png"]{aspect-ratio:auto 420/374}
+img[src$="/introducingBroker/Rebate-banner.png"]{aspect-ratio:auto 754/618}
+img[src$="/introducingBroker/Sharing.png"]{aspect-ratio:auto 437/376}
+img[src$="/introducingBroker/dashboard.png"]{aspect-ratio:auto 1400/856}
+img[src$="/introducingBroker/machine.png"]{aspect-ratio:auto 452/421}
+img[src$="/introducingBroker/materials.png"]{aspect-ratio:auto 641/339}
+img[src$="/introducingBroker/rewards.png"]{aspect-ratio:auto 720/679}
+img[src$="/introducingBroker/referred.png"]{aspect-ratio:auto 430/341}
+img[src$="/introducingBroker/Dedicated.png"]{aspect-ratio:auto 457/447}
+/* Introducing Broker hero: the banner's wrapper takes its width from the image, so before the image
+   arrives it is 0 wide. Give it the width the loaded image gives it (the image's max-width at each
+   existing breakpoint, or the space available if that is less). */
+.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper{width:min(660px,100%)}
+@media (max-width:1200px){.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper{width:min(580px,100%)}}
+@media (max-width:1024px){.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper{width:min(500px,100%)}}
+@media (max-width:768px){.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper{width:min(420px,100%)}}
+@media (max-width:568px){.introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__visualStage .introducingHero-module-scss-module__DQ8N8G__centerImageWrapper{width:min(290px,100%)}}
+/* Terms hero: same as above - the image takes its width from the file, so before it arrives it has no
+   size. Loaded, it is as wide as its container (max 440 px) or 380 px x 1200/896 = 509 px, whichever is
+   smaller, keeping its proportions. */
+img[src$="/company/Security-transparent.png"]{aspect-ratio:auto 1200/896;width:min(100%,509px)}
+/* ===== end reserve image space ===== */
+
+/* Flatten page surfaces - narrowed 2026-11-30 (owner: "animation problem" in the Three Steps section, which was pure black
+   without its #080808 surface and soft lime glows). Only the sections whose look comes from a moving WebGL background
+   or the owner's hero artwork stay flat; every other section has its original background, ::before/::after and glows
+   again (the glows keep filter:none from the list above: soft radial gradients without the costly blur).
+   Previous version: backup-before-phone-stops/fxlyf-perf.css.before-surfaces. The Terms reading panel keeps its light surface. */
+body {
+  background: #000 !important;
+}
+
+:is([class$="__herobanner"], [class*="__herobanner "], [class$="__marketHeroSection"], [class*="__marketHeroSection "], [class$="__forexsection"], [class*="__forexsection "], [class$="__accountTypeBanner"], [class*="__accountTypeBanner "], [class$="__companyHero"], [class*="__companyHero "], [class$="__contactHero"], [class*="__contactHero "], [class$="__introducingHero"], [class*="__introducingHero "], [class$="__blogBanner"], [class*="__blogBanner "], [class$="__blogSection"], [class*="__blogSection "], [class$="__detailsHero"], [class*="__detailsHero "], [class$="__detailsBody"], [class*="__detailsBody "], [class$="__heroSection"], [class*="__heroSection "], [class$="__privacyPolicy"], [class*="__privacyPolicy "], [class$="__kycPolicy"], [class*="__kycPolicy "], [class$="__riskDisclosure"], [class*="__riskDisclosure "], [class$="__restrictedCountries"], [class*="__restrictedCountries "], [class$="__clientAgreement"], [class*="__clientAgreement "], [class$="__oneEcosystem"], [class*="__oneEcosystem "], [class$="__visionSection"], [class*="__visionSection "]) {
+  background: none !important;
+}
+
+body::before, body::after, main::before, main::after { background: none !important; box-shadow: none !important; }
+:is([class$="__herobanner"], [class*="__herobanner "], [class$="__marketHeroSection"], [class*="__marketHeroSection "], [class$="__forexsection"], [class*="__forexsection "], [class$="__accountTypeBanner"], [class*="__accountTypeBanner "], [class$="__companyHero"], [class*="__companyHero "], [class$="__contactHero"], [class*="__contactHero "], [class$="__introducingHero"], [class*="__introducingHero "], [class$="__blogBanner"], [class*="__blogBanner "], [class$="__blogSection"], [class*="__blogSection "], [class$="__detailsHero"], [class*="__detailsHero "], [class$="__detailsBody"], [class*="__detailsBody "], [class$="__heroSection"], [class*="__heroSection "], [class$="__privacyPolicy"], [class*="__privacyPolicy "], [class$="__kycPolicy"], [class*="__kycPolicy "], [class$="__riskDisclosure"], [class*="__riskDisclosure "], [class$="__restrictedCountries"], [class*="__restrictedCountries "], [class$="__clientAgreement"], [class*="__clientAgreement "], [class$="__oneEcosystem"], [class*="__oneEcosystem "], [class$="__visionSection"], [class*="__visionSection "])::before,
+:is([class$="__herobanner"], [class*="__herobanner "], [class$="__marketHeroSection"], [class*="__marketHeroSection "], [class$="__forexsection"], [class*="__forexsection "], [class$="__accountTypeBanner"], [class*="__accountTypeBanner "], [class$="__companyHero"], [class*="__companyHero "], [class$="__contactHero"], [class*="__contactHero "], [class$="__introducingHero"], [class*="__introducingHero "], [class$="__blogBanner"], [class*="__blogBanner "], [class$="__blogSection"], [class*="__blogSection "], [class$="__detailsHero"], [class*="__detailsHero "], [class$="__detailsBody"], [class*="__detailsBody "], [class$="__heroSection"], [class*="__heroSection "], [class$="__privacyPolicy"], [class*="__privacyPolicy "], [class$="__kycPolicy"], [class*="__kycPolicy "], [class$="__riskDisclosure"], [class*="__riskDisclosure "], [class$="__restrictedCountries"], [class*="__restrictedCountries "], [class$="__clientAgreement"], [class*="__clientAgreement "], [class$="__oneEcosystem"], [class*="__oneEcosystem "], [class$="__visionSection"], [class*="__visionSection "])::after,
+:is([class$="__herobanner"], [class*="__herobanner "], [class$="__marketHeroSection"], [class*="__marketHeroSection "], [class$="__forexsection"], [class*="__forexsection "], [class$="__accountTypeBanner"], [class*="__accountTypeBanner "], [class$="__companyHero"], [class*="__companyHero "], [class$="__contactHero"], [class*="__contactHero "], [class$="__introducingHero"], [class*="__introducingHero "], [class$="__blogBanner"], [class*="__blogBanner "], [class$="__blogSection"], [class*="__blogSection "], [class$="__detailsHero"], [class*="__detailsHero "], [class$="__detailsBody"], [class*="__detailsBody "], [class$="__heroSection"], [class*="__heroSection "], [class$="__privacyPolicy"], [class*="__privacyPolicy "], [class$="__kycPolicy"], [class*="__kycPolicy "], [class$="__riskDisclosure"], [class*="__riskDisclosure "], [class$="__restrictedCountries"], [class*="__restrictedCountries "], [class$="__clientAgreement"], [class*="__clientAgreement "], [class$="__oneEcosystem"], [class*="__oneEcosystem "], [class$="__visionSection"], [class*="__visionSection "]) :is([class*="__glow"]:not([class*="marketOverview-module"]), [class*="__ambientGlow"], [class$="__ambientBackdrop"], [class$="__stageBackdrop"], [class$="__visualBackdrop"], [class$="__gridOverlay"], [class$="__imageSpotlight"], [class$="__supportGlow"]),
+.herobanner-module-scss-module__Xvyr4a__overlay,
+.herobanner-module-scss-module__Xvyr4a__canvasContainer::before {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ===== Why Choose Us: feature icons =====
+   The captured cards drew a tiny glyph inside two stacked squares, unreadable at this size. The card's own
+   SVG is hidden and one clear lime line icon is drawn in its place (24 px in the 50 px tile, 20 px in the
+   42 px mobile tile). CSS only, so it holds through React hydration and in-app page switches.
+   Previous version: output/feature-icons-before/fxlyf-perf.css */
+.whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__iconWrap > svg {
+  display: none;
+}
+.whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__iconWrap::before {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background-color: #c5ed51;
+  -webkit-mask: var(--fx-feature-icon) center / contain no-repeat;
+  mask: var(--fx-feature-icon) center / contain no-repeat;
+}
+/* Low Spreads: two rails with arrows closing in */
+.whyFxlyf-module-scss-module__ZVQp3a__grid > :nth-child(1) {
+  --fx-feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16M4 20h16M12 4v6m-3-3 3 3 3-3M12 20v-6m-3 3 3-3 3 3'/%3E%3C/svg%3E");
+}
+/* Fast Execution: lightning bolt */
+.whyFxlyf-module-scss-module__ZVQp3a__grid > :nth-child(2) {
+  --fx-feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2 4 14h7l-1 8 10-13h-7l1-7Z'/%3E%3C/svg%3E");
+}
+/* Global Access: globe */
+.whyFxlyf-module-scss-module__ZVQp3a__grid > :nth-child(3) {
+  --fx-feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z'/%3E%3C/svg%3E");
+}
+/* 24/7 Support: headset */
+.whyFxlyf-module-scss-module__ZVQp3a__grid > :nth-child(4) {
+  --fx-feature-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v-3a8 8 0 0 1 16 0v3'/%3E%3Crect x='3' y='13' width='4' height='6' rx='1.5'/%3E%3Crect x='17' y='13' width='4' height='6' rx='1.5'/%3E%3Cpath d='M19 19v.5a2.5 2.5 0 0 1-2.5 2.5H13'/%3E%3C/svg%3E");
+}
+@media (max-width: 568px) {
+  .whyFxlyf-module-scss-module__ZVQp3a__whyFxlyf .whyFxlyf-module-scss-module__ZVQp3a__iconWrap::before {
+    width: 20px;
+    height: 20px;
+  }
+}
+/* ===== end feature icons ===== */
+
+/* ===== FXLYF: no CSS transition on what the page's animation script moves (2026-11-25, smoother scrolling) =====
+   These cards are animated by the original site's script (entrance on scroll, hover lift) through their inline
+   style, and their CSS also had a transition on the same property (mostly transform). Every animation frame then
+   restarted the CSS transition (hundreds of times while scrolling), costing work and making the motion lag behind
+   the script. While the script controls the element ([style]), the transform/opacity transition is dropped; the
+   border, shadow and background hover fades are kept exactly. Generated from a scan of all 29 pages.
+   Previous version: fxlyf-perf.css.bak-before-transition-fight */
+/* 2026-11-30 (owner: "most of the animation is missing"): the 27 rules that dropped the transform
+   transition were REMOVED - cards glide up on hover again exactly like the original site (they had jumped). The
+   removed rules are in backup-before-animations/fxlyf-perf.css. */
+/* ===== end no transition fight ===== */
+
+/* ===== FXLYF: own graphics layer for elements the script moves non-stop (2026-11-25, smoother scrolling) =====
+   The hero pictures and their floating cards/badges float in an endless script loop (inline transform every frame).
+   Without a layer hint each frame repainted that part of the page and rebuilt the layer tree (~4 ms per frame).
+   With will-change: transform the move is done by the graphics card; they already had a transform, so stacking and
+   look are unchanged. Previous version: fxlyf-perf.css.bak-before-float-layers */
+[class*="-module__"][class*="__floatingCard"],
+[class*="-module__"][class*="__floatingBadge"],
+.forexBanner-module-scss-module__IBHMtW__imgWrapper,
+.companyHero-module-scss-module__I514Ca__imgWrapper,
+.accountTypeBanner-module-scss-module__C_a4yW__imgWrapper,
+.marketHeroBanner-module-scss-module__3M-mGG__imgWrapper,
+.howitWorks-module-scss-module__XH234a__imgWrapper > img { will-change: transform, translate; }
+/* ===== end float layers ===== */
+
+/* ===== FXLYF: the whole first view appears together (2026-11-26) =====
+   1) The hero entrances above delay each element 0-300 ms and fade it over .45 s, so the artwork reached half opacity
+      ~0.45 s after the headline. Here only the OPACITY (and blur) starts at once, with a fast-rising curve; the
+      slide/scale keeps its original duration, curve and stagger (generated from the rules above).
+   2) First-view items the script still had to reveal (inline opacity:0 in the HTML, shown only after the page's
+      script loaded): home stats, account-type stats strip, contact form fields, blog list heading/categories,
+      terms summary cards. Same first-paint entrance as the hero items. */
+/* ===== FXLYF: hero content visible from the first paint (generated by herocss.py) =====
+   The page HTML hides the hero (opacity:0) until all JavaScript has loaded and the entrance
+   animation runs - ~1.4 s on a fast PC, 7-10 s on a slow phone. These rules show the same
+   entrance from the very first paint instead: !important outranks the script animation, and
+   @starting-style + transition plays the original fade/slide/scale/blur entrance. */
+.accountTypeBanner-module-scss-module__C_a4yW__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms,filter .45s cubic-bezier(.16,1,.3,1) 0ms!important}
+.blogDetails-module-scss-module__08ZTaW__backLinkWrap{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.blogHero-module-scss-module__TTXdiG__pillBadge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.clientAgreement-module-scss-module__iGJMRq__header{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.companyHero-module-scss-module__I514Ca__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.contactHero-module-scss-module__kCjsEG__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.forexBanner-module-scss-module__IBHMtW__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.introducingHero-module-scss-module__DQ8N8G__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.kycPolicy-module-scss-module__hxNbZq__header{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.privacyPolicy-module-scss-module__344_pq__header{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.restrictedCountries-module-scss-module__gaRSlG__header{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.riskDisclosure-module-scss-module__z9xwrq__header{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.termsOfService-module-scss-module__CGLqeq__badge{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 0ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms,filter .45s cubic-bezier(.16,1,.3,1) 0ms!important}
+.blogDetails-module-scss-module__08ZTaW__metaInfo{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.blogHero-module-scss-module__TTXdiG__title{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.clientAgreement-module-scss-module__iGJMRq__noticeBox{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.companyHero-module-scss-module__I514Ca__textContent > h1{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.contactHero-module-scss-module__kCjsEG__text > h2{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.forexBanner-module-scss-module__IBHMtW__textContent > h1{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.herobanner-module-scss-module__Xvyr4a__headline{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.introducingHero-module-scss-module__DQ8N8G__heroInner > h1{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.kycPolicy-module-scss-module__hxNbZq__noticeBox{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__textContent > h1{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.privacyPolicy-module-scss-module__344_pq__noticeBox{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.restrictedCountries-module-scss-module__gaRSlG__noticeBox{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.riskDisclosure-module-scss-module__z9xwrq__noticeBox{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.termsOfService-module-scss-module__CGLqeq__title{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 60ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms,filter .45s cubic-bezier(.16,1,.3,1) 0ms!important}
+.blogDetails-module-scss-module__08ZTaW__title{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.blogHero-module-scss-module__TTXdiG__description{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.companyHero-module-scss-module__I514Ca__textContent > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.contactHero-module-scss-module__kCjsEG__text > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.forexBanner-module-scss-module__IBHMtW__textContent > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.herobanner-module-scss-module__Xvyr4a__subtext{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.introducingHero-module-scss-module__DQ8N8G__heroInner > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__textContent > p{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.termsOfService-module-scss-module__CGLqeq__description{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 120ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__btnRow{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms,filter .45s cubic-bezier(.16,1,.3,1) 0ms!important}
+.blogDetails-module-scss-module__08ZTaW__bannerWrapper{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.blogHero-module-scss-module__TTXdiG__imageWrapper{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.companyHero-module-scss-module__I514Ca__buttonAlignment{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.contactHero-module-scss-module__kCjsEG__statsStrip{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.forexBanner-module-scss-module__IBHMtW__buttonAlignment{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.herobanner-module-scss-module__Xvyr4a__btnAlignment{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.introducingHero-module-scss-module__DQ8N8G__buttonCenter{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.termsOfService-module-scss-module__CGLqeq__metaToolbar{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 180ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__imgCol{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.companyHero-module-scss-module__I514Ca__statsRow{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.contactHero-module-scss-module__kCjsEG__form{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.forexBanner-module-scss-module__IBHMtW__statsRow{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.herobanner-module-scss-module__Xvyr4a__statsRow{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.introducingHero-module-scss-module__DQ8N8G__visualStage{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__statsRow{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.termsOfService-module-scss-module__CGLqeq__heroVisual{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.companyHero-module-scss-module__I514Ca__imgCol{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.forexBanner-module-scss-module__IBHMtW__imgCol{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.herobanner-module-scss-module__Xvyr4a__animationWrapper{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.marketHeroBanner-module-scss-module__3M-mGG__imgCol{transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.herobanner-module-scss-module__Xvyr4a__statItem{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.accountTypeBanner-module-scss-module__C_a4yW__statsStrip{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.contactHero-module-scss-module__kCjsEG__col > div{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.contactHero-module-scss-module__kCjsEG__textarea{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.contactHero-module-scss-module__kCjsEG__submitBtn{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.blogList-module-scss-module__SJJH5G__titleWrap > h2{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.blogList-module-scss-module__SJJH5G__categoriesBar{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 240ms!important}
+.termsOfService-module-scss-module__CGLqeq__summaryCard{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+.refundPolicy-module-scss-module__O8hwZq__summaryCard{opacity:1!important;transform:none!important;transition:opacity .45s cubic-bezier(.16,1,.3,1) 0ms,transform .7s cubic-bezier(.25,.46,.45,.94) 300ms!important}
+
+/* ===== FXLYF: the first view is visible at first paint (2026-11-26) =====
+   The hero entrances above start every element at opacity 0. On a busy page load the browser paints that first
+   frame and then cannot advance the fade while the main thread is blocked (trace: background at 1.09 s, headline
+   only at 2.38 s after an 850 ms task). Here the entrance starts fully visible; the slide/scale keeps its timing. */
+
+/* fxlyf-inline-extras-start */
+/* FXLYF actions (2026-11-26): the same "not available yet" notices, form feedback and tool buttons as the Next.js
+   rebuild (fxlyf-next-source: components/cta/CtaDialog.tsx, styles/reconstruction.css), for this site.
+   Used by fxlyf-actions.js. No open animation: this site's animation saver pauses CSS animations. */
+.fx-dialog {
+  border: 0; padding: 0; background: transparent; max-width: min(92vw, 460px); width: 100%;
+  color: #fff; font-family: GeneralSans-Regular, system-ui, sans-serif;
+}
+.fx-dialog::backdrop { background: rgba(4, 6, 2, .72); backdrop-filter: blur(4px); }
+.fx-dialog__card {
+  background: linear-gradient(180deg, #151a0b 0%, #111307 100%); border: 1px solid rgba(197, 237, 81, .28);
+  border-radius: 20px; padding: 28px 26px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+}
+.fx-dialog__badge {
+  display: inline-block; font-family: GeneralSans-Semibold, system-ui, sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  color: #C5ED51; background: rgba(197, 237, 81, .1); border: 1px solid rgba(197, 237, 81, .3); border-radius: 999px; padding: 4px 12px;
+}
+.fx-dialog__title { font-family: GeneralSans-Semibold, system-ui, sans-serif; font-size: 22px; line-height: 1.25; margin: 14px 0 10px; color: #fff; }
+.fx-dialog__text { font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .78); margin: 0 0 22px; }
+.fx-dialog__actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.fx-dialog__link, .fx-dialog__close {
+  font-family: GeneralSans-Semibold, system-ui, sans-serif; font-size: 15px; border-radius: 999px; padding: 11px 22px; cursor: pointer; text-decoration: none;
+}
+.fx-dialog__link { color: #C5ED51; border: 1px solid rgba(197, 237, 81, .45); background: transparent; }
+.fx-dialog__close { color: #080808; background: #C5ED51; border: 0; }
+.fx-dialog__link:focus-visible, .fx-dialog__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.fx-form-alert {
+  margin: 10px 0 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; text-align: left;
+  color: #ffd6d6; background: rgba(255, 90, 90, .1); border: 1px solid rgba(255, 110, 110, .35);
+}
+.fx-form-alert a { color: #C5ED51; }
+.fx-field-error { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: #ff8a8a; text-align: left; }
+.fx-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* skip link (rebuild: components/layout/SkipLink.tsx): hidden until focused with the keyboard */
+.fx-skip { position: fixed; left: 12px; top: -60px; z-index: 100000; padding: 10px 18px; border-radius: 999px; background: #C5ED51; color: #080808; font-family: GeneralSans-Semibold, system-ui, sans-serif; font-size: 14px; text-decoration: none; transition: top .15s; }
+.fx-skip:focus { top: 12px; outline: 2px solid #fff; outline-offset: 2px; }
+a[data-fx-unavailable] { cursor: default; }
+
+/* contrast (2026-11-29, axe color-contrast, WCAG AA 4.5:1 on the near-black footer / cards): footer labels and legal
+   text were #737373 / #6b6b6b (4.42 / 3.94:1); Why Trade step numbers too faint */
+html footer [class*="footer-module"]:is([class*="__legalText"], [class*="__infoLabel"]) { color: #949494 !important; }
+html [class*="whyTradeForex-module"][class*="__stepIndexBadge"] { color: rgba(255, 255, 255, 0.78) !important; }
+/* visible keyboard focus (2026-11-29): the newsletter e-mail field and the Blog category buttons showed no focus ring */
+html input[class*="__emailInput"]:focus-visible, html button[class*="__categoryBtn"]:focus-visible { outline: 2px solid #C5ED51 !important; outline-offset: 2px !important; }
+
+/* FXLYF content hold (2026-11-28): the local site shows what the rebuild's release build shows.
+   Content that is not approved (placeholders, drafting notes, unsigned forms, another brand's details,
+   the income-scheme sections, contradictory claims) is WITHHELD, never reworded or replaced by guessed values.
+   Mirrors fxlyf-next-source (components/release/Withheld*.tsx, docs/FXLYF-COMPLIANCE-MATRIX.md).
+   This file only hides; fxlyf-content-hold.js does the text-based holds and the "Not published yet" notice.
+   Loaded in <head>, so held content never appears. The SSR markup is unchanged (React hydration). */
+/* 2026-11-30: switched off — the full original content is shown (restore-full-content.mjs).
+   The previous rules are in backup-before-content-restore/fxlyf-content-hold.css. */
+
+/* fxlyf-inline-extras-end */
+/* ===== GENERATED by build-css-floats.mjs: framer-motion floats as CSS (edit the script, not this block) ===== */
+@keyframes fxcf1-t { 0% { translate: 0px 0px; } 50% { translate: 0px -18px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf1-r { 0% { rotate: 0deg; } 33.333% { rotate: 1.2deg; } 66.667% { rotate: -1.2deg; } 100% { rotate: 0deg; } }
+.marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:not(:has(img[src*="/indices_3d"])) .marketHeroBanner-module-scss-module__3M-mGG__imgWrapper { --fx-cf: fxcf1-t 6s ease-in-out 0s 100000, fxcf1-r 6s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf2-t { 0% { translate: 0px 0px; } 50% { translate: 5px -14px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf2-r { 0% { rotate: -1deg; } 50% { rotate: 1.5deg; } 100% { rotate: -1deg; } }
+.marketHeroBanner-module-scss-module__3M-mGG__floatingCard.marketHeroBanner-module-scss-module__3M-mGG__cardTopLeft { --fx-cf: fxcf2-t 5.2s ease-in-out 0s 100000, fxcf2-r 5.2s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf3-t { 0% { translate: 0px 0px; } 50% { translate: -6px 15px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf3-r { 0% { rotate: 1deg; } 50% { rotate: -1.5deg; } 100% { rotate: 1deg; } }
+.marketHeroBanner-module-scss-module__3M-mGG__floatingCard.marketHeroBanner-module-scss-module__3M-mGG__cardBottomRight { --fx-cf: fxcf3-t 6.2s ease-in-out 0.3s 100000, fxcf3-r 6.2s ease-in-out 0.3s 100000; animation: var(--fx-cf); }
+@keyframes fxcf4-t { 0% { translate: 0px 0px; } 50% { translate: 0px -10px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf4-s { 0% { scale: 1; } 50% { scale: 1.03; } 100% { scale: 1; } }
+.marketHeroBanner-module-scss-module__3M-mGG__floatingCard.marketHeroBanner-module-scss-module__3M-mGG__cardBottomLeft { --fx-cf: fxcf4-t 4.8s ease-in-out 0.6s 100000, fxcf4-s 4.8s ease-in-out 0.6s 100000; animation: var(--fx-cf); }
+@keyframes fxcf5-t { 0% { translate: 0px 0px; } 50% { translate: 0px -18px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf5-r { 0% { rotate: 0deg; } 33.333% { rotate: 1.4deg; } 66.667% { rotate: -1.4deg; } 100% { rotate: 0deg; } }
+.accountTypeBanner-module-scss-module__C_a4yW__imgWrapper { --fx-cf: fxcf5-t 6s ease-in-out 0s 100000, fxcf5-r 6s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf6-t { 0% { translate: 0px 0px; } 50% { translate: 6px -12px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf6-r { 0% { rotate: -1deg; } 50% { rotate: 1.5deg; } 100% { rotate: -1deg; } }
+.accountTypeBanner-module-scss-module__C_a4yW__floatingCard.accountTypeBanner-module-scss-module__C_a4yW__cardTopLeft { --fx-cf: fxcf6-t 5.4s ease-in-out 0s 100000, fxcf6-r 5.4s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf7-t { 0% { translate: 0px 0px; } 50% { translate: -5px 14px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf7-r { 0% { rotate: 1deg; } 50% { rotate: -1.5deg; } 100% { rotate: 1deg; } }
+.accountTypeBanner-module-scss-module__C_a4yW__floatingCard.accountTypeBanner-module-scss-module__C_a4yW__cardBottomRight { --fx-cf: fxcf7-t 6.2s ease-in-out 0.3s 100000, fxcf7-r 6.2s ease-in-out 0.3s 100000; animation: var(--fx-cf); }
+@keyframes fxcf8-t { 0% { translate: 0px 0px; } 50% { translate: 0px -10px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf8-r { 0% { rotate: 0.8deg; } 50% { rotate: -0.8deg; } 100% { rotate: 0.8deg; } }
+.accountTypeBanner-module-scss-module__C_a4yW__floatingCard.accountTypeBanner-module-scss-module__C_a4yW__cardBottomLeft { --fx-cf: fxcf8-t 5.8s ease-in-out 0.6s 100000, fxcf8-r 5.8s ease-in-out 0.6s 100000; animation: var(--fx-cf); }
+@keyframes fxcf9-t { 0% { translate: 0px 0px; } 50% { translate: 0px -18px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf9-r { 0% { rotate: 0deg; } 33.333% { rotate: 1.2deg; } 66.667% { rotate: -1.2deg; } 100% { rotate: 0deg; } }
+.companyHero-module-scss-module__I514Ca__imgWrapper { --fx-cf: fxcf9-t 6s ease-in-out 0s 100000, fxcf9-r 6s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf10-t { 0% { translate: 0px 0px; } 50% { translate: 4px -12px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf10-r { 0% { rotate: -1deg; } 50% { rotate: 1.2deg; } 100% { rotate: -1deg; } }
+.companyHero-module-scss-module__I514Ca__floatingCard.companyHero-module-scss-module__I514Ca__cardTopLeft { --fx-cf: fxcf10-t 5.4s ease-in-out 0s 100000, fxcf10-r 5.4s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf11-t { 0% { translate: 0px 0px; } 50% { translate: -5px 14px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf11-r { 0% { rotate: 1deg; } 50% { rotate: -1.2deg; } 100% { rotate: 1deg; } }
+.companyHero-module-scss-module__I514Ca__floatingCard.companyHero-module-scss-module__I514Ca__cardBottomRight { --fx-cf: fxcf11-t 6.2s ease-in-out 0.3s 100000, fxcf11-r 6.2s ease-in-out 0.3s 100000; animation: var(--fx-cf); }
+@keyframes fxcf12-t { 0% { translate: 0px 0px; } 50% { translate: 0px -10px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf12-s { 0% { scale: 1; } 50% { scale: 1.03; } 100% { scale: 1; } }
+.companyHero-module-scss-module__I514Ca__floatingCard.companyHero-module-scss-module__I514Ca__cardBottomLeft { --fx-cf: fxcf12-t 4.8s ease-in-out 0.6s 100000, fxcf12-s 4.8s ease-in-out 0.6s 100000; animation: var(--fx-cf); }
+@keyframes fxcf13-t { 0% { translate: 0px 0px; } 50% { translate: 0px -18px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf13-r { 0% { rotate: 0deg; } 33.333% { rotate: 1.2deg; } 66.667% { rotate: -1.2deg; } 100% { rotate: 0deg; } }
+.forexBanner-module-scss-module__IBHMtW__imgWrapper { --fx-cf: fxcf13-t 6s ease-in-out 0s 100000, fxcf13-r 6s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf14-t { 0% { translate: 0px 0px; } 50% { translate: 5px -14px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf14-r { 0% { rotate: -1deg; } 50% { rotate: 1.5deg; } 100% { rotate: -1deg; } }
+.forexBanner-module-scss-module__IBHMtW__floatingCard.forexBanner-module-scss-module__IBHMtW__cardTopLeft { --fx-cf: fxcf14-t 5.2s ease-in-out 0s 100000, fxcf14-r 5.2s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf15-t { 0% { translate: 0px 0px; } 50% { translate: -6px 15px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf15-r { 0% { rotate: 1deg; } 50% { rotate: -1.5deg; } 100% { rotate: 1deg; } }
+.forexBanner-module-scss-module__IBHMtW__floatingCard.forexBanner-module-scss-module__IBHMtW__cardBottomRight { --fx-cf: fxcf15-t 6.2s ease-in-out 0.3s 100000, fxcf15-r 6.2s ease-in-out 0.3s 100000; animation: var(--fx-cf); }
+@keyframes fxcf16-t { 0% { translate: 0px 0px; } 50% { translate: 0px -10px; } 100% { translate: 0px 0px; } }
+@keyframes fxcf16-s { 0% { scale: 1; } 50% { scale: 1.03; } 100% { scale: 1; } }
+.forexBanner-module-scss-module__IBHMtW__floatingCard.forexBanner-module-scss-module__IBHMtW__cardBottomLeft { --fx-cf: fxcf16-t 4.8s ease-in-out 0.6s 100000, fxcf16-s 4.8s ease-in-out 0.6s 100000; animation: var(--fx-cf); }
+@keyframes fxcf17-t { 0% { translate: 0px 0px; } 50% { translate: 0px -10px; } 100% { translate: 0px 0px; } }
+.termsOfService-module-scss-module__CGLqeq__floatingCard.termsOfService-module-scss-module__CGLqeq__topCard,
+.refundPolicy-module-scss-module__O8hwZq__floatingCard.refundPolicy-module-scss-module__O8hwZq__topCard { --fx-cf: fxcf17-t 4.5s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf18-t { 0% { translate: 0px 0px; } 50% { translate: 0px 10px; } 100% { translate: 0px 0px; } }
+.termsOfService-module-scss-module__CGLqeq__floatingCard.termsOfService-module-scss-module__CGLqeq__bottomCard,
+.refundPolicy-module-scss-module__O8hwZq__floatingCard.refundPolicy-module-scss-module__O8hwZq__bottomCard { --fx-cf: fxcf18-t 5.2s ease-in-out 0.4s 100000; animation: var(--fx-cf); }
+@keyframes fxcf19-t { 0% { translate: 0px 0px; } 50% { translate: 0px -12px; } 100% { translate: 0px 0px; } }
+img[src*="rewards.png"] { --fx-cf: fxcf19-t 5.5s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf20-t { 0% { translate: 0px 0px; } 50% { translate: 4px -10px; } 100% { translate: 0px 0px; } }
+.introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopLeft { --fx-cf: fxcf20-t 5s ease-in-out 0s 100000; animation: var(--fx-cf); }
+@keyframes fxcf21-t { 0% { translate: 0px 0px; } 50% { translate: -4px 12px; } 100% { translate: 0px 0px; } }
+.introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeTopRight { --fx-cf: fxcf21-t 5.6s ease-in-out 0.3s 100000; animation: var(--fx-cf); }
+@keyframes fxcf22-t { 0% { translate: 0px 0px; } 50% { translate: 0px -8px; } 100% { translate: 0px 0px; } }
+.introducingHero-module-scss-module__DQ8N8G__floatingBadge.introducingHero-module-scss-module__DQ8N8G__badgeBottomCenter { --fx-cf: fxcf22-t 4.6s ease-in-out 0.6s 100000; animation: var(--fx-cf); }
+@keyframes fxcf-ticker { from { translate: 0 0; } to { translate: -25% 0; } }
+.marketOverview-module-scss-module__7Ui-Ha__marqueeTrack { animation: fxcf-ticker 30s linear 0s 100000; }
+/* (ticker no longer stops dead on hover: 2026-12-02 home premium pass) */
+@media (prefers-reduced-motion: reduce) { .marketOverview-module-scss-module__7Ui-Ha__marqueeTrack { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { [class*="marketHeroBanner-module-scss-module__3M-mGG__"], [class*="accountTypeBanner-module-scss-module__C_a4yW__"], [class*="companyHero-module-scss-module__I514Ca__"], [class*="forexBanner-module-scss-module__IBHMtW__"], [class*="termsOfService-module-scss-module__CGLqeq__"], [class*="introducingHero-module-scss-module__DQ8N8G__"], img[src*="rewards.png"] { animation: none !important; } }
+/* ===== end of build-css-floats.mjs block ===== */
+
+/* Article introductions enter the first mobile viewport and must reveal with the hero. */
+.blogDetails-module-scss-module__08ZTaW__introParagraph,
+.blogDetails-module-scss-module__08ZTaW__takeawaysBox {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 1024px) {
+  [class*="marketHeroBanner-module-scss-module__3M-mGG__"],
+  [class*="contentSection-module-scss-module__vHfrvG__"] [class*="__card"],
+  [class*="contentSection-module-scss-module__vHfrvG__"] [class*="__pill"],
+  [class*="contentSection-module-scss-module__vHfrvG__"] [class*="__badge"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  main section:not(:first-of-type) [style*="filter:blur"],
+  main section:not(:first-of-type) [style*="filter: blur"] {
+    filter: none !important;
+  }
+}
+.stk__base, .stk__pool { will-change: auto !important; }
+.stk.stk--paused, .stk.stk--paused * { will-change: auto !important; animation-play-state: paused !important; }
+.stk.stk--paused { visibility: hidden; }
+
+
+/* 2026-11-30 (owner's animation list): Market Overview's two floating glow orbs and the glowing section divider lines
+   (incl. the pulsing beam) were stripped by "Flatten page surfaces" and the blur list above; they are shown again.
+   The orbs get their own layer so their blur is drawn once and only moved/faded afterwards. */
+.marketOverview-module-scss-module__7Ui-Ha__glowOrb1, .marketOverview-module-scss-module__7Ui-Ha__glowOrb2 { will-change: transform, opacity; }
+
+/* ---- market hero equal gaps (owner 2026-11-30) ----
+   Forex, Metals, Indices, Commodities, Stock and Crypto heroes: the text block had ~40 px under the header pill but 130-200 px
+   of empty space under it. Owner: move ONLY the text; the picture column, background and section stay exactly as captured.
+   Desktop row layout (>= 1025 px) only. The text column is the tallest item of the row, so it starts at the section's
+   padding-top (--fx-hg-pt: 160 / 130 / 110 px). Its centre should sit halfway between the header pill bottom
+   (--fx-hg-hb: 91 px, 83 px at <= 1200 px) and the hero bottom (100svh: the hero's min-height), so it is moved down by
+     (hb + 100svh) / 2 - pt - 50% (half its own height)
+   with "translate" (no layout change: the row, the picture column and the section keep their captured size and place;
+   composes with the entrance animation's transform). When the hero is taller than the screen (content + captured padding,
+   --fx-hg-pb 110 / 90 / 75 px) the same centring works out to (hb + pb - pt) / 2, so the larger of the two is used.
+   align-self:flex-start: where the picture column is taller than the text (Forex at > 1600 px) the text otherwise sat in
+   the middle of the row; the row keeps the picture's height, so nothing else moves. */
+@media (min-width: 1025px) {
+  html :is(.forexBanner-module-scss-module__IBHMtW__forexsection, .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:is(:has(img[src*="/metals-img"]), :has(img[src*="/indices_3d"]), :has(img[src*="/commodities-img"]), :has(img[src*="/stock_3d"]), :has(img[src*="/crypto_3d"]))) { --fx-hg-pt: 160px; --fx-hg-pb: 110px; --fx-hg-hb: 91px; }
+  html :is(.forexBanner-module-scss-module__IBHMtW__forexsection, .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:is(:has(img[src*="/metals-img"]), :has(img[src*="/indices_3d"]), :has(img[src*="/commodities-img"]), :has(img[src*="/stock_3d"]), :has(img[src*="/crypto_3d"]))) [class*="__contentAlignment"] > [class*="__textContent"] {
+    align-self: flex-start;
+    /* owner (same day): "a little" higher than exact centre: lifted by 3svh (26 px at 870 px tall, 32 px at 1080), but by
+       at most 35 % of the move, so short screens (whose move is small) keep most of it.
+       owner again (2026-11-30, 2nd time): "a little" higher still -> 6svh (52 px at 870, 65 px at 1080), at most 60 % of the move.
+       Previous values: min(3svh, 0.35 * s) - backup fxlyf-perf.css.bak-before-text-lift2 */
+    --fx-hg-s: max((var(--fx-hg-hb) + var(--fx-hg-pb) - var(--fx-hg-pt)) / 2, (var(--fx-hg-hb) + 100svh) / 2 - var(--fx-hg-pt) - 50%);
+    translate: 0 calc(var(--fx-hg-s) - min(6svh, 0.6 * var(--fx-hg-s)));
+  }
+}
+@media (min-width: 1025px) and (max-width: 1600px) { html :is(.forexBanner-module-scss-module__IBHMtW__forexsection, .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:is(:has(img[src*="/metals-img"]), :has(img[src*="/indices_3d"]), :has(img[src*="/commodities-img"]), :has(img[src*="/stock_3d"]), :has(img[src*="/crypto_3d"]))) { --fx-hg-pt: 130px; --fx-hg-pb: 90px; } }
+@media (min-width: 1025px) and (max-width: 1200px) { html :is(.forexBanner-module-scss-module__IBHMtW__forexsection, .marketHeroBanner-module-scss-module__3M-mGG__marketHeroSection:is(:has(img[src*="/metals-img"]), :has(img[src*="/indices_3d"]), :has(img[src*="/commodities-img"]), :has(img[src*="/stock_3d"]), :has(img[src*="/crypto_3d"]))) { --fx-hg-pt: 110px; --fx-hg-pb: 75px; --fx-hg-hb: 83px; } }
+/* ---- end market hero equal gaps ---- */
+/* ===== FXLYF: hero entrance restored (restore-hero-entrance.mjs, 2026-11-30) ===== */
+html.fx-bg-wait .accountTypeBanner-module-scss-module__C_a4yW__badge,html.fx-hero-hold .accountTypeBanner-module-scss-module__C_a4yW__badge{opacity:0!important;transform:translateY(35px)!important;filter:blur(8px)!important;transition:none!important}
+html.fx-bg-wait .blogDetails-module-scss-module__08ZTaW__backLinkWrap,html.fx-hero-hold .blogDetails-module-scss-module__08ZTaW__backLinkWrap{opacity:0!important;transform:translateY(12px)!important;transition:none!important}
+html.fx-bg-wait .blogHero-module-scss-module__TTXdiG__pillBadge,html.fx-hero-hold .blogHero-module-scss-module__TTXdiG__pillBadge{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait .clientAgreement-module-scss-module__iGJMRq__header,html.fx-hero-hold .clientAgreement-module-scss-module__iGJMRq__header{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__badge,html.fx-hero-hold .companyHero-module-scss-module__I514Ca__badge{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__badge,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__badge{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .forexBanner-module-scss-module__IBHMtW__badge,html.fx-hero-hold .forexBanner-module-scss-module__IBHMtW__badge{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .introducingHero-module-scss-module__DQ8N8G__badge,html.fx-hero-hold .introducingHero-module-scss-module__DQ8N8G__badge{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .kycPolicy-module-scss-module__hxNbZq__header,html.fx-hero-hold .kycPolicy-module-scss-module__hxNbZq__header{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .marketHeroBanner-module-scss-module__3M-mGG__badge,html.fx-hero-hold .marketHeroBanner-module-scss-module__3M-mGG__badge{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .privacyPolicy-module-scss-module__344_pq__header,html.fx-hero-hold .privacyPolicy-module-scss-module__344_pq__header{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .restrictedCountries-module-scss-module__gaRSlG__header,html.fx-hero-hold .restrictedCountries-module-scss-module__gaRSlG__header{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .riskDisclosure-module-scss-module__z9xwrq__header,html.fx-hero-hold .riskDisclosure-module-scss-module__z9xwrq__header{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .termsOfService-module-scss-module__CGLqeq__badge,html.fx-hero-hold .termsOfService-module-scss-module__CGLqeq__badge{opacity:0!important;transform:translateY(15px)!important;transition:none!important}
+html.fx-bg-wait .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1,html.fx-hero-hold .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1{opacity:0!important;transform:translateY(35px)!important;filter:blur(8px)!important;transition:none!important}
+html.fx-bg-wait .blogDetails-module-scss-module__08ZTaW__metaInfo,html.fx-hero-hold .blogDetails-module-scss-module__08ZTaW__metaInfo{opacity:0!important;transform:translateY(15px)!important;transition:none!important}
+html.fx-bg-wait .blogHero-module-scss-module__TTXdiG__title,html.fx-hero-hold .blogHero-module-scss-module__TTXdiG__title{opacity:0!important;transform:translateY(25px)!important;transition:none!important}
+html.fx-bg-wait .clientAgreement-module-scss-module__iGJMRq__noticeBox,html.fx-hero-hold .clientAgreement-module-scss-module__iGJMRq__noticeBox{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__textContent > h1,html.fx-hero-hold .companyHero-module-scss-module__I514Ca__textContent > h1{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__text > h2,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__text > h2{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .forexBanner-module-scss-module__IBHMtW__textContent > h1,html.fx-hero-hold .forexBanner-module-scss-module__IBHMtW__textContent > h1{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .herobanner-module-scss-module__Xvyr4a__headline,html.fx-hero-hold .herobanner-module-scss-module__Xvyr4a__headline{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .introducingHero-module-scss-module__DQ8N8G__heroInner > h1,html.fx-hero-hold .introducingHero-module-scss-module__DQ8N8G__heroInner > h1{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .kycPolicy-module-scss-module__hxNbZq__noticeBox,html.fx-hero-hold .kycPolicy-module-scss-module__hxNbZq__noticeBox{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .marketHeroBanner-module-scss-module__3M-mGG__textContent > h1,html.fx-hero-hold .marketHeroBanner-module-scss-module__3M-mGG__textContent > h1{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .privacyPolicy-module-scss-module__344_pq__noticeBox,html.fx-hero-hold .privacyPolicy-module-scss-module__344_pq__noticeBox{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .restrictedCountries-module-scss-module__gaRSlG__noticeBox,html.fx-hero-hold .restrictedCountries-module-scss-module__gaRSlG__noticeBox{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .riskDisclosure-module-scss-module__z9xwrq__noticeBox,html.fx-hero-hold .riskDisclosure-module-scss-module__z9xwrq__noticeBox{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .termsOfService-module-scss-module__CGLqeq__title,html.fx-hero-hold .termsOfService-module-scss-module__CGLqeq__title{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p,html.fx-hero-hold .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p{opacity:0!important;transform:translateY(35px)!important;filter:blur(8px)!important;transition:none!important}
+html.fx-bg-wait .blogDetails-module-scss-module__08ZTaW__title,html.fx-hero-hold .blogDetails-module-scss-module__08ZTaW__title{opacity:0!important;transform:translateY(22px)!important;transition:none!important}
+html.fx-bg-wait .blogHero-module-scss-module__TTXdiG__description,html.fx-hero-hold .blogHero-module-scss-module__TTXdiG__description{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__textContent > p,html.fx-hero-hold .companyHero-module-scss-module__I514Ca__textContent > p{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__text > p,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__text > p{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .forexBanner-module-scss-module__IBHMtW__textContent > p,html.fx-hero-hold .forexBanner-module-scss-module__IBHMtW__textContent > p{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .herobanner-module-scss-module__Xvyr4a__subtext,html.fx-hero-hold .herobanner-module-scss-module__Xvyr4a__subtext{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .introducingHero-module-scss-module__DQ8N8G__heroInner > p,html.fx-hero-hold .introducingHero-module-scss-module__DQ8N8G__heroInner > p{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .marketHeroBanner-module-scss-module__3M-mGG__textContent > p,html.fx-hero-hold .marketHeroBanner-module-scss-module__3M-mGG__textContent > p{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .termsOfService-module-scss-module__CGLqeq__description,html.fx-hero-hold .termsOfService-module-scss-module__CGLqeq__description{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait .accountTypeBanner-module-scss-module__C_a4yW__btnRow,html.fx-hero-hold .accountTypeBanner-module-scss-module__C_a4yW__btnRow{opacity:0!important;transform:translateY(35px)!important;filter:blur(8px)!important;transition:none!important}
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__buttonAlignment,html.fx-hero-hold .companyHero-module-scss-module__I514Ca__buttonAlignment{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__statsStrip,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__statsStrip{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .forexBanner-module-scss-module__IBHMtW__buttonAlignment,html.fx-hero-hold .forexBanner-module-scss-module__IBHMtW__buttonAlignment{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .herobanner-module-scss-module__Xvyr4a__btnAlignment,html.fx-hero-hold .herobanner-module-scss-module__Xvyr4a__btnAlignment{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .introducingHero-module-scss-module__DQ8N8G__buttonCenter,html.fx-hero-hold .introducingHero-module-scss-module__DQ8N8G__buttonCenter{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment,html.fx-hero-hold .marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .termsOfService-module-scss-module__CGLqeq__metaToolbar,html.fx-hero-hold .termsOfService-module-scss-module__CGLqeq__metaToolbar{opacity:0!important;transform:translateY(15px)!important;transition:none!important}
+html.fx-bg-wait .companyHero-module-scss-module__I514Ca__statsRow,html.fx-hero-hold .companyHero-module-scss-module__I514Ca__statsRow{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__form,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__form{opacity:0!important;transform:translateY(35px) scale(0.98)!important;transition:none!important}
+html.fx-bg-wait .forexBanner-module-scss-module__IBHMtW__statsRow,html.fx-hero-hold .forexBanner-module-scss-module__IBHMtW__statsRow{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .herobanner-module-scss-module__Xvyr4a__statsRow,html.fx-hero-hold .herobanner-module-scss-module__Xvyr4a__statsRow{opacity:0!important;transform:translateY(32px)!important;transition:none!important}
+html.fx-bg-wait .marketHeroBanner-module-scss-module__3M-mGG__statsRow,html.fx-hero-hold .marketHeroBanner-module-scss-module__3M-mGG__statsRow{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait .herobanner-module-scss-module__Xvyr4a__statItem,html.fx-hero-hold .herobanner-module-scss-module__Xvyr4a__statItem{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait .accountTypeBanner-module-scss-module__C_a4yW__statsStrip,html.fx-hero-hold .accountTypeBanner-module-scss-module__C_a4yW__statsStrip{opacity:0!important;transform:translateY(30px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__col > div,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__col > div{opacity:0!important;transform:translateY(16px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__textarea,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__textarea{opacity:0!important;transform:translateY(16px)!important;transition:none!important}
+html.fx-bg-wait .contactHero-module-scss-module__kCjsEG__submitBtn,html.fx-hero-hold .contactHero-module-scss-module__kCjsEG__submitBtn{opacity:0!important;transform:translateY(16px)!important;transition:none!important}
+html.fx-bg-wait .blogList-module-scss-module__SJJH5G__titleWrap > h2,html.fx-hero-hold .blogList-module-scss-module__SJJH5G__titleWrap > h2{opacity:0!important;transform:translateY(15px)!important;transition:none!important}
+html.fx-bg-wait .blogList-module-scss-module__SJJH5G__categoriesBar,html.fx-hero-hold .blogList-module-scss-module__SJJH5G__categoriesBar{opacity:0!important;transform:translateY(15px)!important;transition:none!important}
+html.fx-bg-wait .termsOfService-module-scss-module__CGLqeq__summaryCard,html.fx-hero-hold .termsOfService-module-scss-module__CGLqeq__summaryCard{opacity:0!important;transform:translateY(20px)!important;transition:none!important}
+html.fx-bg-wait [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] h1,html.fx-hero-hold [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] h1{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+html.fx-bg-wait [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] p,html.fx-hero-hold [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] p{opacity:0!important;transform:translateY(35px)!important;transition:none!important}
+/* pictures: no entrance, as before */
+.herobanner-module-scss-module__Xvyr4a__overlay{transition:none!important}
+.blogDetails-module-scss-module__08ZTaW__bannerWrapper{transition:none!important}
+.blogHero-module-scss-module__TTXdiG__imageWrapper{transition:none!important}
+.accountTypeBanner-module-scss-module__C_a4yW__imgCol{transition:none!important}
+.introducingHero-module-scss-module__DQ8N8G__visualStage{transition:none!important}
+.termsOfService-module-scss-module__CGLqeq__heroVisual{transition:none!important}
+.companyHero-module-scss-module__I514Ca__imgCol{transition:none!important}
+.forexBanner-module-scss-module__IBHMtW__imgCol{transition:none!important}
+.herobanner-module-scss-module__Xvyr4a__animationWrapper{transition:none!important}
+.marketHeroBanner-module-scss-module__3M-mGG__imgCol{transition:none!important}
+/* page changes: no fade (html.fx-nav-instant, fxlyf-actions.js) */
+html.fx-nav-instant .accountTypeBanner-module-scss-module__C_a4yW__badge{transition:none!important}
+html.fx-nav-instant .blogDetails-module-scss-module__08ZTaW__backLinkWrap{transition:none!important}
+html.fx-nav-instant .blogHero-module-scss-module__TTXdiG__pillBadge{transition:none!important}
+html.fx-nav-instant .clientAgreement-module-scss-module__iGJMRq__header{transition:none!important}
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__badge{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__badge{transition:none!important}
+html.fx-nav-instant .forexBanner-module-scss-module__IBHMtW__badge{transition:none!important}
+html.fx-nav-instant .introducingHero-module-scss-module__DQ8N8G__badge{transition:none!important}
+html.fx-nav-instant .kycPolicy-module-scss-module__hxNbZq__header{transition:none!important}
+html.fx-nav-instant .marketHeroBanner-module-scss-module__3M-mGG__badge{transition:none!important}
+html.fx-nav-instant .privacyPolicy-module-scss-module__344_pq__header{transition:none!important}
+html.fx-nav-instant .restrictedCountries-module-scss-module__gaRSlG__header{transition:none!important}
+html.fx-nav-instant .riskDisclosure-module-scss-module__z9xwrq__header{transition:none!important}
+html.fx-nav-instant .termsOfService-module-scss-module__CGLqeq__badge{transition:none!important}
+html.fx-nav-instant .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > h1{transition:none!important}
+html.fx-nav-instant .blogDetails-module-scss-module__08ZTaW__metaInfo{transition:none!important}
+html.fx-nav-instant .blogHero-module-scss-module__TTXdiG__title{transition:none!important}
+html.fx-nav-instant .clientAgreement-module-scss-module__iGJMRq__noticeBox{transition:none!important}
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__textContent > h1{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__text > h2{transition:none!important}
+html.fx-nav-instant .forexBanner-module-scss-module__IBHMtW__textContent > h1{transition:none!important}
+html.fx-nav-instant .herobanner-module-scss-module__Xvyr4a__headline{transition:none!important}
+html.fx-nav-instant .introducingHero-module-scss-module__DQ8N8G__heroInner > h1{transition:none!important}
+html.fx-nav-instant .kycPolicy-module-scss-module__hxNbZq__noticeBox{transition:none!important}
+html.fx-nav-instant .marketHeroBanner-module-scss-module__3M-mGG__textContent > h1{transition:none!important}
+html.fx-nav-instant .privacyPolicy-module-scss-module__344_pq__noticeBox{transition:none!important}
+html.fx-nav-instant .restrictedCountries-module-scss-module__gaRSlG__noticeBox{transition:none!important}
+html.fx-nav-instant .riskDisclosure-module-scss-module__z9xwrq__noticeBox{transition:none!important}
+html.fx-nav-instant .termsOfService-module-scss-module__CGLqeq__title{transition:none!important}
+html.fx-nav-instant .accountTypeBanner-module-scss-module__C_a4yW__leftrightAlignment > p{transition:none!important}
+html.fx-nav-instant .blogDetails-module-scss-module__08ZTaW__title{transition:none!important}
+html.fx-nav-instant .blogHero-module-scss-module__TTXdiG__description{transition:none!important}
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__textContent > p{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__text > p{transition:none!important}
+html.fx-nav-instant .forexBanner-module-scss-module__IBHMtW__textContent > p{transition:none!important}
+html.fx-nav-instant .herobanner-module-scss-module__Xvyr4a__subtext{transition:none!important}
+html.fx-nav-instant .introducingHero-module-scss-module__DQ8N8G__heroInner > p{transition:none!important}
+html.fx-nav-instant .marketHeroBanner-module-scss-module__3M-mGG__textContent > p{transition:none!important}
+html.fx-nav-instant .termsOfService-module-scss-module__CGLqeq__description{transition:none!important}
+html.fx-nav-instant .accountTypeBanner-module-scss-module__C_a4yW__btnRow{transition:none!important}
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__buttonAlignment{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__statsStrip{transition:none!important}
+html.fx-nav-instant .forexBanner-module-scss-module__IBHMtW__buttonAlignment{transition:none!important}
+html.fx-nav-instant .herobanner-module-scss-module__Xvyr4a__btnAlignment{transition:none!important}
+html.fx-nav-instant .introducingHero-module-scss-module__DQ8N8G__buttonCenter{transition:none!important}
+html.fx-nav-instant .marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment{transition:none!important}
+html.fx-nav-instant .termsOfService-module-scss-module__CGLqeq__metaToolbar{transition:none!important}
+html.fx-nav-instant .companyHero-module-scss-module__I514Ca__statsRow{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__form{transition:none!important}
+html.fx-nav-instant .forexBanner-module-scss-module__IBHMtW__statsRow{transition:none!important}
+html.fx-nav-instant .herobanner-module-scss-module__Xvyr4a__statsRow{transition:none!important}
+html.fx-nav-instant .marketHeroBanner-module-scss-module__3M-mGG__statsRow{transition:none!important}
+html.fx-nav-instant .herobanner-module-scss-module__Xvyr4a__statItem{transition:none!important}
+html.fx-nav-instant .accountTypeBanner-module-scss-module__C_a4yW__statsStrip{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__col > div{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__textarea{transition:none!important}
+html.fx-nav-instant .contactHero-module-scss-module__kCjsEG__submitBtn{transition:none!important}
+html.fx-nav-instant .blogList-module-scss-module__SJJH5G__titleWrap > h2{transition:none!important}
+html.fx-nav-instant .blogList-module-scss-module__SJJH5G__categoriesBar{transition:none!important}
+html.fx-nav-instant .termsOfService-module-scss-module__CGLqeq__summaryCard{transition:none!important}
+html.fx-nav-instant [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] h1{transition:none!important}
+html.fx-nav-instant [class*="marketHeroSection"][class*="marketHeroSection"]:has(img[src*="/stock_3d"]) [class*="__textContent"] p{transition:none!important}
+/* ===== end hero entrance restored ===== */
+
+
+
+/* ===== FXLYF visual quality & smoothness upgrade ===== */
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+html .fx-flayer { overflow: hidden !important; }
+
+/* Mobile Hero Framing (390x844): eliminate double top-padding so the full headline, stats & F-logo sit cleanly above the fold */
+@media (max-width: 1024px) {
+  html .fx-flayer {
+    --fh: min(230px, 52cqw);
+    --cy: calc(100cqh - 155px);
+    --f-lift: 0px;
+  }
+}
+@media (max-width: 568px) {
+  html .herobanner-module-scss-module__Xvyr4a__herobanner { padding: 0 !important; }
+  html .herobanner-module-scss-module__Xvyr4a__herobanner .herobanner-module-scss-module__Xvyr4a__contentAlignment {
+    padding: 78px 18px 20px !important;
+  }
+  html .herobanner-module-scss-module__Xvyr4a__herobanner .herobanner-module-scss-module__Xvyr4a__contentAlignment .herobanner-module-scss-module__Xvyr4a__heroGrid {
+    gap: 14px !important;
+  }
+  html .herobanner-module-scss-module__Xvyr4a__herobanner .herobanner-module-scss-module__Xvyr4a__contentAlignment .herobanner-module-scss-module__Xvyr4a__animationWrapper {
+    height: 245px !important;
+  }
+}
+
+/* Unified institutional visual polish: refined glass borders, depth shadows & snappy GPU micro-interactions */
+html .button-module-scss-module__Z2k9va__button button {
+  box-shadow: 0 8px 22px -10px rgba(197, 237, 81, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), background-color .22s ease, border-color .22s ease, box-shadow .26s cubic-bezier(.16, 1, .3, 1), filter .22s ease !important;
+}
+html .button-module-scss-module__Z2k9va__button button:hover {
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow: 0 14px 30px -10px rgba(197, 237, 81, .5), inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+html .button-module-scss-module__Z2k9va__button button:active {
+  transform: translate3d(0, 0, 0) scale(.985);
+}
+html .button-module-scss-module__Z2k9va__button.button-module-scss-module__Z2k9va__white button {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 24px -14px rgba(0, 0, 0, .7);
+}
+html .button-module-scss-module__Z2k9va__button.button-module-scss-module__Z2k9va__white button:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 14px 28px -12px rgba(255, 255, 255, .16);
+}
+
+html :is(
+  .whyFxlyf-module-scss-module__ZVQp3a__card,
+  .marketOverview-module-scss-module__7Ui-Ha__card,
+  .howToStart-module-scss-module__IKLvZW__stepItem,
+  .howToStart-module-scss-module__6WyHlq__stepItem,
+  .whyTradeForex-module-scss-module__1r9vZq__cardItem,
+  .blogList-module-scss-module__SJJH5G__blogCard,
+  .accountTypePlan-module-scss-module__g6XTWq__card,
+  .faq-module-scss-module__1W_2uq__accordionItem
+) {
+  box-shadow: 0 18px 42px -24px rgba(0, 0, 0, .82), inset 0 1px 0 rgba(255, 255, 255, .07);
+  transition: transform .28s cubic-bezier(.16, 1, .3, 1), border-color .26s cubic-bezier(.16, 1, .3, 1), box-shadow .32s cubic-bezier(.16, 1, .3, 1), background-color .26s ease !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html :is(
+    .whyFxlyf-module-scss-module__ZVQp3a__card,
+    .marketOverview-module-scss-module__7Ui-Ha__card,
+    .howToStart-module-scss-module__IKLvZW__stepItem,
+    .howToStart-module-scss-module__6WyHlq__stepItem,
+    .whyTradeForex-module-scss-module__1r9vZq__cardItem,
+    .blogList-module-scss-module__SJJH5G__blogCard,
+    .accountTypePlan-module-scss-module__g6XTWq__card
+  ):hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(197, 237, 81, .36) !important;
+    box-shadow: 0 24px 52px -22px rgba(0, 0, 0, .92), 0 0 26px -10px rgba(197, 237, 81, .2), inset 0 1px 0 rgba(255, 255, 255, .13);
+  }
+}
+
+html :is(input, textarea, select):focus-visible {
+  outline: none;
+  border-color: rgba(197, 237, 81, .58) !important;
+  box-shadow: 0 0 0 3px rgba(197, 237, 81, .14) !important;
+}
+/* ===== end FXLYF visual quality & smoothness upgrade ===== */
+
+/* ===== Forex, Market & Site-wide page polish ===== */
+.howToStart-module-scss-module__IKLvZW__highlight,
+.forexBanner-module-scss-module__IBHMtW__highlight,
+.marketHeroBanner-module-scss-module__3M-mGG__highlight,
+.herobanner-module-scss-module__Xvyr4a__highlight,
+.companyHero-module-scss-module__I514Ca__highlight,
+.accountTypeBanner-module-scss-module__C_a4yW__highlight,
+.introducingHero-module-scss-module__DQ8N8G__highlight,
+.blogHero-module-scss-module__TTXdiG__accentText { padding-right: 0.08em; }
+.whatIsTrading-module-scss-module__-mInea__flagPill { display: inline-flex; align-items: center; gap: 6px; line-height: 1; }
+.whyYumePrime-module-scss-module__MV_Sga__whyYumePrime { overflow-x: clip !important; overflow-y: visible !important; }
+.contentSection-module-scss-module__vHfrvG__statItem,
+.instrumentsPricing-module-scss-module__OqsPhW__tableUi,
+.bestPlatforms-module-scss-module__PC7Dfa__checkItem,
+.whyTradeForex-module-scss-module__1r9vZq__cardItem,
+.howToStart-module-scss-module__IKLvZW__stepItem,
+.howToStart-module-scss-module__IKLvZW__mockupWindow { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (max-width: 1024px) {
+  .forexBanner-module-scss-module__IBHMtW__cardBottomLeft,
+  .marketHeroBanner-module-scss-module__3M-mGG__cardBottomLeft,
+  .companyHero-module-scss-module__I514Ca__cardBottomLeft { display: none !important; }
+  .contactHero-module-scss-module__kCjsEG__contactHero .contactHero-module-scss-module__kCjsEG__grid .contactHero-module-scss-module__kCjsEG__form .contactHero-module-scss-module__kCjsEG__col { grid-template-columns: 1fr; gap: 14px; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter {
+    align-items: stretch !important; width: max-content !important; max-width: 100% !important;
+  }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter > *,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter a,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter div,
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter button {
+    width: 100% !important; flex: none !important;
+  }
+}
+@media (min-width: 569px) and (max-width: 1024px) {
+  .companyHero-module-scss-module__I514Ca__buttonAlignment .button-module-scss-module__Z2k9va__button,
+  .accountTypeBanner-module-scss-module__C_a4yW__btnRow .button-module-scss-module__Z2k9va__button { flex: 1 1 220px; }
+  .companyHero-module-scss-module__I514Ca__buttonAlignment .button-module-scss-module__Z2k9va__button button,
+  .accountTypeBanner-module-scss-module__C_a4yW__btnRow .button-module-scss-module__Z2k9va__button button { width: 100%; }
+}
+@media (max-width: 568px) {
+  .companyHero-module-scss-module__I514Ca__companyHero { padding-top: 92px; }
+  .contactHero-module-scss-module__kCjsEG__contactHero { padding-top: 92px; }
+  .blogHero-module-scss-module__TTXdiG__blogBanner { padding-top: 96px; }
+  .blogDetails-module-scss-module__08ZTaW__metaInfo { padding: 0 8px; }
+  .herobanner-module-scss-module__Xvyr4a__btnAlignment { flex-direction: column; align-items: stretch; }
+  html .introducingHero-module-scss-module__DQ8N8G__introducingHero .introducingHero-module-scss-module__DQ8N8G__buttonCenter {
+    width: 100% !important;
+  }
+  .herobanner-module-scss-module__Xvyr4a__btnAlignment .button-module-scss-module__Z2k9va__button,
+  .herobanner-module-scss-module__Xvyr4a__btnAlignment .button-module-scss-module__Z2k9va__button button,
+  .forexBanner-module-scss-module__IBHMtW__buttonAlignment .button-module-scss-module__Z2k9va__button,
+  .forexBanner-module-scss-module__IBHMtW__buttonAlignment .button-module-scss-module__Z2k9va__button button,
+  .marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment .button-module-scss-module__Z2k9va__button,
+  .marketHeroBanner-module-scss-module__3M-mGG__buttonAlignment .button-module-scss-module__Z2k9va__button button,
+  .companyHero-module-scss-module__I514Ca__buttonAlignment .button-module-scss-module__Z2k9va__button,
+  .companyHero-module-scss-module__I514Ca__buttonAlignment .button-module-scss-module__Z2k9va__button button,
+  .accountTypeBanner-module-scss-module__C_a4yW__btnRow .button-module-scss-module__Z2k9va__button,
+  .accountTypeBanner-module-scss-module__C_a4yW__btnRow .button-module-scss-module__Z2k9va__button button { width: 100%; flex: none; }
+}
+/* ===== FXLYF premium header (2026-11-30, owner: "this part's animation I don't like - set up a suitable, premium one") =====
+   Source of the block that apply-header-premium.mjs appends to fxlyf-perf.css (edit HERE, then re-run it).
+   Replaces the site's own header motion (framer-motion jumped the whole bar 130 px up after 120 px of scrolling and
+   dropped it back as a flat 95 % black bar) with:
+   - page load: the glass pill settles in, then logo, links and button follow one after another (html.fx-hdr-in,
+     added once by fxlyf-actions.js when the loading gate shows the page)
+   - scrolled: a frosted-glass pill (real blur on desktops; phones/tablets keep the cheaper tinted pill)
+   - scrolling down: glides away with a fade (html.fx-hdr-hide); scrolling up: glides back cleanly
+   - hover: lime underline growing from the centre; the Open Live Account button glows and a shine passes over it
+   Only transform-free properties (translate / opacity / scale) move, so the compositor runs it. Reduced motion: none. */
+html header[class*="header-module-scss-module__ME5lHG__header"] {
+  transform: none !important;                       /* framer's jump is replaced by the glide below */
+  translate: 0 0; opacity: 1;
+  transition: translate .3s cubic-bezier(.22, 1, .36, 1), opacity .24s ease-out !important;
+}
+html.fx-hdr-hide header[class*="header-module-scss-module__ME5lHG__header"] {
+  translate: 0 calc(-100% - 36px); opacity: 0; pointer-events: none;
+  transition: translate .26s cubic-bezier(.4, 0, .65, 1), opacity .22s ease-in !important;
+}
+
+/* the pill */
+html header .header-module-scss-module__ME5lHG__headerAlignment {
+  position: relative; isolation: isolate; z-index: 1002 !important;
+  background: #080808 !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: none !important;
+  transition: background-color .45s cubic-bezier(.16, 1, .3, 1), border-color .45s cubic-bezier(.16, 1, .3, 1), box-shadow .45s cubic-bezier(.16, 1, .3, 1) !important;
+}
+html header.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__scrolled .header-module-scss-module__ME5lHG__headerAlignment,
+html header.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__darkCapsule .header-module-scss-module__ME5lHG__headerAlignment {
+  background: #080808 !important;   /* black bar (2026-12-02, owner: "make black") */
+  border-color: rgba(255, 255, 255, .16) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: 0 22px 50px -18px rgba(0, 0, 0, .90), inset 0 1px 0 rgba(255, 255, 255, .09) !important;
+}
+@media (min-width: 1025px) {
+  html header.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__scrolled .header-module-scss-module__ME5lHG__headerAlignment,
+  html header.header-module-scss-module__ME5lHG__header.header-module-scss-module__ME5lHG__darkCapsule .header-module-scss-module__ME5lHG__headerAlignment {
+    background: #080808 !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+/* prevent bright hero headlines bleeding through Markets dropdown & fix mobile drawer close button stacking */
+html header .header-module-scss-module__ME5lHG__dropdownWrapper .header-module-scss-module__ME5lHG__dropdownCard {
+  background: #080808 !important;   /* the original solid black menu card (2026-12-01, owner: "previous coming black color") */
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  isolation: isolate;
+  border-color: rgba(255, 255, 255, .18) !important;
+  border-top-color: rgba(197, 237, 81, .58) !important;
+  box-shadow: 0 32px 72px -14px rgba(0, 0, 0, .98), 0 0 34px -4px rgba(197, 237, 81, .18), inset 0 1px 0 rgba(255, 255, 255, .11) !important;
+}
+@media (max-width: 768px) {
+  html header .header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__mobileBackdrop,
+  html header .header-module-scss-module__ME5lHG__mobileBackdrop {
+    z-index: 998 !important;
+    background: rgba(2, 5, 9, .90) !important;
+    -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important;
+  }
+  html header .header-module-scss-module__ME5lHG__header .header-module-scss-module__ME5lHG__mobileDrawer,
+  html header .header-module-scss-module__ME5lHG__mobileDrawer {
+    z-index: 1001 !important;
+    background: linear-gradient(180deg, rgba(8, 12, 19, .99) 0%, rgba(5, 8, 13, .99) 100%) !important;
+    border: 1px solid rgba(197, 237, 81, .28) !important;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, .94), 0 0 34px rgba(197, 237, 81, .16), inset 0 1px 0 rgba(255, 255, 255, .09) !important;
+  }
+}
+/* keep desktop/tablet nav links single-line and comfortably spaced between 769px and 1120px */
+html header :is(.header-module-scss-module__ME5lHG__navLink, .header-module-scss-module__ME5lHG__desktopCta button, .header-module-scss-module__ME5lHG__hamburgerBtn) {
+  white-space: nowrap !important;
+}
+@media (min-width: 769px) and (max-width: 1120px) {
+  html header .header-module-scss-module__ME5lHG__headerAlignment { padding: 7px 14px !important; gap: 10px !important; }
+  html header .header-module-scss-module__ME5lHG__nav { gap: 11px !important; }
+  html header .header-module-scss-module__ME5lHG__nav .header-module-scss-module__ME5lHG__navItem .header-module-scss-module__ME5lHG__navLink {
+    font-size: 11.5px !important; letter-spacing: .35px !important; gap: 3px !important;
+  }
+  html header .header-module-scss-module__ME5lHG__headerActions .button-module-scss-module__Z2k9va__button button {
+    padding: 9px 15px !important; font-size: 12.5px !important;
+  }
+}
+/* Keep the scroll reveal clean. The previous animated masked gradient intermittently composited as a broad lime block
+   behind the CTA in hardware-accelerated Edge/Chrome while scrolling, so the unreliable overlay is removed. */
+html header .header-module-scss-module__ME5lHG__headerAlignment::after {
+  content: none !important;
+}
+
+/* page load: pill first, then the items one after another */
+@keyframes fxHdrPill { from { opacity: 0; scale: .97; } to { opacity: 1; scale: 1; } }
+@keyframes fxHdrItem { from { opacity: 0; translate: 0 -10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes fxHdrCtaFade { from { opacity: 0; } to { opacity: 1; } }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__headerAlignment { animation: fxHdrPill .8s cubic-bezier(.22, 1, .36, 1) both; }
+html.fx-hdr-in header :is(.header-module-scss-module__ME5lHG__logo, .header-module-scss-module__ME5lHG__navItem, .header-module-scss-module__ME5lHG__hamburgerBtn) { animation: fxHdrItem .6s cubic-bezier(.22, 1, .36, 1) backwards; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__desktopCta { animation: fxHdrCtaFade .45s ease-out backwards; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__logo { animation-delay: .06s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(1) { animation-delay: .12s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(2) { animation-delay: .16s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(3) { animation-delay: .2s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(4) { animation-delay: .24s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(5) { animation-delay: .28s; }
+html.fx-hdr-in header .header-module-scss-module__ME5lHG__navItem:nth-child(6) { animation-delay: .32s; }
+html.fx-hdr-in header :is(.header-module-scss-module__ME5lHG__desktopCta, .header-module-scss-module__ME5lHG__hamburgerBtn) { animation-delay: .36s; }
+/* held at the start while the loading gate hides the page (and its one extra frame), so the entrance is seen */
+html.fx-hdr-in:is(.fx-bg-wait, .fx-hero-hold) header :is(.header-module-scss-module__ME5lHG__headerAlignment, .header-module-scss-module__ME5lHG__logo, .header-module-scss-module__ME5lHG__navItem, .header-module-scss-module__ME5lHG__desktopCta, .header-module-scss-module__ME5lHG__hamburgerBtn) { animation-play-state: paused !important; }
+
+/* links: lime underline growing from the centre */
+html header .header-module-scss-module__ME5lHG__navItem .header-module-scss-module__ME5lHG__navLink { position: relative; transition: color .35s cubic-bezier(.22, 1, .36, 1); }
+html header .header-module-scss-module__ME5lHG__navItem .header-module-scss-module__ME5lHG__navLink::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(197, 237, 81, 0), #c5ed51 28%, #e9ffa6 50%, #c5ed51 72%, rgba(197, 237, 81, 0));
+  box-shadow: 0 0 10px rgba(197, 237, 81, .55);
+  transform: scaleX(0); opacity: 0;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+}
+html header .header-module-scss-module__ME5lHG__navLink:is(:hover, :focus-visible, .header-module-scss-module__ME5lHG__active, [aria-expanded="true"])::after { transform: scaleX(1); opacity: 1; }
+
+/* No browser box / underline on the header items (owner's Edge drew a lime rectangle + text underline around
+   MARKETS and PARTNERS after a click or hover). Only the designed glowing underline shows; keyboard focus gets a
+   soft lime glow around the item instead of the browser's square ring. */
+html header :is(.header-module-scss-module__ME5lHG__navLink, .header-module-scss-module__ME5lHG__logo a, .header-module-scss-module__ME5lHG__desktopCta button, .header-module-scss-module__ME5lHG__hamburgerBtn, .header-module-scss-module__ME5lHG__nav a),
+html header :is(.header-module-scss-module__ME5lHG__navLink, .header-module-scss-module__ME5lHG__logo a, .header-module-scss-module__ME5lHG__desktopCta button, .header-module-scss-module__ME5lHG__hamburgerBtn, .header-module-scss-module__ME5lHG__nav a):is(:hover, :focus, :focus-visible, :active, :visited) {
+  outline: none !important; text-decoration: none !important; -webkit-tap-highlight-color: transparent;
+}
+html header :is(.header-module-scss-module__ME5lHG__navLink, .header-module-scss-module__ME5lHG__logo a, .header-module-scss-module__ME5lHG__hamburgerBtn):focus-visible {
+  border-radius: 8px; box-shadow: 0 0 0 6px rgba(197, 237, 81, .10), 0 0 18px rgba(197, 237, 81, .22) !important;
+}
+html header .header-module-scss-module__ME5lHG__desktopCta button:focus-visible { box-shadow: 0 10px 28px -8px rgba(197, 237, 81, .55), 0 0 0 2px #e9ffa6 !important; }
+
+/* Page changes (owner: "Account Types -> Blog, what comes then I don't like - remove it"):
+   - the loading gate (fxlyf-bg-ready.js) marked the clicked link and the Markets button with a lime box + underline and
+     ran a thin lime bar across the top of the screen while the next page was prepared: both removed; a clicked header
+     link shows only the designed lime underline
+   - after the first page has opened, hero items no longer fade in (html.fx-nav-instant, set by fxlyf-actions.js), so
+     every page reached by a link appears complete in one frame instead of picture first and text a moment later */
+html body [data-fx-nav-pending] { outline: none !important; text-decoration: none !important; }
+html body #fx-nav-bar#fx-nav-bar { display: none !important; }
+html header a.header-module-scss-module__ME5lHG__navLink[data-fx-nav-pending]::after { transform: scaleX(1); opacity: 1; }
+/* (the exact "no fade after the first page" rules for the hero items are written by restore-hero-entrance.mjs) */
+
+/* in-site page changes: the old page stays until the new one is complete, then a soft cross-fade (fxlyf-actions.js);
+   the header keeps its own layer so it does not blink */
+::view-transition-old(root) { animation: fxVtOut .14s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: fxVtIn .18s cubic-bezier(.16, 1, .3, 1) .04s both; }
+@keyframes fxVtOut { to { opacity: 0; } }
+@keyframes fxVtIn { from { opacity: 0; } to { opacity: 1; } }
+html header[class*="header-module-scss-module__ME5lHG__header"] { view-transition-name: fx-header; }
+::view-transition-group(fx-header) { animation-duration: .18s; }
+
+/* Open Live Account: stable, clean fill with no glow, halo or moving shine. */
+html header .header-module-scss-module__ME5lHG__desktopCta button {
+  position: relative; overflow: hidden; isolation: isolate;
+  transform: none !important; translate: 0 0; filter: none !important;
+  box-shadow: none !important;
+  transition: background-color .2s ease, color .2s ease !important;
+}
+html header .header-module-scss-module__ME5lHG__desktopCta button::after {
+  content: none !important;
+}
+html header .header-module-scss-module__ME5lHG__desktopCta button:is(:hover, :focus, :focus-visible, :active) {
+  transform: none !important; translate: 0 0; filter: none !important;
+  box-shadow: none !important;
+}
+html header .header-module-scss-module__ME5lHG__desktopCta button:focus-visible {
+  outline: 2px solid #111 !important; outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html header[class*="header-module-scss-module__ME5lHG__header"], html.fx-hdr-hide header[class*="header-module-scss-module__ME5lHG__header"] { translate: 0 0 !important; opacity: 1 !important; pointer-events: auto !important; }
+  html.fx-hdr-in header *, html.fx-hdr-reveal header *::after, html header .header-module-scss-module__ME5lHG__desktopCta button::after { animation: none !important; }
+}
+/* ===== end FXLYF premium header ===== */

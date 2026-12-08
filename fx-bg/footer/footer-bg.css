@@ -1,0 +1,56 @@
+/* ===== Footer background (2026-12-02, owner's 8K artwork fxlyf-footer-background-8k.zip: graphite ribbons, lime edge
+   lines). Rendered from the owner's vector source by fxlyf-next-source/scripts/build-footer-background.mjs.
+   Desktop (>1024px): the whole picture, cover, kept at 35 % so the upper-left ribbon corner survives on wide screens.
+   Tablet / phone (tall narrow footer): a stacked frame - the top ribbon band at the top, the bottom band at the bottom,
+   dark in between with a faint lime edge line - so nothing is stretched. The picture sits on footer::before (paints at
+   once, no script); footer-fx.js adds the animation layer after hydration. Text keeps a dark, readable centre. ===== */
+html body footer.footer-module-scss-module__BKh3Zq__footer { background-image:none !important; background-color:#050606; isolation:isolate; overflow:clip; }
+html body footer.footer-module-scss-module__BKh3Zq__footer > [class*="__footerContainer"] { position:relative; z-index:2; }
+html body footer.footer-module-scss-module__BKh3Zq__footer::before {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 46% 42% at 46% 44%, rgb(5 6 6 / 50%), rgb(5 6 6 / 0%) 72%),
+    image-set(url(/fx-bg/footer/footer-bg-1920.avif) type("image/avif") 1x, url(/fx-bg/footer/footer-bg-3840.avif) type("image/avif") 2x,
+              url(/fx-bg/footer/footer-bg-1920.webp) type("image/webp") 1x, url(/fx-bg/footer/footer-bg-3840.webp) type("image/webp") 2x) center 35% / cover no-repeat,
+    #050606;
+}
+@media (min-width: 2600px) {
+  html body footer.footer-module-scss-module__BKh3Zq__footer::before {
+    background:
+      radial-gradient(ellipse 46% 42% at 46% 44%, rgb(5 6 6 / 50%), rgb(5 6 6 / 0%) 72%),
+      image-set(url(/fx-bg/footer/footer-bg-7680.avif) type("image/avif"), url(/fx-bg/footer/footer-bg-7680.webp) type("image/webp")) center 35% / cover no-repeat, #050606;
+  }
+}
+@media (max-width: 1024px) {
+  html body footer.footer-module-scss-module__BKh3Zq__footer::before {
+    background:
+      linear-gradient(180deg, transparent 0, rgb(197 237 81 / 18%) 30%, rgb(197 237 81 / 18%) 70%, transparent 100%) right 1px top 0 / 1px 100% no-repeat,
+      image-set(url(/fx-bg/footer/footer-m-top.avif) type("image/avif"), url(/fx-bg/footer/footer-m-top.webp) type("image/webp")) center top / 100% auto no-repeat,
+      image-set(url(/fx-bg/footer/footer-m-bottom.avif) type("image/avif"), url(/fx-bg/footer/footer-m-bottom.webp) type("image/webp")) center bottom / 100% auto no-repeat,
+      #050606;
+  }
+}
+/* animation layer (footer-fx.js) */
+.fxlyf-footer-fx { position:absolute; inset:0; z-index:1; pointer-events:none; contain:strict; opacity:0; transition:opacity 1.6s cubic-bezier(.37,0,.63,1); }
+.fxlyf-footer-fx.is-on { opacity:1; }
+.fxlyf-footer-fx > canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+/* light sweep over the silver ribbons only (the picture's own brightness is the mask) - desktop */
+.fxlyf-footer-fx__sheen { position:absolute; inset:0; overflow:hidden;
+  -webkit-mask:image-set(url(/fx-bg/footer/footer-bg-1920.webp) 1x, url(/fx-bg/footer/footer-bg-3840.webp) 2x) center 35% / cover no-repeat;
+  mask:image-set(url(/fx-bg/footer/footer-bg-1920.webp) 1x, url(/fx-bg/footer/footer-bg-3840.webp) 2x) center 35% / cover no-repeat; mask-mode:luminance; }
+.fxlyf-footer-fx__band { position:absolute; top:-30%; left:0; width:34%; height:160%; opacity:0; will-change:transform,opacity;
+  background:linear-gradient(90deg, rgb(255 255 255 / 0%) 0, rgb(232 240 226 / 14%) 30%, rgb(252 253 248 / 46%) 50%, rgb(232 240 226 / 14%) 70%, rgb(255 255 255 / 0%) 100%);
+  transform:translate3d(-120%,0,0) skewX(-16deg); }
+.fxlyf-footer-fx__band--lime { width:18%; background:linear-gradient(90deg, rgb(197 237 81 / 0%), rgb(214 255 120 / 18%) 50%, rgb(197 237 81 / 0%)); }
+@media (max-width: 1024px) { .fxlyf-footer-fx__sheen { display:none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .fxlyf-footer-fx.is-live .fxlyf-footer-fx__band { animation:fxf-sweep 13s cubic-bezier(.37,0,.63,1) 1.2s infinite; }
+  .fxlyf-footer-fx.is-live .fxlyf-footer-fx__band--lime { animation-delay:1.75s; }
+}
+@keyframes fxf-sweep {
+  0% { transform:translate3d(-120%,0,0) skewX(-16deg); opacity:0; }
+  6% { opacity:1; }
+  36% { opacity:1; }
+  44%, 100% { transform:translate3d(420%,0,0) skewX(-16deg); opacity:0; }
+}
+@media print { .fxlyf-footer-fx { display:none !important; } }

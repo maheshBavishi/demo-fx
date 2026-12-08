@@ -1,0 +1,143 @@
+// Forex page hero: animated layer over the owner's world-map artwork (see forex-hero.css for the full picture).
+// Added only after React has hydrated the hero (inserting earlier causes React #418 and a section re-render).
+// Extra motion (candle light wave, new city links, data streams) and the animation re-sync come from forex-extras.js/.css, GENERATED from the rebuild (fxlyf-next-source/lib/fx-bg/forex-extras.ts).
+import { mountForexExtras, watchForexAnimations } from './forex-extras.js';
+const SECTION = '.forexBanner-module-scss-module__IBHMtW__forexsection';
+const CONTENT = '.forexBanner-module-scss-module__IBHMtW__contentAlignment';
+const NS = 'http://www.w3.org/2000/svg';
+const W = 1654, H = 951; // artwork coordinates (the SVG matches the image crop: right-anchored cover)
+
+// trade routes from the artwork's arcs; all share one 9 s cycle so the chain stays in step
+// (the America -> Europe pulse lands at 72 % = 6.5 s, and the Europe -> Asia leg leaves right then)
+const ROUTES = [
+  { d: 'M 600 374 Q 630 316 711 280 Q 857 209 1016 282', end: [1016, 282], delay: 0 },
+  { d: 'M 824 407 C 854 337 925 290 1016 282', end: [1016, 282], delay: 1.4 },
+  { d: 'M 1016 282 Q 1059 197 1166 180', end: [1166, 180], delay: 6.5 },
+  { d: 'M 1343 235 C 1392 194 1475 204 1530 260', end: [1530, 260], delay: 3.2 },
+  { d: 'M 1518 318 C 1585 355 1618 406 1572 483', end: [1572, 483], delay: 5.1 },
+];
+const CYCLE = 9;
+const BEACONS = [[711, 282, 1], [1164, 181, 1], [823, 407, .8], [1571, 482, .9], [1528, 260, .8], [599, 373, .6], [1016, 282, .55]];
+// bright points of the dotted map, sampled from the artwork
+const SPARKS = [[656,221],[855,121],[1006,133],[1267,274],[783,195],[1173,238],[1358,311],[1505,404],[718,361],[813,516],
+  [793,310],[852,195],[912,112],[1270,360],[1498,317],[1225,183],[872,517],[1156,364],[1599,155],[598,215],[765,393],[1232,458],
+  [767,257],[798,463],[1499,138],[834,265],[1591,423],[1217,110],[852,596],[1336,155],[1578,227],[1454,352],[1418,302],[1343,233],
+  [1416,121],[853,356],[716,227],[1086,204],[1293,447],[1500,514]];
+
+const el = (tag, attrs, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function build(section) {
+  const layer = document.createElement('div');
+  layer.className = 'fxf';
+  layer.setAttribute('aria-hidden', 'true');
+  const parallax = document.createElement('div');
+  parallax.className = 'fxf__parallax';
+  const media = document.createElement('div');
+  media.className = 'fxf__media';
+  const img = new Image();
+  img.className = 'fxf__img';
+  img.src = '/fx-bg/forex/forex-bg.webp';
+  img.alt = '';
+  img.decoding = 'async';
+  img.width = W * 2; img.height = H * 2;
+
+  const svg = el('svg', { class: 'fxf__svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMaxYMid slice', focusable: 'false' });
+  const defs = el('defs', {}, svg);
+  const flare = el('radialGradient', { id: 'fxf-flare' }, defs);
+  el('stop', { offset: '0', 'stop-color': '#fffbe6', 'stop-opacity': '1' }, flare);
+  el('stop', { offset: '.25', 'stop-color': '#f3e27a', 'stop-opacity': '.7' }, flare);
+  el('stop', { offset: '1', 'stop-color': '#c8f04a', 'stop-opacity': '0' }, flare);
+
+  const sparks = el('g', {}, svg);
+  for (const [x, y] of SPARKS) {
+    const c = el('circle', { class: 'fxf__spark', cx: x, cy: y, r: rnd(1.1, 1.9).toFixed(2) }, sparks);
+    c.style.setProperty('--tw', rnd(3.2, 7.5).toFixed(2) + 's');
+    c.style.setProperty('--td', (-rnd(0, 7)).toFixed(2) + 's');
+  }
+  const routes = el('g', {}, svg);
+  for (const r of ROUTES) {
+    for (const kind of ['halo', 'glow', 'core']) {
+      const p = el('path', { class: `fxf__route fxf__route--${kind}`, d: r.d, pathLength: 100 }, routes);
+      p.style.setProperty('--dur', CYCLE + 's');
+      p.style.setProperty('--delay', r.delay + 's');
+    }
+    const f = el('circle', { class: 'fxf__flash', cx: r.end[0], cy: r.end[1], r: 22 }, routes);
+    f.style.setProperty('--dur', CYCLE + 's');
+    f.style.setProperty('--delay', r.delay + 's');
+  }
+  const beacons = el('g', {}, svg);
+  BEACONS.forEach(([x, y, s], i) => {
+    for (const k of [0, 1]) {
+      const ring = el('circle', { class: 'fxf__ring', cx: x, cy: y, r: (7 * s).toFixed(1) }, beacons);
+      ring.style.setProperty('--rd', (-(i * 0.53) - k * 1.8).toFixed(2) + 's');
+    }
+    const core = el('circle', { class: 'fxf__beacon-core', cx: x, cy: y, r: (2.6 * s).toFixed(1) }, beacons);
+    core.style.setProperty('--rd', (-(i * 0.53)).toFixed(2) + 's');
+  });
+
+  media.append(img, svg);
+  parallax.append(media);
+  const glow = document.createElement('div'); glow.className = 'fxf__glow';
+  const sweep = document.createElement('div'); sweep.className = 'fxf__sweep';
+  const shade = document.createElement('div'); shade.className = 'fxf__shade';
+  const dust = document.createDocumentFragment();
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('i');
+    d.className = 'fxf__dust';
+    const s = d.style;
+    s.setProperty('--x', rnd(38, 98).toFixed(1) + '%');
+    s.setProperty('--y', rnd(25, 100).toFixed(1) + '%');
+    s.setProperty('--s', rnd(2, 5).toFixed(1) + 'px');
+    s.setProperty('--do', rnd(.25, .7).toFixed(2));
+    s.setProperty('--dx', rnd(-40, 40).toFixed(0) + 'px');
+    s.setProperty('--dd', rnd(11, 20).toFixed(1) + 's');
+    s.setProperty('--dl', (-rnd(0, 20)).toFixed(1) + 's');
+    dust.appendChild(d);
+  }
+  layer.append(parallax, glow, sweep, dust, shade);
+
+  // show the layer only once its image is decoded: the ::before still image underneath is identical (same box, same
+  // crop), so no pop; the added light fades in (forex-hero.css)
+  const insert = () => {
+    if (!section.isConnected || section.querySelector(':scope > .fxf')) return;
+    section.insertBefore(layer, section.firstChild);
+    mountForexExtras(layer);
+    watchForexAnimations(section);
+    // no pointer parallax: the background does not follow the mouse (owner, 2026-11-25)
+  };
+  img.decode ? img.decode().then(insert, insert) : (img.onload = insert);
+
+}
+
+const hasFiber = (n) => !!n && Object.keys(n).some((k) => k.startsWith('__reactFiber$'));
+let startedAt = 0, retry = 0;
+function tryStart() {
+  if (!startedAt) startedAt = performance.now();
+  clearTimeout(retry);
+  const section = document.querySelector(SECTION);
+  if (!section) { startedAt = 0; return; }
+  if (section.querySelector(':scope > .fxf') || section.dataset.fxForex) return;
+  if (hasFiber(section) && hasFiber(section.querySelector(CONTENT))) { section.dataset.fxForex = '1'; startedAt = 0; return build(section); }
+  if (performance.now() - startedAt < 15000) retry = setTimeout(tryStart, 200);
+}
+// in-app navigation (Forex from the Markets menu, or back to it) brings a new hero, without this file loading again:
+// start again whenever one appears (fxlyf-site.js loads this file on such visits)
+let navT = 0;
+const start = () => {
+  tryStart();
+  new MutationObserver(() => { clearTimeout(navT); navT = setTimeout(tryStart, 150); }).observe(document.body, { childList: true, subtree: true });
+};
+const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(start, { timeout: 1200 }), 300);
+if (!window.__fxForexHero) {
+  window.__fxForexHero = true;
+  if (!document.querySelector('link[href="/fx-bg/forex/forex-extras.css"]')) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/fx-bg/forex/forex-extras.css'; document.head.appendChild(l);
+  }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+}

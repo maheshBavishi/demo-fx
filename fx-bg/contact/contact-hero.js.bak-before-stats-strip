@@ -1,0 +1,86 @@
+// Contact page hero: the animated layers over the owner's graphite / deep-blue / jade glow artwork (see contact-hero.css).
+// Added only after React has hydrated the hero (inserting earlier causes React #418 and a section re-render), and
+// again whenever in-app navigation brings a new Contact hero (fxlyf-site.js loads this file on such visits).
+// Same layers and seeded values as fxlyf-next-source/components/backgrounds/ContactHeroBackground.tsx: keep in step.
+// Images: fxlyf-next-source/scripts/build-contact-background.mjs. Nothing follows the mouse (owner rule).
+const SECTION = '.contactHero-module-scss-module__kCjsEG__contactHero';
+const CONTENT = '.contactHero-module-scss-module__kCjsEG__grid';
+const W = 1672, H = 941;
+
+function seeded(seed) {
+  return (a, b) => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return a + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (b - a);
+  };
+}
+const rnd = seeded(20261126);
+const ZONES = [
+  [60, 99, 2, 34, '90 160 255', 5],
+  [84, 100, 24, 48, '90 215 215', 3],
+  [48, 99, 58, 98, '80 225 150', 6],
+];
+const BOKEH = ZONES.flatMap(([x0, x1, y0, y1, c, n]) => Array.from({ length: n }, () => ({
+  '--x': rnd(x0, x1).toFixed(1) + '%', '--y': rnd(y0, y1).toFixed(1) + '%', '--s': `max(${rnd(26, 60).toFixed(0)}px, ${rnd(2.2, 6.5).toFixed(2)}cqw)`,
+  '--c': c, '--bo': rnd(.25, .7).toFixed(2), '--bx': rnd(-50, 50).toFixed(0) + 'px', '--by': (-rnd(10, 70)).toFixed(0) + 'px',
+  '--bd': rnd(9, 18).toFixed(1) + 's', '--bl': (-rnd(0, 18)).toFixed(1) + 's',
+})));
+
+const div = (cls, parent, tag = 'div', vars) => {
+  const d = document.createElement(tag); if (cls) d.className = cls;
+  if (vars) for (const k in vars) d.style.setProperty(k, vars[k]);
+  if (parent) parent.appendChild(d); return d;
+};
+
+function build(section) {
+  section.classList.add('fx-contact-hero');
+  const layer = div('cnt');
+  layer.setAttribute('aria-hidden', 'true');
+  const stage = div('cnt__stage', layer);
+  // the picture is the very file the hero's ::before already shows (the browser's own image-set choice for this
+  // screen, from fxlyf-bg-ready): no second size or format, nothing swapped. Unknown: no picture in the layer, the
+  // ::before underneath stays the picture (2026-11-26; was srcset/sizes, which could pick another width).
+  const shown = window.__fxBg && window.__fxBg.art(section, /\/contact-bg-/);
+  let img = null;
+  if (shown) {
+    img = new Image();
+    img.className = 'cnt__img'; img.alt = ''; img.width = W; img.height = H; img.decoding = 'async'; img.draggable = false;
+    img.src = shown;
+    stage.appendChild(img);
+  }
+  div('cnt__glow cnt__glow--jade', stage);
+  div('cnt__glow cnt__glow--blue', stage);
+  const curtain = div('cnt__curtain', stage); div('', curtain, 'i'); div('', curtain, 'i');
+  for (const b of BOKEH) div('cnt__bokeh', stage, 'div', b);
+  div('cnt__grain', layer);
+  div('cnt__shade', layer);
+  // show the layer once its picture is decoded: the first-paint ::before picture underneath is the same, so no pop
+  const insert = () => { if (section.isConnected) section.insertBefore(layer, section.firstChild); };
+  // no picture known (its ::before has none): no layer, its veil and drift would not match the ::before
+  if (!img) return;
+  // only once the picture is decoded; if it fails, no layer (the ::before shows the plain colour and veil alone)
+  if (img.decode) img.decode().then(insert, () => {}); else img.onload = insert;
+}
+
+const hasFiber = (n) => !!n && Object.keys(n).some((k) => k.startsWith('__reactFiber$'));
+let startedAt = 0, retry = 0;
+function tryStart() {
+  if (!startedAt) startedAt = performance.now();
+  clearTimeout(retry);
+  const section = document.querySelector(SECTION);
+  if (!section) { startedAt = 0; return; }
+  if (section.querySelector(':scope > .cnt') || section.dataset.fxContact) return;
+  if (hasFiber(section) && hasFiber(section.querySelector(CONTENT))) { section.dataset.fxContact = '1'; startedAt = 0; return build(section); }
+  if (performance.now() - startedAt < 15000) retry = setTimeout(tryStart, 200);
+}
+let navT = 0;
+const start = () => {
+  tryStart();
+  new MutationObserver(() => { tryStart(); clearTimeout(navT); navT = setTimeout(tryStart, 150); }).observe(document.body, { childList: true, subtree: true });
+};
+const later = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(start, { timeout: 1200 }), 300);
+if (!window.__fxContactHero) {
+  window.__fxContactHero = true;
+  if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
+}

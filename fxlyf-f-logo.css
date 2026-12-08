@@ -1,0 +1,32 @@
+/* FXLYF home hero — the original F logo.
+   The live 3D F (/fx-scene/, trimmed to load only the F) loads into this 16:9 box as soon as
+   the page starts and fades in the moment it is ready.
+   mix-blend-mode:screen makes the scene's pure black see-through, so only the glowing F shows. */
+.fx-flayer {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  mix-blend-mode: screen; container-type: size;
+  /* F height, and the F centre = middle of the hero's empty right column (desktop) */
+  --fh: min(46cqh, 30cqw);
+  --cx: calc((100cqw - min(100cqw - 144px, 1600px)) / 2 + min(100cqw - 144px, 1600px) - (min(100cqw - 144px, 1600px) - 40px) * 0.2375);
+  --cy: calc(50cqh + 20px);
+}
+@media (max-width: 1024px) {
+  /* one-column hero: the F sits in the space under the stats */
+  .fx-flayer { --fh: min(300px, 62cqw); --cx: 50cqw; --cy: calc(100cqh - 250px); }
+}
+/* the captured frame is 16:9 with the F centred at 69.3% / 44.9% and 56% of the frame tall */
+.fx-fstage {
+  position: absolute; aspect-ratio: 16 / 9;
+  height: calc(var(--fh) / 0.56);
+  left: calc(var(--cx) - var(--fh) / 0.56 * 1.7778 * 0.693);
+  top: calc(var(--cy) - var(--fh) / 0.56 * 0.449);
+  -webkit-mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 36% 62% at 69.3% 44.9%, #000 62%, transparent 100%);
+}
+.fx-fstage > iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 0; display: block; background: transparent;
+}
+.fx-fstage > iframe { opacity: 0; transition: opacity .3s ease; }
+.fx-flayer.is-live .fx-fstage > iframe { opacity: 1; }
+.fx-flayer.is-paused .fx-fstage > iframe { visibility: hidden; }

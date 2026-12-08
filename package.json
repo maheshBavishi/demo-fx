@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
+    "build": "next build",
     "start": "node server.mjs",
     "verify": "node verify-local.mjs",
     "release": "node build-release.mjs --out ../fxlyf-public && node release-check.mjs ../fxlyf-public",

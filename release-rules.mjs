@@ -9,7 +9,7 @@ export const NEVER_PUBLIC = new RegExp([
   String.raw`(?:^|/)(?:backup[^/]*|_removed-old-sites|_to_delete|node_modules|output|tools|__pycache__|\.git|\.vscode|test-results|playwright-report)(?:/|$)`,
   String.raw`\.src\.(?:js|css)$`,                 // sources of the inlined page scripts
   String.raw`\.(?:mjs|cjs|ts|tsx|py|pyc|bat|cmd|ps1|sh|md|log|map|b64|upstream)$`,
-  String.raw`(?:^|/)(?:package(?:-lock)?\.json|capture-manifest\.json|release-scene-files\.json|payload-original\.json|_payload\.json|logo-build\.json|server\.mjs)$`,
+  String.raw`(?:^|/)(?:package(?:-lock)?\.json|capture-manifest\.json|release-scene-files\.json|payload-original\.json|_payload\.json|logo-build\.json|server\.mjs|vercel\.json)$`,
   String.raw`(?:^|/)\.(?!well-known/)`,           // dotfiles / dot-folders
   String.raw`\.drawer\.html$`,                    // template inlined by build-early-menu.mjs
 ].join('|'), 'i');

@@ -15,6 +15,21 @@ const IS_RELEASE = !!process.env.FX_ROOT;
 const realRoot = fs.realpathSync.native(root);
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 4173);
+const DEV_LOG = process.env.DEV_LOG === '1';
+
+function startDevelopmentLogging() {
+  if (!DEV_LOG) return;
+
+  try {
+    fs.watch(realRoot, { recursive: true }, (_eventType, filename) => {
+      const relative = String(filename || '').replaceAll('\\', '/');
+      if (!relative || NEVER_PUBLIC.test(relative)) return;
+      console.log(`[watch] changed ${relative}`);
+    });
+  } catch (error) {
+    console.warn(`[watch] unavailable: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
 
 // ---- production-readiness additions (21 Nov 2026; previous version: backup-before-production-readiness/server.mjs)
 // SITE_URL: the public address in production (e.g. https://www.fxlyf.com) for canonical links, robots.txt
@@ -73,6 +88,12 @@ const DEV_ONLY_OK = IS_RELEASE ? new Set() : new Set(['payload-original.json']);
 const NOT_FOUND_PAGE = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Fxlyf</title><link rel="icon" href="/favicon.svg"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05080e;color:#fff;font:16px/1.6 system-ui,sans-serif;text-align:center}h1{font-size:72px;margin:0;color:#c5ed51}a{display:inline-block;margin-top:24px;padding:12px 28px;border-radius:999px;background:#c5ed51;color:#05080e;text-decoration:none;font-weight:600}</style></head><body><main><h1>404</h1><p>This page could not be found.</p><a href="/">Back to home</a></main></body></html>';
 
 const server = http.createServer((req, res) => {
+  const requestStartedAt = Date.now();
+  if (DEV_LOG) {
+    res.once('finish', () => {
+      console.log(`[request] ${req.method} ${req.url || '/'} -> ${res.statusCode} ${Date.now() - requestStartedAt}ms`);
+    });
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
   let pathname, query;
   try { const u = new URL(req.url || '/', 'http://localhost'); pathname = decodeURIComponent(u.pathname); query = u.searchParams; }
@@ -210,4 +231,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY }); res.end('Not found');
   }
 });
-server.listen(port, host, () => console.log('FXLYF local site: http://' + host + ':' + port));
+server.listen(port, host, () => {
+  console.log('FXLYF local site: http://' + host + ':' + port);
+  if (DEV_LOG) {
+    console.log('[dev] request logging enabled');
+    console.log('[dev] file watching enabled; refresh the browser after saving a page');
+    startDevelopmentLogging();
+  }
+});
